@@ -4,7 +4,7 @@ import { STUDYNK_RESEAUX } from "@/config/site";
 import { Reseaux } from "@/components/Reseaux";
 import { balises } from "@/lib/meta";
 
-const PRESENTATION = `${STUDYNK.nom} est une plateforme sociale d'apprentissage et de partage, qui met en relation des personnes réunies par des centres d'intérêt communs.`;
+const PRESENTATION = `${STUDYNK.nom} est une plateforme sociale qui met en relation des personnes réunies par des centres d'intérêt communs.`;
 
 export const metadata = balises({
   titre: STUDYNK.nom,
