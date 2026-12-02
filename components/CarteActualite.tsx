@@ -25,7 +25,7 @@ export function CarteActualite({ article }: { article: Actualite }) {
           {dateLisible(article.date)}
         </time>
         <h3 className="mt-2 text-xl font-bold leading-snug text-bleu">
-          <Lien href={`/actualites/${article.slug}/`} className="after:absolute after:inset-0 hover:underline underline-offset-4">
+          <Lien href={`/actualites/${article.slug}/`} className="after:absolute after:inset-0 transition-colors hover:text-bleu-vif">
             {article.titre}
           </Lien>
         </h3>

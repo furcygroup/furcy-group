@@ -17,7 +17,7 @@ export function LigneProduit({ produit }: { produit: Produit }) {
         <div className="flex items-center gap-4">
           <IconeProduit slug={produit.slug} />
           <h3 className="text-2xl font-bold text-bleu sm:text-3xl">
-            <Lien href={`/${produit.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline underline-offset-4">
+            <Lien href={`/${produit.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none transition-colors group-hover:text-bleu-vif">
               {produit.nom}
             </Lien>
           </h3>
