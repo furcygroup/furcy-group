@@ -79,9 +79,13 @@ export function Entete() {
           <LienMenu href="/equipe/" className={lienBureau}>
             Équipe
           </LienMenu>
-                      <LienMenu href="/documents/" className={lienBureau}>
-              Documents
-            </LienMenu>
+          <LienMenu href="/documents/" className={lienBureau}>
+            Documents
+          </LienMenu>
+          {/* Seul accès au contact en haut de page ; le reste est dans le pied de page. */}
+          <Lien href="/contact/" className="bouton bouton-plein ml-3">
+            Nous contacter
+          </Lien>
         </nav>
 
         {/* Téléphone et tablette : tout est listé directement, sans sous-menu. */}
@@ -104,9 +108,12 @@ export function Entete() {
             <LienMenu href="/equipe/" className={lienMobile}>
               Équipe
             </LienMenu>
-                          <LienMenu href="/documents/" className={lienMobile}>
-                Documents
-              </LienMenu>
+            <LienMenu href="/documents/" className={lienMobile}>
+              Documents
+            </LienMenu>
+            <Lien href="/contact/" className="bouton bouton-plein mt-4 w-full">
+              Nous contacter
+            </Lien>
           </nav>
         </Deroulant>
       </div>
