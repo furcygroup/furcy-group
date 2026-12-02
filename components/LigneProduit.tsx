@@ -11,6 +11,8 @@ const Fleche = () => (
 
 /* Un produit sur une ligne : nom, phrase, liens ; capture à droite si elle existe. */
 export function LigneProduit({ produit }: { produit: Produit }) {
+  // L'interface de la plateforme si elle existe, sinon la première capture.
+  const visuel = produit.apercu ? { fichier: produit.apercu, legende: "Interface" } : produit.captures[0];
   return (
     <li className="ligne-produit group relative grid cursor-pointer items-center gap-6 rounded-lg border-t border-filet py-10 md:grid-cols-2 md:gap-12 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-bleu-vif">
       <div>
@@ -30,9 +32,9 @@ export function LigneProduit({ produit }: { produit: Produit }) {
           </a>
         )}
       </div>
-      {produit.captures[0] && (
+      {visuel && (
         <div className="empty:hidden">
-          <Capture capture={produit.captures[0]} produit={produit.nom} vignette />
+          <Capture capture={visuel} produit={produit.nom} vignette />
         </div>
       )}
     </li>
