@@ -30,7 +30,7 @@ export function Cartes({
 /* Cartes des trois branches. */
 export function CartesBranches() {
   return (
-    <ul className="grid gap-4 md:grid-cols-3">
+    <ul className={`grid gap-4 ${BRANCHES.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
       {BRANCHES.map((branche) => (
         <li key={branche.slug} className="carte flex flex-col rounded-lg border border-transparent bg-fond-doux p-6">
           <h3 className="text-lg font-bold text-bleu">{branche.nom}</h3>

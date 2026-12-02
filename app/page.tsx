@@ -8,13 +8,15 @@ import { Lien } from "@/components/Lien";
 import { LigneProduit } from "@/components/LigneProduit";
 import { Titre } from "@/components/Titre";
 import { rubriquesRemplies } from "@/config/equipe";
-import { PRESENTATION } from "@/config/groupe";
+import { BRANCHES, PRESENTATION } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
 import { BRAND_NAME } from "@/config/site";
 import { balises } from "@/lib/meta";
 import { lienContact } from "@/lib/site";
 
 export const metadata = balises({ description: `${PRESENTATION.accroche} ${PRESENTATION.metier}`, chemin: "/" });
+
+const NOMBRES = ["", "une", "deux", "trois", "quatre", "cinq", "six"];
 
 export default function Accueil() {
   const premiere = rubriquesRemplies()[0];
@@ -78,7 +80,7 @@ export default function Accueil() {
       <section aria-labelledby="organisation" className="bg-fond-doux">
         <div className="page py-16 sm:py-20">
           <Titre id="organisation">Notre organisation</Titre>
-          <p className="mt-6 max-w-2xl text-lg">{BRAND_NAME} réunit trois activités.</p>
+          <p className="mt-6 max-w-2xl text-lg">{BRAND_NAME} réunit {NOMBRES[BRANCHES.length] ?? BRANCHES.length} activités.</p>
           <div className="mt-10 [&_li]:bg-white">
             <CartesBranches />
           </div>

@@ -3,6 +3,7 @@ import { EnTetePage } from "@/components/EnTetePage";
 import { Lien } from "@/components/Lien";
 import { Titre } from "@/components/Titre";
 import { PRESTATIONS, PRESTATIONS_PUBLIC, SERVICES } from "@/config/groupe";
+import { notFound } from "next/navigation";
 import { balises } from "@/lib/meta";
 import { lienContact } from "@/lib/site";
 
@@ -19,6 +20,8 @@ const Demande = () => (
 );
 
 export default function Services() {
+  // Branche masquée dans config/groupe.ts : la page renvoie « page introuvable ».
+  if (!SERVICES.visible) notFound();
   return (
     <>
       <EnTetePage titre={`${SERVICES.nom}, le conseil et les prestations`} action={<Demande />}>
