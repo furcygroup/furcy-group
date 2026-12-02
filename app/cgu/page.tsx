@@ -34,7 +34,7 @@ export default function Cgu() {
 
       <h2>Limitation de responsabilité</h2>
       <p>
-        {BRAND_NAME} ne saurait être tenue responsable des dommages directs ou indirects liés à l'utilisation du site.
+        {BRAND_NAME} ne saurait être tenu responsable des dommages directs ou indirects liés à l'utilisation du site.
       </p>
 
       <h2>Modifications</h2>

@@ -8,7 +8,7 @@ import { BRAND_NAME } from "@/config/site";
 import { balises } from "@/lib/meta";
 
 const SOCIETE =
-  "Ingénieurs, informaticiens, économistes et juristes, nous construisons des outils adaptés aux réalités du pays. Chaque produit part d'un problème réel, observé sur le terrain.";
+  "Nous construisons des outils adaptés aux réalités du pays. Chaque produit part d'un problème réel, observé sur le terrain.";
 
 export const metadata = balises({
   titre: "Le groupe",
