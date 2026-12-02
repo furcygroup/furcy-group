@@ -7,7 +7,7 @@
 import { BRAND_NAME, BRAND_SHORT } from "./site";
 
 export const PRESENTATION = {
-  accroche: "Une société technologique portée depuis Haïti.",
+  accroche: "Un groupe technologique porté depuis Haïti.",
   metier: "Des logiciels de gestion, des plateformes numériques et des solutions d'intelligence artificielle.",
 };
 
@@ -20,13 +20,13 @@ export type Branche = {
   visible: boolean;
 };
 
-export const MERE: Branche = { slug: "le-groupe", nom: BRAND_NAME, role: "la société mère", phrase: "", visible: true };
+export const MERE: Branche = { slug: "le-groupe", nom: BRAND_NAME, role: "le groupe", phrase: "", visible: true };
 export const DIGITAL: Branche = { slug: "digital", nom: `${BRAND_SHORT} Digital`, role: "logiciels et IA", phrase: "Nos produits : des applications web pour les entreprises, les écoles, et pour apprendre et partager.", visible: true };
 export const SERVICES: Branche = { slug: "services", nom: `${BRAND_SHORT} Services`, role: "conseil et prestations", phrase: "Diagnostic, site vitrine, automatisation et suivi.", visible: false };
 export const SCIENCE: Branche = { slug: "science", nom: `${BRAND_SHORT} Science`, role: "recherche et vulgarisation", phrase: "Laboratoire et chercheurs, vulgarisation scientifique.", visible: false };
 export const VENTURES: Branche = { slug: "ventures", nom: `${BRAND_SHORT} Ventures`, role: "nouveaux projets", phrase: "Étudier les nouveaux projets du groupe.", visible: true };
 
-// Les branches placées sous la société mère, dans l'ordre de la charte.
+// Les branches du groupe, dans l'ordre de la charte.
 export const TOUTES_LES_BRANCHES: Branche[] = [DIGITAL, SERVICES, SCIENCE, VENTURES];
 
 // Celles qui sont affichées sur le site (visible: true).

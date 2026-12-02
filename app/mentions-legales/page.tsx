@@ -50,7 +50,7 @@ export default function MentionsLegales() {
 
       <h2>Responsabilité</h2>
       <p>
-        {BRAND_NAME} s'efforce d'assurer l'exactitude des informations publiées, mais ne saurait être tenue responsable
+        {BRAND_NAME} s'efforce d'assurer l'exactitude des informations publiées, mais ne saurait être tenu responsable
         des erreurs, omissions ou des résultats d'une mauvaise interprétation des informations.
       </p>
 

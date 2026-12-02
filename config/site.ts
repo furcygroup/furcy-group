@@ -1,5 +1,5 @@
 /*
- * Identité de la société. C'est le seul fichier à modifier quand le nom change.
+ * Identité du groupe. C'est le seul fichier à modifier quand le nom change.
  * Règle : une valeur laissée vide ("") n'est pas affichée sur le site.
  */
 

@@ -12,7 +12,7 @@ export const balises = ({
   description: string;
   chemin: string;
 }): Metadata => {
-  const complet = titre ? `${titre} | ${BRAND_NAME}` : `${BRAND_NAME} | Société technologique haïtienne`;
+  const complet = titre ? `${titre} | ${BRAND_NAME}` : `${BRAND_NAME} | Groupe technologique haïtien`;
   return {
     title: complet,
     description,
