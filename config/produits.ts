@@ -21,8 +21,12 @@ export type Produit = {
   apercu: string;
   // Logo du produit (carré, dans public/logos/). Vide = icône dessinée aux couleurs du groupe.
   logo?: string;
-  // Écrans de l'application sur téléphone, qui défilent sur la page du produit (public/ecrans/).
+  // Autres écrans d'ordinateur (captures 16:10 dans public/ecrans/). Avec l'interface ci-dessus,
+  // ils s'enchaînent comme une vidéo dans l'ordinateur portable de la page du produit.
   ecrans?: Capture[];
+  // Écrans de l'application sur téléphone (public/ecrans-mobile/), montrés dans un téléphone
+  // posé devant l'ordinateur et qui change d'écran en même temps.
+  ecransMobile?: Capture[];
   captures: Capture[];
 };
 
@@ -69,11 +73,13 @@ export const STUDYNK: Produit = {
   url: STUDYNK_URL,
   apercu: "studynk-interface.webp",
   logo: "/logos/studynk.png",
-  ecrans: [
+  // TODO : ajouter 2 ou 3 captures d'ordinateur de StudyNK (compte de démonstration).
+  ecrans: [],
+  ecransMobile: [
     { fichier: "studynk-fil.webp", legende: "Le fil" },
-    { fichier: "studynk-appel-groupe.webp", legende: "Appels de groupe en vidéo" },
-    { fichier: "studynk-live.webp", legende: "Lives et tableau partagé" },
-    { fichier: "studynk-decouvrir.webp", legende: "Découvrir personnes, événements et lives" },
+    { fichier: "studynk-photos.webp", legende: "Publication avec photos" },
+    { fichier: "studynk-evenement.webp", legende: "Page d'un événement" },
+    { fichier: "studynk-decouvrir.webp", legende: "Découvrir" },
   ],
   // TODO : ajouter le fichier dans public/captures/ (carte de la page d'accueil).
   captures: [{ fichier: "studynk-accueil.webp", legende: "Accueil" }],

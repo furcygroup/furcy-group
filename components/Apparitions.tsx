@@ -30,7 +30,7 @@ export function Apparitions() {
 
     const hauteur = window.innerHeight;
     document.querySelectorAll<HTMLElement>(CIBLES).forEach((element) => {
-      if (element.closest(".entree, .defile") || element.querySelector("[data-apparition]")) return;
+      if (element.closest(".entree") || element.querySelector("[data-apparition]")) return;
       if (element.getBoundingClientRect().top < hauteur) return;
       // Les éléments voisins d'une même grille arrivent en léger décalé.
       const rang = element.parentElement ? Array.from(element.parentElement.children).indexOf(element) : 0;
