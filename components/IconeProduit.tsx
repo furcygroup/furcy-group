@@ -1,3 +1,6 @@
+import { lireImage } from "@/lib/images";
+import { fichier } from "@/lib/site";
+
 /* Icône de chaque produit, dans une pastille aux couleurs du logo. */
 const ICONES: Record<string, React.ReactNode> = {
   // Chantier : immeuble en construction et grue
@@ -24,7 +27,13 @@ const ICONES: Record<string, React.ReactNode> = {
   ),
 };
 
-export function IconeProduit({ slug, taille = "h-14 w-14" }: { slug: string; taille?: string }) {
+export function IconeProduit({ slug, logo, taille = "h-14 w-14" }: { slug: string; logo?: string; taille?: string }) {
+  // Logo officiel du produit quand il existe.
+  if (logo && lireImage(logo)) {
+    return (
+      <img src={fichier(logo)} alt="" width={128} height={128} aria-hidden="true" className={`pastille shrink-0 rounded-2xl ${taille}`} />
+    );
+  }
   if (!ICONES[slug]) return null;
   return (
     <span

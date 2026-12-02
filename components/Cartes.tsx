@@ -56,7 +56,7 @@ export function CarteProduit({ produit }: { produit: Produit }) {
         </div>
       )}
       <div className="flex items-center gap-3">
-        <IconeProduit slug={produit.slug} taille="h-12 w-12" />
+        <IconeProduit slug={produit.slug} logo={produit.logo} taille="h-12 w-12" />
         <h3 className="text-xl font-bold text-bleu">
           <Lien href={`/${produit.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none transition-colors group-hover:text-bleu-vif">
             {produit.nom}

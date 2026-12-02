@@ -19,6 +19,8 @@ export type Produit = {
   // Interface de la plateforme, montrée en grand sur sa page dans un cadre de navigateur
   // et cliquable vers son site (fichier WebP dans public/captures/, environ 1600 x 1000).
   apercu: string;
+  // Logo du produit (carré, dans public/logos/). Vide = icône dessinée aux couleurs du groupe.
+  logo?: string;
   captures: Capture[];
 };
 
@@ -63,8 +65,8 @@ export const STUDYNK: Produit = {
   phrase: "Apprendre, partager et rencontrer des gens autour de ce qu'on aime",
   statut: "Déjà utilisée par des étudiants",
   url: STUDYNK_URL,
-  // TODO : ajouter l'interface dans public/captures/.
   apercu: "studynk-interface.webp",
+  logo: "/logos/studynk.png",
   // TODO : ajouter le fichier dans public/captures/ (carte de la page d'accueil).
   captures: [{ fichier: "studynk-accueil.webp", legende: "Accueil" }],
 };

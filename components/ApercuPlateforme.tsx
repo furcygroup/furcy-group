@@ -20,7 +20,21 @@ export function ApercuPlateforme({ produit }: { produit: Produit }) {
 
   const domaine = produit.url ? new URL(produit.url).hostname.replace(/^www\./, "") : "";
 
-  const cadre = (
+  // Un visuel carré ou vertical (affiche, visuel de lancement) s'affiche sans barre de navigateur.
+  const visuel = image.hauteur >= image.largeur * 0.8;
+
+  const cadre = visuel ? (
+    <div className="max-w-xl overflow-hidden rounded-3xl shadow-[0_40px_80px_-40px_rgba(31,63,191,0.6)] transition-transform duration-300 group-hover:-translate-y-1.5">
+      <img
+        src={fichier(chemin)}
+        alt={`${produit.nom} : visuel de présentation`}
+        width={image.largeur}
+        height={image.hauteur}
+        fetchPriority="high"
+        className="block h-auto w-full"
+      />
+    </div>
+  ) : (
     <div className="overflow-hidden rounded-2xl border border-filet bg-white shadow-[0_40px_80px_-40px_rgba(31,63,191,0.55)] transition-transform duration-300 group-hover:-translate-y-1.5">
       {/* Barre du navigateur */}
       <div className="flex items-center gap-3 border-b border-filet bg-fond-doux px-4 py-3">
@@ -47,9 +61,9 @@ export function ApercuPlateforme({ produit }: { produit: Produit }) {
   if (!produit.url) return cadre;
 
   return (
-    <a href={produit.url} rel="noopener" className="group relative block rounded-2xl">
+    <a href={produit.url} rel="noopener" className={`group relative block rounded-3xl ${visuel ? "max-w-xl" : ""}`}>
       {cadre}
-      <span className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full bg-bleu px-5 py-2.5 font-bold text-white shadow-lg transition-colors group-hover:bg-bleu-vif">
+      <span className={`${visuel ? "mt-5" : "absolute bottom-5 right-5"} inline-flex items-center gap-2 rounded-full bg-bleu px-5 py-2.5 font-bold text-white shadow-lg transition-colors group-hover:bg-bleu-vif`}>
         Accéder à {produit.nom} <Fleche />
       </span>
     </a>
