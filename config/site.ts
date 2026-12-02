@@ -9,8 +9,9 @@ export const BRAND_SIGNATURE = "Créer. Connecter. Évoluer.";
 
 // Symbole du groupe, fichier carré placé dans public/. Le nom s'affiche à côté, en texte.
 export const LOGO = "/logo.png";
-// Image d'aperçu quand un lien du site est partagé (1200 x 630), dans public/.
-export const IMAGE_PARTAGE = "/partage.png";
+// Image d'aperçu quand un lien du site est partagé (WhatsApp, Facebook…), 1200 x 630, dans public/.
+// Une page peut avoir la sienne : public/partage/<page>.jpg (ex. orvyntek.jpg) ; sinon celle-ci.
+export const IMAGE_PARTAGE = "/partage/accueil.jpg";
 
 export const CONTACT_EMAIL = "contact@synkora-group.com";
 export const WHATSAPP = "+50934876325";
