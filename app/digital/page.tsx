@@ -1,4 +1,3 @@
-import { BandeauFinal } from "@/components/BandeauFinal";
 import { CarteProduit } from "@/components/Cartes";
 import { EnTetePage } from "@/components/EnTetePage";
 import { Titre } from "@/components/Titre";
@@ -46,8 +45,6 @@ export default function Digital() {
           </ul>
         </div>
       </section>
-
-      <BandeauFinal />
     </>
   );
 }

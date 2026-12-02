@@ -1,4 +1,3 @@
-import { BandeauFinal } from "@/components/BandeauFinal";
 import { Cartes } from "@/components/Cartes";
 import { EnTetePage } from "@/components/EnTetePage";
 import { VENTURES, AMBITION, VENTURES_MISSION } from "@/config/groupe";
@@ -22,8 +21,6 @@ export default function Ventures() {
           />
         </div>
       </section>
-
-      <BandeauFinal />
     </>
   );
 }

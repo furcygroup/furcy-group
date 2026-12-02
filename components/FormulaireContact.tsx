@@ -6,7 +6,7 @@ import { SUJETS } from "@/lib/site";
 
 const etiquette = "block font-bold";
 const champ =
-  "mt-2 block w-full rounded-lg border border-texte-secondaire bg-white px-3.5 py-3 text-base text-texte placeholder:text-texte-secondaire";
+  "mt-2 block w-full rounded-lg border border-texte-secondaire bg-white px-3.5 py-3 text-base font-normal text-texte transition-colors placeholder:text-texte-secondaire hover:border-texte focus:border-bleu-vif focus:outline-none focus:ring-2 focus:ring-bleu-vif/25";
 
 /*
  * Le site n'a pas de serveur : à l'envoi, le message est préparé dans l'application
@@ -58,25 +58,28 @@ export function FormulaireContact() {
         <input name="telephone" type="tel" autoComplete="tel" className={champ} />
       </label>
 
-      <label className={etiquette}>
-        Sujet
-        <select
-          name="sujet"
-          required
-          value={sujet}
-          onChange={(evenement) => setSujet(evenement.target.value)}
-          className={champ}
-        >
-          <option value="" disabled>
-            Choisir un sujet
-          </option>
-          {SUJETS.map((choix) => (
-            <option key={choix.valeur} value={choix.valeur}>
-              {choix.libelle}
-            </option>
+      {/* Sujet : une rangée de boutons à choisir (boutons radio, utilisables au clavier). */}
+      <fieldset>
+        <legend className="font-bold">Sujet</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {SUJETS.map((choix, rang) => (
+            <label key={choix.valeur} className="cursor-pointer">
+              <input
+                type="radio"
+                name="sujet"
+                value={choix.valeur}
+                required={rang === 0}
+                checked={sujet === choix.valeur}
+                onChange={() => setSujet(choix.valeur)}
+                className="peer sr-only"
+              />
+              <span className="inline-flex min-h-11 items-center rounded-full border border-filet bg-white px-4 font-medium text-texte transition-colors hover:border-bleu-vif hover:text-bleu peer-checked:border-bleu peer-checked:bg-bleu peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bleu-vif">
+                {choix.libelle}
+              </span>
+            </label>
           ))}
-        </select>
-      </label>
+        </div>
+      </fieldset>
 
       <label className={etiquette}>
         Message

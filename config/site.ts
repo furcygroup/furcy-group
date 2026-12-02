@@ -36,8 +36,8 @@ export const STUDYNK_RESEAUX = {
   youtube: "",
 };
 
-// TODO : adresse de StudyNK. Tant qu'elle est vide, le bouton « Rejoindre StudyNK » n'est pas affiché.
-export const STUDYNK_URL = "";
+// Adresse de StudyNK.
+export const STUDYNK_URL = "https://studynk.app";
 
 // TODO : identité légale. Seuls les champs remplis apparaissent dans le pied de page
 // et dans les mentions légales.

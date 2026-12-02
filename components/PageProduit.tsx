@@ -1,23 +1,16 @@
 import type { ReactNode } from "react";
 import { DIGITAL } from "@/config/groupe";
 import type { Produit } from "@/config/produits";
+import { ApercuPlateforme } from "./ApercuPlateforme";
 import { Bande } from "./Bande";
 import { Lien } from "./Lien";
 import { Capture, capturesPresentes } from "./Capture";
 import { Titre } from "./Titre";
 
-/* Ouverture d'une page produit : nom, phrase et bouton principal. */
-export function OuvertureProduit({
-  produit,
-  texte,
-  action,
-}: {
-  produit: Produit;
-  texte?: string;
-  action: ReactNode;
-}) {
+/* Ouverture d'une page produit : nom, phrase, puis l'interface de la plateforme qui mène à son site. */
+export function OuvertureProduit({ produit, texte }: { produit: Produit; texte?: string }) {
   return (
-    <section className="relative border-b border-filet bg-white">
+    <section className="relative overflow-hidden border-b border-filet bg-white">
       <Bande />
       <div className="entree page py-14 sm:py-20">
         <p className="text-sm font-bold uppercase tracking-wide">
@@ -37,7 +30,9 @@ export function OuvertureProduit({
             {produit.statut}
           </p>
         )}
-        {action && <div className="mt-8">{action}</div>}
+        <div className="mt-12 empty:hidden sm:mt-16">
+          <ApercuPlateforme produit={produit} />
+        </div>
       </div>
     </section>
   );

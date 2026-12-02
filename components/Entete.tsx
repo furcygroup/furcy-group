@@ -1,5 +1,4 @@
 import { PRODUITS } from "@/config/produits";
-import { lienContact } from "@/lib/site";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
 import { Deroulant, LienMenu } from "./Menu";
@@ -80,13 +79,11 @@ export function Entete() {
           <LienMenu href="/equipe/" className={lienBureau}>
             Équipe
           </LienMenu>
-                      <LienMenu href="/documents/" className={lienBureau}>
-              Documents
-            </LienMenu>
-          <LienMenu href="/contact/" className={lienBureau}>
-            Contact
+          <LienMenu href="/documents/" className={lienBureau}>
+            Documents
           </LienMenu>
-          <Lien href={lienContact()} className="bouton bouton-plein ml-3">
+          {/* Seul accès au contact en haut de page ; le reste est dans le pied de page. */}
+          <Lien href="/contact/" className="bouton bouton-plein ml-3">
             Nous contacter
           </Lien>
         </nav>
@@ -111,13 +108,10 @@ export function Entete() {
             <LienMenu href="/equipe/" className={lienMobile}>
               Équipe
             </LienMenu>
-                          <LienMenu href="/documents/" className={lienMobile}>
-                Documents
-              </LienMenu>
-            <LienMenu href="/contact/" className={lienMobile}>
-              Contact
+            <LienMenu href="/documents/" className={lienMobile}>
+              Documents
             </LienMenu>
-            <Lien href={lienContact()} className="bouton bouton-plein mt-4 w-full">
+            <Lien href="/contact/" className="bouton bouton-plein mt-4 w-full">
               Nous contacter
             </Lien>
           </nav>
