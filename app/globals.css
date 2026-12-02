@@ -195,3 +195,39 @@
     border-color: var(--color-bleu-vif);
   }
 }
+
+/* Rubans du bandeau d'accueil : tracé progressif, puis lente ondulation. */
+@keyframes tracer {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes flotter {
+  from {
+    transform: translate3d(0, -10px, 0) rotate(-1deg);
+  }
+  to {
+    transform: translate3d(0, 12px, 0) rotate(1deg);
+  }
+}
+.anime .ruban {
+  stroke-dasharray: 1;
+  animation: tracer 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.anime .rubans-flottent {
+  transform-origin: 60% 50%;
+  animation: flotter 7s ease-in-out 1.6s infinite alternate;
+}
+
+/* Pastilles d'icône des produits : légère respiration au survol de la ligne. */
+.pastille {
+  transition: transform 0.3s ease;
+}
+@media (hover: hover) {
+  .anime .ligne-produit:hover .pastille {
+    transform: scale(1.08) rotate(-4deg);
+  }
+}

@@ -1,12 +1,12 @@
 import { BandeauFinal } from "@/components/BandeauFinal";
 import { CarteActualite } from "@/components/CarteActualite";
 import { actualites } from "@/lib/actualites";
-import { Bande } from "@/components/Bande";
+import { Rubans } from "@/components/Rubans";
 import { CartesBranches } from "@/components/Cartes";
 import { GrilleMembres } from "@/components/Equipe";
 import { Lien } from "@/components/Lien";
 import { LigneProduit } from "@/components/LigneProduit";
-import { SurTitre, Titre } from "@/components/Titre";
+import { Titre } from "@/components/Titre";
 import { rubriquesRemplies } from "@/config/equipe";
 import { PRESENTATION } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
@@ -22,26 +22,45 @@ export default function Accueil() {
 
   return (
     <>
-      {/* Ouverture */}
-      <section className="relative border-b border-filet bg-white">
-        <Bande />
-        <div className="entree page py-16 sm:py-24">
-          <SurTitre>{BRAND_NAME}</SurTitre>
-          <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-[1.1] text-bleu sm:text-5xl lg:text-6xl">
+      {/* Ouverture : bandeau bleu et rubans du logo */}
+      <section className="relative isolate overflow-hidden bg-[linear-gradient(120deg,#152c8c_0%,var(--color-bleu)_55%,#2647d6_100%)] text-white">
+        <Rubans className="absolute inset-y-0 right-0 -z-10 h-full w-full opacity-30 md:w-3/5 md:opacity-100" />
+        <div className="entree page py-20 sm:py-28 lg:py-32">
+          <p className="text-sm font-bold uppercase tracking-wide text-fond-doux">{BRAND_NAME}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
             {PRESENTATION.accroche}
-            <span aria-hidden="true" className="mt-6 block h-1 w-24 rounded-full bg-bleu-vif" />
+            <span aria-hidden="true" className="mt-6 block h-1 w-24 rounded-full bg-sarcelle" />
           </h1>
-          <p className="mt-6 max-w-2xl text-lg sm:text-xl">{PRESENTATION.metier}</p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#produits" className="bouton bouton-plein">
+          <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">{PRESENTATION.metier}</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href="#produits" className="bouton bouton-clair">
               Nos produits
             </a>
-            <a href="#equipe" className="bouton bouton-contour">
+            <a href="#equipe" className="bouton border-white text-white hover:bg-white hover:text-bleu">
               Notre équipe
             </a>
           </div>
         </div>
       </section>
+
+      {/* Actualités : les trois dernières, s'il y en a */}
+      {dernieres.length > 0 && (
+        <section aria-labelledby="actualites" className="border-b border-filet bg-fond-doux">
+          <div className="page py-16 sm:py-20">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <Titre id="actualites">Actualités</Titre>
+              <Lien href="/actualites/" className="lien inline-flex min-h-11 items-center">
+                Toutes les actualités
+              </Lien>
+            </div>
+            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {dernieres.map((article) => (
+                <CarteActualite key={article.slug} article={article} />
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Nos produits */}
       <section aria-labelledby="produits">
@@ -90,25 +109,6 @@ export default function Accueil() {
           </div>
         </div>
       </section>
-
-      {/* Actualités : les trois dernières, s'il y en a */}
-      {dernieres.length > 0 && (
-        <section aria-labelledby="actualites" className="border-t border-filet bg-fond-doux">
-          <div className="page py-16 sm:py-20">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <Titre id="actualites">Actualités</Titre>
-              <Lien href="/actualites/" className="lien inline-flex min-h-11 items-center">
-                Toutes les actualités
-              </Lien>
-            </div>
-            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {dernieres.map((article) => (
-                <CarteActualite key={article.slug} article={article} />
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       <BandeauFinal />
     </>

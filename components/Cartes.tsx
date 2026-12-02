@@ -1,6 +1,7 @@
 import { BRANCHES } from "@/config/groupe";
 import type { Produit } from "@/config/produits";
 import { Capture } from "./Capture";
+import { IconeProduit } from "./IconeProduit";
 import { Lien } from "./Lien";
 
 /* Grille de petites cartes : un titre, une ou deux lignes. */
@@ -47,14 +48,17 @@ export function CartesBranches() {
 /* Carte d'un produit : capture si elle existe, nom, phrase, statut, lien. */
 export function CarteProduit({ produit }: { produit: Produit }) {
   return (
-    <li className="carte flex flex-col rounded-xl border border-filet bg-white p-6">
+    <li className="carte ligne-produit flex flex-col rounded-xl border border-filet bg-white p-6">
       {produit.captures[0] && (
         <div className="mb-6 empty:hidden">
           <Capture capture={produit.captures[0]} produit={produit.nom} vignette />
         </div>
       )}
-      <h3 className="text-xl font-bold text-bleu">{produit.nom}</h3>
-      <p className="mt-2">{produit.phrase}.</p>
+      <div className="flex items-center gap-3">
+        <IconeProduit slug={produit.slug} taille="h-12 w-12" />
+        <h3 className="text-xl font-bold text-bleu">{produit.nom}</h3>
+      </div>
+      <p className="mt-3">{produit.phrase}.</p>
       {produit.statut && <p className="mt-3 text-sm font-medium text-texte-secondaire">{produit.statut}</p>}
       <Lien href={`/${produit.slug}/`} className="lien mt-auto inline-flex min-h-11 items-center self-start pt-4">
         Découvrir<span className="sr-only"> {produit.nom}</span>

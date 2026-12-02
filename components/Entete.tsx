@@ -72,15 +72,15 @@ export function Entete() {
 
         {/* Ordinateur */}
         <nav aria-label="Menu principal" className="hidden items-center gap-0.5 lg:flex">
+          <LienMenu href="/actualites/" className={lienBureau}>
+            Actualités
+          </LienMenu>
           <SousMenu libelle="Produits" liens={PRODUITS_MENU} />
           <LienMenu href="/le-groupe/" className={lienBureau}>
             Le groupe
           </LienMenu>
           <LienMenu href="/equipe/" className={lienBureau}>
             Équipe
-          </LienMenu>
-          <LienMenu href="/actualites/" className={lienBureau}>
-            Actualités
           </LienMenu>
           {avecDocuments && (
             <LienMenu href="/documents/" className={lienBureau}>
@@ -105,15 +105,15 @@ export function Entete() {
             aria-label="Menu principal"
             className="absolute inset-x-0 top-full z-20 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-filet bg-white px-5 pb-6 sm:px-8"
           >
+            <LienMenu href="/actualites/" className={lienMobile}>
+              Actualités
+            </LienMenu>
             <GroupeMobile libelle="Produits" liens={PRODUITS_MENU} />
             <LienMenu href="/le-groupe/" className={lienMobile}>
               Le groupe
             </LienMenu>
             <LienMenu href="/equipe/" className={lienMobile}>
               Équipe
-            </LienMenu>
-            <LienMenu href="/actualites/" className={lienMobile}>
-              Actualités
             </LienMenu>
             {avecDocuments && (
               <LienMenu href="/documents/" className={lienMobile}>
