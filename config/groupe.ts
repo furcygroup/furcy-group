@@ -1,6 +1,7 @@
 /*
- * Contenu du groupe, repris de la présentation « Synkora Group, le groupe et ses quatre branches »
- * (décembre 2026). Les noms des branches sont construits à partir de BRAND_SHORT (config/site.ts).
+ * Contenu public du groupe. Les noms des branches sont construits à partir de BRAND_SHORT
+ * (config/site.ts). Ne pas y mettre d'éléments internes : chiffres, organisation du capital,
+ * clients ou partenaires non validés pour publication.
  * Une valeur vide ("") n'est pas affichée.
  */
 import { BRAND_NAME, BRAND_SHORT } from "./site";
@@ -10,35 +11,20 @@ export const PRESENTATION = {
   metier: "Des logiciels de gestion, des plateformes numériques et des solutions d'intelligence artificielle.",
 };
 
-// Chiffres du groupe. Mettre "" dans valeur pour retirer un chiffre.
-export const CHIFFRES = [
-  { valeur: "17", libelle: "membres, objectif de 20" },
-  { valeur: "4", libelle: "branches" },
-  { valeur: "3", libelle: "produits" },
-];
-
 export type Branche = {
   slug: string;
   nom: string;
   role: string;
+  phrase: string;
 };
 
-export const MERE: Branche = { slug: "le-groupe", nom: BRAND_NAME, role: "la société mère" };
-export const DIGITAL: Branche = { slug: "digital", nom: `${BRAND_SHORT} Digital`, role: "logiciels et IA" };
-export const SERVICES: Branche = { slug: "services", nom: `${BRAND_SHORT} Services`, role: "conseil et prestations" };
-export const VENTURES: Branche = { slug: "ventures", nom: `${BRAND_SHORT} Ventures`, role: "nouveaux projets" };
+export const MERE: Branche = { slug: "le-groupe", nom: BRAND_NAME, role: "la société mère", phrase: "" };
+export const DIGITAL: Branche = { slug: "digital", nom: `${BRAND_SHORT} Digital`, role: "logiciels et IA", phrase: "Nos produits : des applications web pour les entreprises, les écoles et les étudiants." };
+export const SERVICES: Branche = { slug: "services", nom: `${BRAND_SHORT} Services`, role: "conseil et prestations", phrase: "Diagnostic, site vitrine, automatisation et suivi." };
+export const VENTURES: Branche = { slug: "ventures", nom: `${BRAND_SHORT} Ventures`, role: "nouveaux projets", phrase: "Étudier les nouveaux projets du groupe." };
 
 // Les trois branches placées sous la société mère.
 export const BRANCHES: Branche[] = [DIGITAL, SERVICES, VENTURES];
-
-export const SOCIETE_MERE = [
-  { titre: "Elle porte", texte: "La stratégie, la réputation, les ressources et les grands partenariats." },
-  { titre: "Elle détient", texte: "Les marques, les logiciels et toute la propriété intellectuelle du groupe." },
-  {
-    titre: "Elle contrôle",
-    texte: "Chaque branche ou produit pourra devenir une filiale, détenue en majorité par la société mère.",
-  },
-];
 
 export const SOCLE = "Trois applications web sur un même socle, avec un assistant d'intelligence artificielle intégré.";
 
@@ -51,6 +37,5 @@ export const PRESTATIONS = [
 export const PRESTATIONS_PUBLIC = "Au service des entreprises et des organisations.";
 
 export const VENTURES_MISSION = "Étudier les nouveaux projets et les futures participations du groupe.";
-// Vide = non affiché. À valider avant publication : le projet nomme une institution publique.
-export const VENTURES_AMBITION =
-  "Un projet d'intelligence artificielle au service de l'État, que nous souhaitons développer avec la Police nationale d'Haïti.";
+export const AMBITION =
+  "L'intelligence artificielle est au cœur de notre ambition. Après le BTP, l'école et les étudiants, notre socle s'étendra à d'autres secteurs.";

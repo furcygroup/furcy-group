@@ -75,7 +75,7 @@ export function Entete() {
           <LienMenu href="/le-groupe/" className={lienBureau}>
             Le groupe
           </LienMenu>
-          <SousMenu libelle="Branches" liens={BRANCHES_MENU} />
+          <SousMenu libelle="Activités" liens={BRANCHES_MENU} />
           <SousMenu libelle="Produits" liens={PRODUITS_MENU} />
           <LienMenu href="/equipe/" className={lienBureau}>
             Équipe
@@ -101,7 +101,7 @@ export function Entete() {
             <LienMenu href="/le-groupe/" className={lienMobile}>
               Le groupe
             </LienMenu>
-            <GroupeMobile libelle="Branches" liens={BRANCHES_MENU} />
+            <GroupeMobile libelle="Activités" liens={BRANCHES_MENU} />
             <GroupeMobile libelle="Produits" liens={PRODUITS_MENU} />
             <LienMenu href="/equipe/" className={lienMobile}>
               Équipe

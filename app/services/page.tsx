@@ -21,7 +21,7 @@ const Demande = () => (
 export default function Services() {
   return (
     <>
-      <EnTetePage surTitre="Branche 3" titre={`${SERVICES.nom}, le conseil et les prestations`} action={<Demande />}>
+      <EnTetePage titre={`${SERVICES.nom}, le conseil et les prestations`} action={<Demande />}>
         <p>{PRESTATIONS_PUBLIC}</p>
       </EnTetePage>
 

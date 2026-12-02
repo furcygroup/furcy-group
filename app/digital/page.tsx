@@ -18,7 +18,7 @@ const FACON_DE_TRAVAILLER = [
 export default function Digital() {
   return (
     <>
-      <EnTetePage surTitre="Branche 2" titre={`${DIGITAL.nom}, les logiciels et l'IA`}>
+      <EnTetePage titre={`${DIGITAL.nom}, les logiciels et l'IA`}>
         <p>{SOCLE}</p>
       </EnTetePage>
 

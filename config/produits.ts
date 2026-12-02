@@ -10,7 +10,7 @@ export type Produit = {
   slug: string;
   nom: string;
   phrase: string;
-  // Où en est le produit. Vide = non affiché.
+  // Où en est le produit, si c'est publiable. Vide = non affiché. Ne pas nommer de client sans son accord.
   statut: string;
   captures: Capture[];
 };
@@ -19,7 +19,7 @@ export const ORVYNTEK: Produit = {
   slug: "orvyntek",
   nom: "ORVYNTEK",
   phrase: "Le logiciel de gestion des entreprises du BTP",
-  statut: "Pilote chez SKC",
+  statut: "",
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "orvyntek-accueil.webp", legende: "Accueil" },
@@ -32,7 +32,7 @@ export const BIZ_ALL: Produit = {
   slug: "biz-all",
   nom: "BIZ-ALL",
   phrase: "La plateforme de gestion des écoles",
-  statut: "Pilote à l'Institut le Marien",
+  statut: "",
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "biz-all-professeur.webp", legende: "Accueil professeur" },

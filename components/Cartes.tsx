@@ -1,3 +1,4 @@
+import { BRANCHES } from "@/config/groupe";
 import type { Produit } from "@/config/produits";
 import { Capture } from "./Capture";
 import { Lien } from "./Lien";
@@ -25,6 +26,24 @@ export function Cartes({
   );
 }
 
+/* Cartes des trois branches. */
+export function CartesBranches() {
+  return (
+    <ul className="grid gap-4 md:grid-cols-3">
+      {BRANCHES.map((branche) => (
+        <li key={branche.slug} className="flex flex-col rounded-lg bg-fond-doux p-6">
+          <h3 className="text-lg font-bold text-bleu">{branche.nom}</h3>
+          <p className="text-sm font-medium text-sarcelle-fonce">{branche.role}</p>
+          <p className="mt-3">{branche.phrase}</p>
+          <Lien href={`/${branche.slug}/`} className="lien mt-auto inline-flex min-h-11 items-center self-start pt-4">
+            Découvrir<span className="sr-only"> {branche.nom}</span>
+          </Lien>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* Carte d'un produit : capture si elle existe, nom, phrase, statut, lien. */
 export function CarteProduit({ produit }: { produit: Produit }) {
   return (
@@ -41,21 +60,5 @@ export function CarteProduit({ produit }: { produit: Produit }) {
         Découvrir<span className="sr-only"> {produit.nom}</span>
       </Lien>
     </li>
-  );
-}
-
-/* Chiffres du groupe. */
-export function Chiffres({ chiffres }: { chiffres: { valeur: string; libelle: string }[] }) {
-  const visibles = chiffres.filter((chiffre) => chiffre.valeur);
-  if (visibles.length === 0) return null;
-  return (
-    <dl className="grid grid-cols-3 gap-4 text-center">
-      {visibles.map((chiffre) => (
-        <div key={chiffre.libelle} className="flex flex-col-reverse">
-          <dt className="mt-1 text-sm text-texte-secondaire sm:text-base">{chiffre.libelle}</dt>
-          <dd className="text-4xl font-bold text-bleu sm:text-5xl">{chiffre.valeur}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

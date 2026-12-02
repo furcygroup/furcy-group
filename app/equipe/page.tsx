@@ -1,7 +1,7 @@
 import { EnTetePage } from "@/components/EnTetePage";
 import { Lien } from "@/components/Lien";
 import { Titre } from "@/components/Titre";
-import { CHIFFRES, MERE, BRANCHES } from "@/config/groupe";
+import { MERE, BRANCHES } from "@/config/groupe";
 import { MEMBRES, type CleBranche, type Membre } from "@/config/equipe";
 import { BRAND_NAME } from "@/config/site";
 import { lireImage } from "@/lib/images";
@@ -54,7 +54,6 @@ function CarteMembre({ membre }: { membre: Membre }) {
 }
 
 export default function Equipe() {
-  const effectif = CHIFFRES.find((chiffre) => chiffre.libelle.startsWith("membres"));
   const groupes = ORDRE.map((groupe) => ({
     ...groupe,
     membres: MEMBRES.filter((membre) => membre.branche === groupe.cle && membre.nom.trim()),
@@ -63,12 +62,7 @@ export default function Equipe() {
   return (
     <>
       <EnTetePage titre="Équipe">
-        {effectif?.valeur && (
-          <p>
-            <strong className="text-bleu">{effectif.valeur}</strong> {effectif.libelle}, répartis dans les quatre
-            branches du groupe.
-          </p>
-        )}
+        <p>Ingénieurs, informaticiens, économistes et juristes.</p>
       </EnTetePage>
 
       {groupes.map((groupe, index) => (
