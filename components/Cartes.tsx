@@ -34,7 +34,7 @@ export function CartesBranches() {
       {BRANCHES.map((branche) => (
         <li key={branche.slug} className="carte group relative flex cursor-pointer flex-col rounded-lg border border-transparent bg-fond-doux p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-bleu-vif">
           <h3 className="text-lg font-bold text-bleu">
-            <Lien href={`/${branche.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline underline-offset-4">
+            <Lien href={`/${branche.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none transition-colors group-hover:text-bleu-vif">
               {branche.nom}
             </Lien>
           </h3>
@@ -58,7 +58,7 @@ export function CarteProduit({ produit }: { produit: Produit }) {
       <div className="flex items-center gap-3">
         <IconeProduit slug={produit.slug} taille="h-12 w-12" />
         <h3 className="text-xl font-bold text-bleu">
-          <Lien href={`/${produit.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline underline-offset-4">
+          <Lien href={`/${produit.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none transition-colors group-hover:text-bleu-vif">
             {produit.nom}
           </Lien>
         </h3>
