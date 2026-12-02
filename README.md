@@ -7,4 +7,4 @@ Site statique en français (Next.js + Tailwind) : le groupe, ses quatre branches
 - **Remplacer le logo** : `public/logo.png` (symbole carré, fond transparent), `app/icon.png`, `app/apple-icon.png` et `public/partage.png`.
 - **Ajouter les captures** : fichiers WebP dans `public/captures/`, sous les noms de `config/produits.ts` (1200 px de large, 100 Ko au plus).
 - **Essayer en local** : `npm install`, puis `npm run dev`.
-- **Déployer** : `npm run build` produit `out/`. Sur GitHub Pages, régler Settings > Pages > Source sur « GitHub Actions » : chaque envoi sur `main` publie le site.
+- **Déployer** : le site est publié par Vercel à chaque envoi sur `main` (`vercel.json` force le réglage Next.js). Pour un domaine à soi, renseigner `SITE_URL` dans `config/site.ts`.

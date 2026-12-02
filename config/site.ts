@@ -50,9 +50,9 @@ export const LEGAL = {
 };
 
 // Adresse publique du site, sans barre finale. Elle sert aux balises SEO et au sitemap.
-// Si elle contient un sous-dossier (cas de GitHub Pages), le site est construit pour ce sous-dossier.
-export const SITE_URL = "https://theodorisrollens2000-ux.github.io/synkora-group";
+// Vide : sur Vercel, l'adresse de production du projet (xxx.vercel.app) est prise automatiquement.
+// Avec un domaine à soi, l'écrire ici, par exemple "https://synkora-group.com".
+export const SITE_URL = "";
 
 // Hébergeur cité dans les mentions légales. À modifier si le site change d'hébergement.
-export const HEBERGEUR =
-  "GitHub Pages, service opéré par GitHub, Inc., 88 Colin P. Kelly Jr Street, San Francisco, CA 94107, États-Unis";
+export const HEBERGEUR = "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis";
