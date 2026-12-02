@@ -52,7 +52,7 @@ export const BIZ_ALL: Produit = {
 export const STUDYNK: Produit = {
   slug: "studynk",
   nom: "StudyNK",
-  phrase: "La plateforme sociale des étudiants",
+  phrase: "La plateforme sociale pour apprendre et partager",
   statut: "Déjà utilisée par des étudiants",
   url: STUDYNK_URL,
   // TODO : ajouter le fichier dans public/captures/ (carte de la page d'accueil).
