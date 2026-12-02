@@ -1,4 +1,3 @@
-import { DefileEcrans } from "@/components/DefileEcrans";
 import { Bloc, BlocCaptures, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { STUDYNK } from "@/config/produits";
 import { STUDYNK_RESEAUX } from "@/config/site";
@@ -17,8 +16,6 @@ export default function PageStudynk() {
   return (
     <>
       <OuvertureProduit produit={STUDYNK} texte={PRESENTATION} />
-
-      <DefileEcrans produit={STUDYNK} />
 
       <div className="page pb-16 pt-4 sm:pb-20">
         <Bloc titre="Fonctions">
