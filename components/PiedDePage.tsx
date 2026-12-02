@@ -6,7 +6,8 @@ import { Lien } from "./Lien";
 import { Marque } from "./Marque";
 import { Reseaux } from "./Reseaux";
 
-const lien = "inline-flex min-h-11 items-center text-texte underline-offset-4 hover:text-bleu hover:underline";
+const lien =
+  "inline-flex min-h-9 items-center text-[15px] text-texte underline-offset-4 hover:text-bleu hover:underline lg:min-h-11 lg:text-base";
 
 /* Identité légale : seules les lignes renseignées dans config/site.ts existent. */
 export const lignesLegales = () =>
@@ -23,8 +24,8 @@ export function PiedDePage() {
 
   return (
     <footer className="border-t border-filet bg-white">
-      <div className="page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
-        <div>
+      <div className="page grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:py-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
+        <div className="col-span-2 lg:col-span-1">
           <Marque chargementDiffere />
           {BRAND_SIGNATURE && <p className="mt-4 font-medium">{BRAND_SIGNATURE}</p>}
           {CONTACT_EMAIL && (
@@ -33,14 +34,14 @@ export function PiedDePage() {
             </a>
           )}
           {WHATSAPP && (
-            <a href={lienWhatsApp()} className={`${lien} block`}>
+            <a href={lienWhatsApp()} className={`${lien.replace("inline-flex", "")} hidden lg:flex`}>
               WhatsApp : {WHATSAPP}
             </a>
           )}
           <Reseaux />
         </div>
 
-        <nav aria-label="Le groupe">
+        <nav aria-label="Le groupe" className="row-span-2 lg:row-span-1">
           <ul>
             <li>
               <Lien href="/le-groupe/" className={lien}>

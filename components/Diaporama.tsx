@@ -151,12 +151,12 @@ export function Diaporama({
 
       {/* Sous les appareils : accès au site et barres de progression */}
       {(lien || barres) && (
-        <div className="mt-8 flex flex-col items-center gap-5 sm:mt-10 sm:flex-row sm:justify-between">
+        <div className="mt-6 flex flex-col-reverse items-center gap-3 sm:mt-10 sm:flex-row sm:justify-between sm:gap-4">
           {lien ? (
             <a
               href={lien}
               rel="noopener"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-bleu px-6 py-2.5 font-bold text-white transition-colors hover:bg-bleu-vif"
+              className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap font-bold text-bleu transition-colors hover:text-bleu-vif sm:rounded-full sm:bg-bleu sm:px-6 sm:py-2.5 sm:text-white sm:hover:bg-bleu-vif sm:hover:text-white"
             >
               Accéder à {nom} <Fleche />
             </a>
