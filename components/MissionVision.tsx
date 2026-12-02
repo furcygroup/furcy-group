@@ -1,0 +1,22 @@
+import { Titre } from "./Titre";
+
+export const MISSION =
+  "Donner aux entreprises, aux écoles et aux étudiants haïtiens des outils simples et fiables pour s'organiser et grandir.";
+export const VISION =
+  "Un même socle technique, étendu secteur après secteur, pour que chaque organisation gère sa vie sans papier.";
+
+/* Mission et vision, en deux colonnes à partir de la tablette. */
+export function MissionVision() {
+  return (
+    <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+      <div>
+        <Titre>Mission</Titre>
+        <p className="mt-6 text-lg">{MISSION}</p>
+      </div>
+      <div>
+        <Titre>Vision</Titre>
+        <p className="mt-6 text-lg">{VISION}</p>
+      </div>
+    </div>
+  );
+}
