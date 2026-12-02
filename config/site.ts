@@ -15,6 +15,27 @@ export const IMAGE_PARTAGE = "/partage.png";
 export const CONTACT_EMAIL = "contact@synkora-group.com";
 export const WHATSAPP = "+50934876325";
 
+// Pages officielles sur les réseaux sociaux (adresse complète). Vide = icône non affichée.
+// TODO : renseigner les comptes officiels quand ils existent.
+export const RESEAUX = {
+  facebook: "",
+  tiktok: "",
+  instagram: "",
+  linkedin: "",
+  x: "",
+  youtube: "",
+};
+
+// Comptes officiels de StudyNK, affichés sur sa page. Vide = icône non affichée.
+// TODO : renseigner les comptes de StudyNK.
+export const STUDYNK_RESEAUX = {
+  instagram: "",
+  facebook: "",
+  tiktok: "",
+  x: "",
+  youtube: "",
+};
+
 // TODO : adresse de StudyNK. Tant qu'elle est vide, le bouton « Rejoindre StudyNK » n'est pas affiché.
 export const STUDYNK_URL = "";
 

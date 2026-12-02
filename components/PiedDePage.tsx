@@ -5,6 +5,7 @@ import { lienWhatsApp } from "@/lib/site";
 import { documentsPresents } from "@/lib/documents";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
+import { Reseaux } from "./Reseaux";
 
 const lien = "inline-flex min-h-11 items-center text-texte underline-offset-4 hover:text-bleu hover:underline";
 
@@ -37,6 +38,7 @@ export function PiedDePage() {
               WhatsApp : {WHATSAPP}
             </a>
           )}
+          <Reseaux />
         </div>
 
         <nav aria-label="Le groupe">

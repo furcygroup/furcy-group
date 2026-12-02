@@ -1,6 +1,7 @@
 import { Bloc, BlocCaptures, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { STUDYNK } from "@/config/produits";
-import { STUDYNK_URL } from "@/config/site";
+import { STUDYNK_RESEAUX, STUDYNK_URL } from "@/config/site";
+import { Reseaux } from "@/components/Reseaux";
 import { balises } from "@/lib/meta";
 
 const PRESENTATION = `${STUDYNK.nom} réunit les étudiants sur une même plateforme pour apprendre et partager.`;
@@ -28,6 +29,12 @@ export default function PageStudynk() {
         <Bloc titre="Fonctions">
           <Liste elements={["Profils", "Contenus", "Groupes", "Partage"]} />
         </Bloc>
+
+        {Object.values(STUDYNK_RESEAUX).some((adresse) => adresse.trim()) && (
+          <Bloc titre={`Suivre ${STUDYNK.nom}`}>
+            <Reseaux reseaux={STUDYNK_RESEAUX} avecContact={false} nom={STUDYNK.nom} />
+          </Bloc>
+        )}
 
         <BlocCaptures produit={STUDYNK} />
 
