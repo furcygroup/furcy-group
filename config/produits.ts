@@ -77,8 +77,8 @@ export const STUDYNK: Produit = {
   ecrans: [],
   ecransMobile: [
     { fichier: "studynk-fil.webp", legende: "Le fil" },
-    { fichier: "studynk-appel-groupe.webp", legende: "Appel de groupe en vidéo" },
-    { fichier: "studynk-live.webp", legende: "Live avec tableau partagé" },
+    { fichier: "studynk-photos.webp", legende: "Publication avec photos" },
+    { fichier: "studynk-evenement.webp", legende: "Page d'un événement" },
     { fichier: "studynk-decouvrir.webp", legende: "Découvrir" },
   ],
   // TODO : ajouter le fichier dans public/captures/ (carte de la page d'accueil).

@@ -87,9 +87,9 @@ export function Diaporama({
   const telephone = telephones.length > 0 && (
     <div
       aria-hidden={lien ? true : undefined}
-      className="absolute bottom-0 right-0 z-10 w-[24%] rounded-[1.4rem] bg-[#151b27] p-1.5 shadow-[0_30px_50px_-20px_rgba(21,27,39,0.6)] sm:w-[20%] sm:rounded-[2rem] sm:p-2"
+      className="w-[22%] shrink-0 rounded-[1.1rem] bg-[#151b27] p-1 shadow-[0_30px_50px_-20px_rgba(21,27,39,0.6)] sm:w-[19%] sm:rounded-[2rem] sm:p-2"
     >
-      <div className="relative aspect-[780/1688] overflow-hidden rounded-[1.05rem] bg-white sm:rounded-[1.55rem]">
+      <div className="relative aspect-[780/1688] overflow-hidden rounded-[0.85rem] bg-white sm:rounded-[1.55rem]">
         {telephones.map((ecran, rang) => (
           <img
             key={ecran.src}
@@ -135,10 +135,9 @@ export function Diaporama({
 
   return (
     <div ref={cadre} onMouseEnter={() => setSurvol(true)} onMouseLeave={() => setSurvol(false)}>
-      {/* Appareils : l'ordinateur, et le téléphone posé devant à droite */}
-      <div className={`relative ${telephones.length > 0 ? "pb-6 pr-[12%] sm:pb-10" : "mx-auto w-[88%]"}`}>
-        {telephone}
-        <div className={`drop-shadow-[0_40px_45px_rgba(31,63,191,0.28)] ${telephones.length > 0 ? "ml-[4%]" : ""}`}>
+      {/* Appareils : l'ordinateur et, à côté, le téléphone */}
+      <div className={telephones.length > 0 ? "flex items-end gap-[4%]" : "mx-auto w-[88%]"}>
+        <div className={`drop-shadow-[0_40px_45px_rgba(31,63,191,0.28)] ${telephones.length > 0 ? "min-w-0 flex-1 px-[3%]" : ""}`}>
           {lien ? (
             <a href={lien} rel="noopener" aria-label={`Accéder à ${nom}`} className="block">
               {ordinateur}
@@ -147,6 +146,7 @@ export function Diaporama({
             ordinateur
           )}
         </div>
+        {telephone}
       </div>
 
       {/* Sous les appareils : accès au site et barres de progression */}
