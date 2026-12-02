@@ -92,8 +92,7 @@ export default function Accueil() {
         <div className="page py-16 sm:py-20">
           <Titre id="equipe">Notre équipe</Titre>
           <p className="mt-6 max-w-2xl text-lg">
-            Ingénieurs, informaticiens, économistes et juristes, nous construisons des outils adaptés aux réalités du
-            pays.
+            Nous construisons des outils adaptés aux réalités du pays.
           </p>
           {premiere && (
             <div className="mt-12">
