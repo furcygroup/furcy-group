@@ -1,7 +1,7 @@
 /*
  * Documents publics du groupe, page Documents. Les fichiers PDF sont placés dans public/documents/.
  * Un document dont le fichier n'existe pas n'est pas affiché ; sans aucun document,
- * la page affiche un court message d'attente.
+ * la page ne montre que son titre.
  *
  * Document : {
  *   titre: "Code de conduite",

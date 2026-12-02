@@ -1,9 +1,8 @@
 import { EnTetePage } from "@/components/EnTetePage";
-import { Lien } from "@/components/Lien";
 import { BRAND_NAME } from "@/config/site";
 import { documentsPresents } from "@/lib/documents";
 import { balises } from "@/lib/meta";
-import { fichier, lienContact } from "@/lib/site";
+import { fichier } from "@/lib/site";
 
 export const metadata = balises({
   titre: "Documents",
@@ -27,16 +26,8 @@ export default function Documents() {
         <p>Les documents fondamentaux du groupe, à télécharger.</p>
       </EnTetePage>
 
-      <div className="page py-14 sm:py-20">
-        {documents.length === 0 && (
-          // TODO : déposer les versions publiques adoptées (config/documents.ts et public/documents/).
-          <div className="max-w-2xl">
-            <p className="text-lg">Les documents fondamentaux du groupe seront publiés ici après leur adoption.</p>
-            <Lien href={lienContact()} className="bouton bouton-contour mt-8">
-              Nous contacter
-            </Lien>
-          </div>
-        )}
+      <div className="page py-14 empty:hidden sm:py-20">
+        {/* TODO : déposer les versions publiques adoptées (config/documents.ts et public/documents/). */}
         <ul className="grid gap-6 empty:hidden md:grid-cols-2">
           {documents.map((document) => (
             <li key={document.fichier} className="flex flex-col rounded-lg bg-fond-doux p-8">
