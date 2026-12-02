@@ -79,6 +79,9 @@ export function Entete() {
           <LienMenu href="/equipe/" className={lienBureau}>
             Équipe
           </LienMenu>
+          <LienMenu href="/actualites/" className={lienBureau}>
+            Actualités
+          </LienMenu>
           {avecDocuments && (
             <LienMenu href="/documents/" className={lienBureau}>
               Documents
@@ -108,6 +111,9 @@ export function Entete() {
             </LienMenu>
             <LienMenu href="/equipe/" className={lienMobile}>
               Équipe
+            </LienMenu>
+            <LienMenu href="/actualites/" className={lienMobile}>
+              Actualités
             </LienMenu>
             {avecDocuments && (
               <LienMenu href="/documents/" className={lienMobile}>

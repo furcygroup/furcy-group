@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BRANCHES } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
+import { actualites } from "@/lib/actualites";
 import { documentsPresents } from "@/lib/documents";
 import { adresse } from "@/lib/site";
 
@@ -13,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...BRANCHES.map((branche) => `/${branche.slug}/`),
     ...PRODUITS.map((produit) => `/${produit.slug}/`),
     "/equipe/",
+    "/actualites/",
+    ...actualites().map((article) => `/actualites/${article.slug}/`),
     ...(documentsPresents().length > 0 ? ["/documents/"] : []),
     "/contact/",
     "/mentions-legales/",

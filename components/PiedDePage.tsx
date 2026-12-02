@@ -60,6 +60,11 @@ export function PiedDePage() {
                 Équipe
               </Lien>
             </li>
+            <li>
+              <Lien href="/actualites/" className={lien}>
+                Actualités
+              </Lien>
+            </li>
             {documentsPresents().length > 0 && (
               <li>
                 <Lien href="/documents/" className={lien}>

@@ -1,4 +1,6 @@
 import { BandeauFinal } from "@/components/BandeauFinal";
+import { CarteActualite } from "@/components/CarteActualite";
+import { actualites } from "@/lib/actualites";
 import { Bande } from "@/components/Bande";
 import { CartesBranches } from "@/components/Cartes";
 import { GrilleMembres } from "@/components/Equipe";
@@ -16,6 +18,7 @@ export const metadata = balises({ description: `${PRESENTATION.accroche} ${PRESE
 
 export default function Accueil() {
   const premiere = rubriquesRemplies()[0];
+  const dernieres = actualites().slice(0, 3);
 
   return (
     <>
@@ -87,6 +90,25 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+
+      {/* Actualités : les trois dernières, s'il y en a */}
+      {dernieres.length > 0 && (
+        <section aria-labelledby="actualites" className="border-t border-filet bg-fond-doux">
+          <div className="page py-16 sm:py-20">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <Titre id="actualites">Actualités</Titre>
+              <Lien href="/actualites/" className="lien inline-flex min-h-11 items-center">
+                Toutes les actualités
+              </Lien>
+            </div>
+            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {dernieres.map((article) => (
+                <CarteActualite key={article.slug} article={article} />
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <BandeauFinal />
     </>
