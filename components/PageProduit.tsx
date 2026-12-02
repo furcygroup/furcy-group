@@ -19,7 +19,7 @@ export function OuvertureProduit({
   return (
     <section className="relative border-b border-filet bg-white">
       <Bande />
-      <div className="page py-14 sm:py-20">
+      <div className="entree page py-14 sm:py-20">
         <p className="text-sm font-bold uppercase tracking-wide">
           <Lien href={`/${DIGITAL.slug}/`} className="text-sarcelle-fonce underline-offset-4 hover:underline">
             {DIGITAL.nom}

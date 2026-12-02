@@ -17,7 +17,7 @@ export function Cartes({
       {elements
         .filter((element) => element.texte)
         .map((element) => (
-          <li key={element.titre} className="rounded-lg bg-fond-doux p-6">
+          <li key={element.titre} className="carte rounded-lg border border-transparent bg-fond-doux p-6">
             <h3 className="text-lg font-bold text-bleu">{element.titre}</h3>
             <p className="mt-2">{element.texte}</p>
           </li>
@@ -31,7 +31,7 @@ export function CartesBranches() {
   return (
     <ul className="grid gap-4 md:grid-cols-3">
       {BRANCHES.map((branche) => (
-        <li key={branche.slug} className="flex flex-col rounded-lg bg-fond-doux p-6">
+        <li key={branche.slug} className="carte flex flex-col rounded-lg border border-transparent bg-fond-doux p-6">
           <h3 className="text-lg font-bold text-bleu">{branche.nom}</h3>
           <p className="text-sm font-medium text-sarcelle-fonce">{branche.role}</p>
           <p className="mt-3">{branche.phrase}</p>
@@ -47,7 +47,7 @@ export function CartesBranches() {
 /* Carte d'un produit : capture si elle existe, nom, phrase, statut, lien. */
 export function CarteProduit({ produit }: { produit: Produit }) {
   return (
-    <li className="flex flex-col rounded-xl border border-filet bg-white p-6">
+    <li className="carte flex flex-col rounded-xl border border-filet bg-white p-6">
       {produit.captures[0] && (
         <div className="mb-6 empty:hidden">
           <Capture capture={produit.captures[0]} produit={produit.nom} vignette />

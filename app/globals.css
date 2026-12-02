@@ -121,3 +121,77 @@
     color: var(--color-bleu-vif);
   }
 }
+
+/*
+ * Animations légères. La classe « anime » est posée sur <html> par un petit script,
+ * sauf si le visiteur a demandé de réduire les animations.
+ */
+@keyframes monter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dessiner {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Ouverture des pages : les éléments arrivent l'un après l'autre (sans JavaScript). */
+.anime .entree > * {
+  animation: monter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anime .entree > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.anime .entree > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.anime .entree > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.anime .entree > :nth-child(n + 5) {
+  animation-delay: 0.32s;
+}
+
+/* Bande aux couleurs du logo : elle se dessine de haut en bas. */
+.anime .bande {
+  animation: dessiner 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: top;
+}
+
+/* Au défilement : les blocs marqués par le script glissent en place en entrant à l'écran. */
+.anime [data-apparition] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delai, 0s);
+}
+.anime [data-apparition].visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cartes : légère montée au survol. */
+.carte {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .anime .carte:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-bleu-vif);
+  }
+}

@@ -22,7 +22,7 @@ export default function Accueil() {
       {/* Ouverture */}
       <section className="relative border-b border-filet bg-white">
         <Bande />
-        <div className="page py-16 sm:py-24">
+        <div className="entree page py-16 sm:py-24">
           <SurTitre>{BRAND_NAME}</SurTitre>
           <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-[1.1] text-bleu sm:text-5xl lg:text-6xl">
             {PRESENTATION.accroche}

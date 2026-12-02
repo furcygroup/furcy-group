@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Entete } from "@/components/Entete";
+import { Apparitions } from "@/components/Apparitions";
 import { PiedDePage } from "@/components/PiedDePage";
 import { BRAND_NAME, BRAND_SHORT, CONTACT_EMAIL, LOGO } from "@/config/site";
 import { adresse } from "@/lib/site";
@@ -33,7 +34,16 @@ const organisation = {
 
 export default function Gabarit({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+      <head>
+        {/* Active les animations, sauf si le visiteur a demandé de les réduire. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anime')",
+          }}
+        />
+      </head>
       <body>
         <a
           href="#contenu"
@@ -44,6 +54,7 @@ export default function Gabarit({ children }: { children: ReactNode }) {
         <Entete />
         <main id="contenu">{children}</main>
         <PiedDePage />
+        <Apparitions />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
       </body>
     </html>

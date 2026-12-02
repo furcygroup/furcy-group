@@ -17,7 +17,7 @@ export function EnTetePage({
   return (
     <section className="relative border-b border-filet bg-white">
       <Bande />
-      <div className="page py-14 sm:py-20">
+      <div className="entree page py-14 sm:py-20">
         {surTitre && <SurTitre>{surTitre}</SurTitre>}
         <h1 className="mt-2 text-4xl font-bold leading-tight text-bleu sm:text-5xl">
           {titre}
