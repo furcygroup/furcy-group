@@ -1,5 +1,4 @@
 import { PRODUITS } from "@/config/produits";
-import { lienContact } from "@/lib/site";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
 import { Deroulant, LienMenu } from "./Menu";
@@ -83,12 +82,6 @@ export function Entete() {
                       <LienMenu href="/documents/" className={lienBureau}>
               Documents
             </LienMenu>
-          <LienMenu href="/contact/" className={lienBureau}>
-            Contact
-          </LienMenu>
-          <Lien href={lienContact()} className="bouton bouton-plein ml-3">
-            Nous contacter
-          </Lien>
         </nav>
 
         {/* Téléphone et tablette : tout est listé directement, sans sous-menu. */}
@@ -114,12 +107,6 @@ export function Entete() {
                           <LienMenu href="/documents/" className={lienMobile}>
                 Documents
               </LienMenu>
-            <LienMenu href="/contact/" className={lienMobile}>
-              Contact
-            </LienMenu>
-            <Lien href={lienContact()} className="bouton bouton-plein mt-4 w-full">
-              Nous contacter
-            </Lien>
           </nav>
         </Deroulant>
       </div>

@@ -1,6 +1,6 @@
 import { Bloc, BlocCaptures, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { STUDYNK } from "@/config/produits";
-import { STUDYNK_RESEAUX, STUDYNK_URL } from "@/config/site";
+import { STUDYNK_RESEAUX } from "@/config/site";
 import { Reseaux } from "@/components/Reseaux";
 import { balises } from "@/lib/meta";
 
@@ -12,18 +12,10 @@ export const metadata = balises({
   chemin: `/${STUDYNK.slug}/`,
 });
 
-/* Le bouton n'existe que lorsque STUDYNK_URL est renseignée dans config/site.ts. */
-const Rejoindre = () =>
-  STUDYNK_URL ? (
-    <a href={STUDYNK_URL} className="bouton bouton-plein">
-      Rejoindre {STUDYNK.nom}
-    </a>
-  ) : null;
-
 export default function PageStudynk() {
   return (
     <>
-      <OuvertureProduit produit={STUDYNK} texte={PRESENTATION} action={STUDYNK_URL ? <Rejoindre /> : null} />
+      <OuvertureProduit produit={STUDYNK} texte={PRESENTATION} />
 
       <div className="page pb-16 pt-4 sm:pb-20">
         <Bloc titre="Fonctions">
@@ -37,12 +29,6 @@ export default function PageStudynk() {
         )}
 
         <BlocCaptures produit={STUDYNK} />
-
-        {STUDYNK_URL && (
-          <div className="border-t border-filet pt-10">
-            <Rejoindre />
-          </div>
-        )}
       </div>
     </>
   );

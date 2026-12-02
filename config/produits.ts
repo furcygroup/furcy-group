@@ -16,6 +16,9 @@ export type Produit = {
   statut: string;
   // Adresse de l'application en ligne. Vide = pas de lien « Ouvrir ».
   url: string;
+  // Interface de la plateforme, montrée en grand sur sa page dans un cadre de navigateur
+  // et cliquable vers son site (fichier WebP dans public/captures/, environ 1600 x 1000).
+  apercu: string;
   captures: Capture[];
 };
 
@@ -26,6 +29,8 @@ export const ORVYNTEK: Produit = {
   statut: "",
   // TODO : adresse de l'application ORVYNTEK.
   url: "",
+  // TODO : ajouter l'interface dans public/captures/.
+  apercu: "orvyntek-interface.webp",
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "orvyntek-accueil.webp", legende: "Accueil" },
@@ -41,6 +46,8 @@ export const BIZ_ALL: Produit = {
   statut: "",
   // TODO : adresse de l'application BIZ-ALL.
   url: "",
+  // TODO : ajouter l'interface dans public/captures/.
+  apercu: "biz-all-interface.webp",
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "biz-all-professeur.webp", legende: "Accueil professeur" },
@@ -56,6 +63,8 @@ export const STUDYNK: Produit = {
   phrase: "Apprendre, partager et rencontrer des gens autour de ce qu'on aime",
   statut: "Déjà utilisée par des étudiants",
   url: STUDYNK_URL,
+  // TODO : ajouter l'interface dans public/captures/.
+  apercu: "studynk-interface.webp",
   // TODO : ajouter le fichier dans public/captures/ (carte de la page d'accueil).
   captures: [{ fichier: "studynk-accueil.webp", legende: "Accueil" }],
 };

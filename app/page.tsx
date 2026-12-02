@@ -1,4 +1,3 @@
-import { BandeauFinal } from "@/components/BandeauFinal";
 import { CarteActualite } from "@/components/CarteActualite";
 import { actualites } from "@/lib/actualites";
 import { Rubans } from "@/components/Rubans";
@@ -12,7 +11,6 @@ import { BRANCHES, PRESENTATION } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
 import { BRAND_NAME } from "@/config/site";
 import { balises } from "@/lib/meta";
-import { lienContact } from "@/lib/site";
 
 export const metadata = balises({ description: `${PRESENTATION.accroche} ${PRESENTATION.metier}`, chemin: "/" });
 
@@ -104,14 +102,9 @@ export default function Accueil() {
             <Lien href="/equipe/" className="bouton bouton-contour">
               Toute l'équipe
             </Lien>
-            <Lien href={lienContact("rejoindre")} className="bouton bouton-contour">
-              Nous rejoindre
-            </Lien>
           </div>
         </div>
       </section>
-
-      <BandeauFinal />
     </>
   );
 }

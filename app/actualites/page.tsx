@@ -1,10 +1,8 @@
 import { CarteActualite } from "@/components/CarteActualite";
 import { EnTetePage } from "@/components/EnTetePage";
-import { Lien } from "@/components/Lien";
-import { BRAND_NAME, WHATSAPP } from "@/config/site";
+import { BRAND_NAME } from "@/config/site";
 import { actualites } from "@/lib/actualites";
 import { balises } from "@/lib/meta";
-import { lienContact, lienWhatsApp } from "@/lib/site";
 
 export const metadata = balises({
   titre: "Actualités",
@@ -32,16 +30,6 @@ export default function Actualites() {
           // TODO : publier le premier article dans content/actualites/ (voir LISEZMOI.md).
           <div className="max-w-2xl">
             <p className="text-lg">Les premières actualités seront publiées ici.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {WHATSAPP && (
-                <a href={lienWhatsApp()} className="bouton bouton-plein" rel="noopener">
-                  Nous écrire sur WhatsApp
-                </a>
-              )}
-              <Lien href={lienContact()} className="bouton bouton-contour">
-                Nous contacter
-              </Lien>
-            </div>
           </div>
         )}
       </div>

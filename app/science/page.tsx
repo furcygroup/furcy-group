@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { BandeauFinal } from "@/components/BandeauFinal";
 import { EnTetePage } from "@/components/EnTetePage";
 import { SCIENCE, SCIENCE_TEXTE } from "@/config/groupe";
 import { balises } from "@/lib/meta";
@@ -15,7 +14,6 @@ export default function Science() {
       <EnTetePage titre={`${SCIENCE.nom}, ${SCIENCE.role}`}>
         <p>{SCIENCE_TEXTE}</p>
       </EnTetePage>
-      <BandeauFinal />
     </>
   );
 }

@@ -1,8 +1,6 @@
-import { Lien } from "@/components/Lien";
 import { Bloc, BlocCaptures, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { ORVYNTEK } from "@/config/produits";
 import { balises } from "@/lib/meta";
-import { lienContact } from "@/lib/site";
 
 export const metadata = balises({
   titre: ORVYNTEK.nom,
@@ -10,23 +8,10 @@ export const metadata = balises({
   chemin: `/${ORVYNTEK.slug}/`,
 });
 
-const Demonstration = () => (
-  <div className="flex flex-col gap-3 sm:flex-row">
-    <Lien href={lienContact(ORVYNTEK.slug)} className="bouton bouton-plein">
-      Demander une démonstration
-    </Lien>
-    {ORVYNTEK.url && (
-      <a href={ORVYNTEK.url} className="bouton bouton-contour" rel="noopener">
-        Ouvrir {ORVYNTEK.nom}
-      </a>
-    )}
-  </div>
-);
-
 export default function PageOrvyntek() {
   return (
     <>
-      <OuvertureProduit produit={ORVYNTEK} action={<Demonstration />} />
+      <OuvertureProduit produit={ORVYNTEK} />
 
       <div className="page pb-16 pt-4 sm:pb-20">
         <Bloc titre="Pour qui">
@@ -59,10 +44,6 @@ export default function PageOrvyntek() {
         </Bloc>
 
         <BlocCaptures produit={ORVYNTEK} />
-
-        <div className="border-t border-filet pt-10">
-          <Demonstration />
-        </div>
       </div>
     </>
   );

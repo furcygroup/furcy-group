@@ -1,8 +1,6 @@
-import { Lien } from "@/components/Lien";
 import { Bloc, BlocCaptures, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { BIZ_ALL } from "@/config/produits";
 import { balises } from "@/lib/meta";
-import { lienContact } from "@/lib/site";
 
 export const metadata = balises({
   titre: BIZ_ALL.nom,
@@ -10,23 +8,10 @@ export const metadata = balises({
   chemin: `/${BIZ_ALL.slug}/`,
 });
 
-const Demonstration = () => (
-  <div className="flex flex-col gap-3 sm:flex-row">
-    <Lien href={lienContact(BIZ_ALL.slug)} className="bouton bouton-plein">
-      Demander une démonstration
-    </Lien>
-    {BIZ_ALL.url && (
-      <a href={BIZ_ALL.url} className="bouton bouton-contour" rel="noopener">
-        Ouvrir {BIZ_ALL.nom}
-      </a>
-    )}
-  </div>
-);
-
 export default function PageBizAll() {
   return (
     <>
-      <OuvertureProduit produit={BIZ_ALL} action={<Demonstration />} />
+      <OuvertureProduit produit={BIZ_ALL} />
 
       <div className="page pb-16 pt-4 sm:pb-20">
         <Bloc titre="Quatre espaces">
@@ -58,10 +43,6 @@ export default function PageBizAll() {
         </Bloc>
 
         <BlocCaptures produit={BIZ_ALL} />
-
-        <div className="border-t border-filet pt-10">
-          <Demonstration />
-        </div>
       </div>
     </>
   );

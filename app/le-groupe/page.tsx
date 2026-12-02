@@ -1,4 +1,3 @@
-import { BandeauFinal } from "@/components/BandeauFinal";
 import { CartesBranches } from "@/components/Cartes";
 import { EnTetePage } from "@/components/EnTetePage";
 import { MissionVision } from "@/components/MissionVision";
@@ -45,8 +44,6 @@ export default function LeGroupe() {
           <p className="mt-6 max-w-3xl text-lg">{AMBITION}</p>
         </div>
       </section>
-
-      <BandeauFinal />
     </>
   );
 }
