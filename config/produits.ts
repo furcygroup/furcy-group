@@ -21,6 +21,8 @@ export type Produit = {
   apercu: string;
   // Logo du produit (carré, dans public/logos/). Vide = icône dessinée aux couleurs du groupe.
   logo?: string;
+  // Écrans de l'application sur téléphone, qui défilent sur la page du produit (public/ecrans/).
+  ecrans?: Capture[];
   captures: Capture[];
 };
 
@@ -67,6 +69,12 @@ export const STUDYNK: Produit = {
   url: STUDYNK_URL,
   apercu: "studynk-interface.webp",
   logo: "/logos/studynk.png",
+  ecrans: [
+    { fichier: "studynk-fil.webp", legende: "Le fil" },
+    { fichier: "studynk-appel-groupe.webp", legende: "Appels de groupe en vidéo" },
+    { fichier: "studynk-live.webp", legende: "Lives et tableau partagé" },
+    { fichier: "studynk-decouvrir.webp", legende: "Découvrir personnes, événements et lives" },
+  ],
   // TODO : ajouter le fichier dans public/captures/ (carte de la page d'accueil).
   captures: [{ fichier: "studynk-accueil.webp", legende: "Accueil" }],
 };

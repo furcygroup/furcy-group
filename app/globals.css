@@ -231,3 +231,29 @@
     transform: scale(1.08) rotate(-4deg);
   }
 }
+
+/* Écrans d'application qui défilent à l'horizontale (rangée doublée, boucle continue). */
+@keyframes defiler {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.defile-cadre {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.anime .defile {
+  animation: defiler 45s linear infinite;
+}
+.anime .defile-cadre {
+  overflow: hidden;
+}
+.anime .defile:hover {
+  animation-play-state: paused;
+}
+/* Sans animation, la copie de la rangée ne sert à rien. */
+html:not(.anime) .defile [aria-hidden="true"] {
+  display: none;
+}
