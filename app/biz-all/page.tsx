@@ -11,9 +11,16 @@ export const metadata = balises({
 });
 
 const Demonstration = () => (
-  <Lien href={lienContact(BIZ_ALL.slug)} className="bouton bouton-plein">
-    Demander une démonstration
-  </Lien>
+  <div className="flex flex-col gap-3 sm:flex-row">
+    <Lien href={lienContact(BIZ_ALL.slug)} className="bouton bouton-plein">
+      Demander une démonstration
+    </Lien>
+    {BIZ_ALL.url && (
+      <a href={BIZ_ALL.url} className="bouton bouton-contour" rel="noopener">
+        Ouvrir {BIZ_ALL.nom}
+      </a>
+    )}
+  </div>
 );
 
 export default function PageBizAll() {

@@ -4,6 +4,8 @@
  * La première capture de chaque produit sert aussi à sa carte sur l'accueil et la page Digital.
  */
 
+import { STUDYNK_URL } from "./site";
+
 export type Capture = { fichier: string; legende: string };
 
 export type Produit = {
@@ -12,6 +14,8 @@ export type Produit = {
   phrase: string;
   // Où en est le produit, si c'est publiable. Vide = non affiché. Ne pas nommer de client sans son accord.
   statut: string;
+  // Adresse de l'application en ligne. Vide = pas de lien « Ouvrir ».
+  url: string;
   captures: Capture[];
 };
 
@@ -20,6 +24,8 @@ export const ORVYNTEK: Produit = {
   nom: "ORVYNTEK",
   phrase: "Le logiciel de gestion des entreprises du BTP",
   statut: "",
+  // TODO : adresse de l'application ORVYNTEK.
+  url: "",
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "orvyntek-accueil.webp", legende: "Accueil" },
@@ -33,6 +39,8 @@ export const BIZ_ALL: Produit = {
   nom: "BIZ-ALL",
   phrase: "La plateforme de gestion des écoles",
   statut: "",
+  // TODO : adresse de l'application BIZ-ALL.
+  url: "",
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "biz-all-professeur.webp", legende: "Accueil professeur" },
@@ -46,6 +54,7 @@ export const STUDYNK: Produit = {
   nom: "StudyNK",
   phrase: "La plateforme sociale des étudiants",
   statut: "Déjà utilisée par des étudiants",
+  url: STUDYNK_URL,
   // TODO : ajouter le fichier dans public/captures/ (carte de la page d'accueil).
   captures: [{ fichier: "studynk-accueil.webp", legende: "Accueil" }],
 };

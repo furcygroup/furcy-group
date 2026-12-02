@@ -11,9 +11,16 @@ export const metadata = balises({
 });
 
 const Demonstration = () => (
-  <Lien href={lienContact(ORVYNTEK.slug)} className="bouton bouton-plein">
-    Demander une démonstration
-  </Lien>
+  <div className="flex flex-col gap-3 sm:flex-row">
+    <Lien href={lienContact(ORVYNTEK.slug)} className="bouton bouton-plein">
+      Demander une démonstration
+    </Lien>
+    {ORVYNTEK.url && (
+      <a href={ORVYNTEK.url} className="bouton bouton-contour" rel="noopener">
+        Ouvrir {ORVYNTEK.nom}
+      </a>
+    )}
+  </div>
 );
 
 export default function PageOrvyntek() {

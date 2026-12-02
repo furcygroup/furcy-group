@@ -32,7 +32,7 @@ export default function LeGroupe() {
 
       <section aria-labelledby="activites">
         <div className="page border-t border-filet py-16 sm:py-20">
-          <Titre id="activites">Nos activités</Titre>
+          <Titre id="activites">Notre organisation</Titre>
           <div className="mt-10">
             <CartesBranches />
           </div>

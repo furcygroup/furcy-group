@@ -2,6 +2,7 @@ import { BRANCHES } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
 import { BRAND_NAME, BRAND_SIGNATURE, CONTACT_EMAIL, LEGAL, WHATSAPP } from "@/config/site";
 import { lienWhatsApp } from "@/lib/site";
+import { documentsPresents } from "@/lib/documents";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
 
@@ -57,6 +58,13 @@ export function PiedDePage() {
                 Équipe
               </Lien>
             </li>
+            {documentsPresents().length > 0 && (
+              <li>
+                <Lien href="/documents/" className={lien}>
+                  Documents
+                </Lien>
+              </li>
+            )}
             <li>
               <Lien href="/contact/" className={lien}>
                 Contact

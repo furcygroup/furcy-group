@@ -1,5 +1,5 @@
-import { BRANCHES } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
+import { documentsPresents } from "@/lib/documents";
 import { lienContact } from "@/lib/site";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
@@ -18,7 +18,6 @@ const lienMobile =
 const sousLienMobile =
   "flex min-h-11 items-center pl-4 font-medium text-texte aria-[current=page]:font-bold aria-[current=page]:text-bleu";
 
-const BRANCHES_MENU = BRANCHES.map((branche) => ({ href: `/${branche.slug}/`, libelle: branche.nom }));
 const PRODUITS_MENU = PRODUITS.map((produit) => ({ href: `/${produit.slug}/`, libelle: produit.nom }));
 
 function SousMenu({ libelle, liens }: { libelle: string; liens: { href: string; libelle: string }[] }) {
@@ -48,7 +47,7 @@ function SousMenu({ libelle, liens }: { libelle: string; liens: { href: string; 
 function GroupeMobile({ libelle, liens }: { libelle: string; liens: { href: string; libelle: string }[] }) {
   return (
     <>
-      <p className="border-t border-filet pt-3 text-sm text-texte-secondaire">{libelle}</p>
+      <p className="pt-3 text-sm text-texte-secondaire">{libelle}</p>
       <ul className="pb-1">
         {liens.map((lien) => (
           <li key={lien.href}>
@@ -63,6 +62,7 @@ function GroupeMobile({ libelle, liens }: { libelle: string; liens: { href: stri
 }
 
 export function Entete() {
+  const avecDocuments = documentsPresents().length > 0;
   return (
     <header className="border-b border-filet bg-white">
       <div className="page relative flex min-h-16 items-center justify-between gap-4 lg:min-h-20">
@@ -71,15 +71,19 @@ export function Entete() {
         </Lien>
 
         {/* Ordinateur */}
-        <nav aria-label="Menu principal" className="hidden items-center gap-0.5 xl:flex">
+        <nav aria-label="Menu principal" className="hidden items-center gap-0.5 lg:flex">
+          <SousMenu libelle="Produits" liens={PRODUITS_MENU} />
           <LienMenu href="/le-groupe/" className={lienBureau}>
             Le groupe
           </LienMenu>
-          <SousMenu libelle="Activités" liens={BRANCHES_MENU} />
-          <SousMenu libelle="Produits" liens={PRODUITS_MENU} />
           <LienMenu href="/equipe/" className={lienBureau}>
             Équipe
           </LienMenu>
+          {avecDocuments && (
+            <LienMenu href="/documents/" className={lienBureau}>
+              Documents
+            </LienMenu>
+          )}
           <LienMenu href="/contact/" className={lienBureau}>
             Contact
           </LienMenu>
@@ -91,21 +95,25 @@ export function Entete() {
         {/* Téléphone et tablette : tout est listé directement, sans sous-menu. */}
         <Deroulant
           libelle="Menu"
-          className="group xl:hidden"
+          className="group lg:hidden"
           classeLibelle="flex min-h-11 items-center rounded-lg border-2 border-bleu px-4 font-bold text-bleu group-open:bg-bleu group-open:text-white"
         >
           <nav
             aria-label="Menu principal"
             className="absolute inset-x-0 top-full z-20 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-filet bg-white px-5 pb-6 sm:px-8"
           >
+            <GroupeMobile libelle="Produits" liens={PRODUITS_MENU} />
             <LienMenu href="/le-groupe/" className={lienMobile}>
               Le groupe
             </LienMenu>
-            <GroupeMobile libelle="Activités" liens={BRANCHES_MENU} />
-            <GroupeMobile libelle="Produits" liens={PRODUITS_MENU} />
             <LienMenu href="/equipe/" className={lienMobile}>
               Équipe
             </LienMenu>
+            {avecDocuments && (
+              <LienMenu href="/documents/" className={lienMobile}>
+                Documents
+              </LienMenu>
+            )}
             <LienMenu href="/contact/" className={lienMobile}>
               Contact
             </LienMenu>

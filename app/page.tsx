@@ -1,32 +1,25 @@
 import { BandeauFinal } from "@/components/BandeauFinal";
 import { Bande } from "@/components/Bande";
-import { CarteProduit, CartesBranches, Cartes } from "@/components/Cartes";
+import { CartesBranches } from "@/components/Cartes";
+import { GrilleMembres } from "@/components/Equipe";
 import { Lien } from "@/components/Lien";
+import { LigneProduit } from "@/components/LigneProduit";
 import { SurTitre, Titre } from "@/components/Titre";
-import { DIGITAL, PRESENTATION, PRESTATIONS, SERVICES, SOCLE } from "@/config/groupe";
+import { rubriquesRemplies } from "@/config/equipe";
+import { PRESENTATION } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
 import { BRAND_NAME } from "@/config/site";
 import { balises } from "@/lib/meta";
+import { lienContact } from "@/lib/site";
 
 export const metadata = balises({ description: `${PRESENTATION.accroche} ${PRESENTATION.metier}`, chemin: "/" });
 
-function TeteBranche({ id, nom, titre, lien }: { id: string; nom: string; titre: string; lien: string }) {
-  return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <SurTitre>{nom}</SurTitre>
-        <Titre id={id}>{titre}</Titre>
-      </div>
-      <Lien href={lien} className="lien inline-flex min-h-11 items-center">
-        Voir {nom}
-      </Lien>
-    </div>
-  );
-}
-
 export default function Accueil() {
+  const premiere = rubriquesRemplies()[0];
+
   return (
     <>
+      {/* Ouverture */}
       <section className="relative border-b border-filet bg-white">
         <Bande />
         <div className="page py-16 sm:py-24">
@@ -37,42 +30,60 @@ export default function Accueil() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg sm:text-xl">{PRESENTATION.metier}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Lien href="/le-groupe/" className="bouton bouton-plein">
-              Découvrir le groupe
-            </Lien>
-            <a href="#produits" className="bouton bouton-contour">
-              Voir nos produits
+            <a href="#produits" className="bouton bouton-plein">
+              Nos produits
+            </a>
+            <a href="#equipe" className="bouton bouton-contour">
+              Notre équipe
             </a>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="branches">
+      {/* Nos produits */}
+      <section aria-labelledby="produits">
         <div className="page py-16 sm:py-20">
-          <Titre id="branches">Nos activités</Titre>
-          <div className="mt-10">
+          <Titre id="produits">Nos produits</Titre>
+          <ul className="mt-10 border-b border-filet">
+            {PRODUITS.map((produit) => (
+              <LigneProduit key={produit.slug} produit={produit} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Notre organisation */}
+      <section aria-labelledby="organisation" className="bg-fond-doux">
+        <div className="page py-16 sm:py-20">
+          <Titre id="organisation">Notre organisation</Titre>
+          <p className="mt-6 max-w-2xl text-lg">{BRAND_NAME} réunit trois activités.</p>
+          <div className="mt-10 [&_li]:bg-white">
             <CartesBranches />
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="produits" className="bg-fond-doux">
+      {/* Notre équipe */}
+      <section aria-labelledby="equipe">
         <div className="page py-16 sm:py-20">
-          <TeteBranche id="produits" nom={DIGITAL.nom} titre="Nos produits" lien={`/${DIGITAL.slug}/`} />
-          <ul className="mt-10 grid gap-6 lg:grid-cols-3">
-            {PRODUITS.map((produit) => (
-              <CarteProduit key={produit.slug} produit={produit} />
-            ))}
-          </ul>
-          <p className="mt-8 text-texte-secondaire">{SOCLE}</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="prestations">
-        <div className="page py-16 sm:py-20">
-          <TeteBranche id="prestations" nom={SERVICES.nom} titre="Nos prestations" lien={`/${SERVICES.slug}/`} />
-          <div className="mt-10">
-            <Cartes elements={PRESTATIONS} colonnes={4} />
+          <Titre id="equipe">Notre équipe</Titre>
+          <p className="mt-6 max-w-2xl text-lg">
+            Ingénieurs, informaticiens, économistes et juristes, nous construisons des outils adaptés aux réalités du
+            pays.
+          </p>
+          {premiere && (
+            <div className="mt-12">
+              <h3 className="mb-8 text-xl font-bold">{premiere.titre}</h3>
+              <GrilleMembres membres={premiere.membres} />
+            </div>
+          )}
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Lien href="/equipe/" className="bouton bouton-contour">
+              Toute l'équipe
+            </Lien>
+            <Lien href={lienContact("rejoindre")} className="bouton bouton-contour">
+              Nous rejoindre
+            </Lien>
           </div>
         </div>
       </section>
