@@ -19,7 +19,7 @@ export default function PageStudynk() {
 
       <div className="page pb-16 pt-4 sm:pb-20">
         <Bloc titre="Fonctions">
-          <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Appels privés et de groupe, en voix ou en vidéo"]} />
+          <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Appels privés et de groupe, en voix ou en vidéo", "Featured : un espace dédié aux professionnels"]} />
         </Bloc>
 
         {Object.values(STUDYNK_RESEAUX).some((adresse) => adresse.trim()) && (
