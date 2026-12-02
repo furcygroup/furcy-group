@@ -1,10 +1,10 @@
-# Site de la société
+# Site du groupe
 
-Site statique en français (Next.js + Tailwind) : la société, ses trois produits, « Nous rejoindre » et le contact.
+Site statique en français (Next.js + Tailwind) : le groupe, ses quatre branches, ses trois produits, l'équipe et le contact.
 
-- **Changer le nom** : modifier `config/site.ts`, et rien d'autre. Ce fichier contient aussi l'e-mail, WhatsApp, l'adresse de StudyNK, l'identité légale et l'adresse du site. Une valeur vide n'est pas affichée.
-- **Remplacer le logo** : remplacer `public/logo.png` (fond transparent, sans marge) et l'icône d'onglet `app/icon.svg`.
-- **Ajouter les captures** : déposer les fichiers WebP dans `public/captures/`, sous les noms listés dans `config/produits.ts` (1200 px de large, 100 Ko au plus). Une capture absente n'est pas affichée.
+- **Changer le nom** : modifier `config/site.ts`, et rien d'autre (les noms des branches en découlent). Une valeur vide n'est pas affichée.
+- **Modifier les textes** : `config/groupe.ts` (branches, chiffres, prestations), `config/produits.ts`, `config/equipe.ts` (membres, photos dans `public/equipe/`).
+- **Remplacer le logo** : `public/logo.png` (symbole carré, fond transparent), `app/icon.png`, `app/apple-icon.png` et `public/partage.png`.
+- **Ajouter les captures** : fichiers WebP dans `public/captures/`, sous les noms de `config/produits.ts` (1200 px de large, 100 Ko au plus).
 - **Essayer en local** : `npm install`, puis `npm run dev`.
-- **Déployer** : `npm run build` produit le dossier `out/`, à publier tel quel. Sur GitHub Pages, choisir « GitHub Actions » comme source dans Settings > Pages : chaque envoi sur `main` publie alors le site.
-- Ce qui reste à compléter est marqué `TODO` dans le code, jamais sur les pages.
+- **Déployer** : `npm run build` produit `out/`. Sur GitHub Pages, régler Settings > Pages > Source sur « GitHub Actions » : chaque envoi sur `main` publie le site.

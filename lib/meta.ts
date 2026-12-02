@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BRAND_NAME, LOGO } from "@/config/site";
+import { BRAND_NAME, IMAGE_PARTAGE } from "@/config/site";
 import { adresse } from "./site";
 
 /* Balises d'une page : titre d'onglet, description, adresse de référence et aperçu de partage. */
@@ -12,7 +12,7 @@ export const balises = ({
   description: string;
   chemin: string;
 }): Metadata => {
-  const complet = titre ? `${titre} | ${BRAND_NAME}` : `${BRAND_NAME} | Des logiciels pensés pour Haïti`;
+  const complet = titre ? `${titre} | ${BRAND_NAME}` : `${BRAND_NAME} | Société technologique haïtienne`;
   return {
     title: complet,
     description,
@@ -24,7 +24,7 @@ export const balises = ({
       siteName: BRAND_NAME,
       locale: "fr_FR",
       type: "website",
-      images: [adresse(LOGO)],
+      images: [adresse(IMAGE_PARTAGE)],
     },
   };
 };

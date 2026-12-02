@@ -1,0 +1,61 @@
+import type { Produit } from "@/config/produits";
+import { Capture } from "./Capture";
+import { Lien } from "./Lien";
+
+/* Grille de petites cartes : un titre, une ou deux lignes. */
+export function Cartes({
+  elements,
+  colonnes = 3,
+}: {
+  elements: { titre: string; texte: string }[];
+  colonnes?: 2 | 3 | 4;
+}) {
+  const grille = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" }[colonnes];
+  return (
+    <ul className={`grid gap-4 ${grille}`}>
+      {elements
+        .filter((element) => element.texte)
+        .map((element) => (
+          <li key={element.titre} className="rounded-lg bg-fond-doux p-6">
+            <h3 className="text-lg font-bold text-bleu">{element.titre}</h3>
+            <p className="mt-2">{element.texte}</p>
+          </li>
+        ))}
+    </ul>
+  );
+}
+
+/* Carte d'un produit : capture si elle existe, nom, phrase, statut, lien. */
+export function CarteProduit({ produit }: { produit: Produit }) {
+  return (
+    <li className="flex flex-col rounded-xl border border-filet bg-white p-6">
+      {produit.captures[0] && (
+        <div className="mb-6 empty:hidden">
+          <Capture capture={produit.captures[0]} produit={produit.nom} vignette />
+        </div>
+      )}
+      <h3 className="text-xl font-bold text-bleu">{produit.nom}</h3>
+      <p className="mt-2">{produit.phrase}.</p>
+      {produit.statut && <p className="mt-3 text-sm font-medium text-texte-secondaire">{produit.statut}</p>}
+      <Lien href={`/${produit.slug}/`} className="lien mt-auto inline-flex min-h-11 items-center self-start pt-4">
+        Découvrir<span className="sr-only"> {produit.nom}</span>
+      </Lien>
+    </li>
+  );
+}
+
+/* Chiffres du groupe. */
+export function Chiffres({ chiffres }: { chiffres: { valeur: string; libelle: string }[] }) {
+  const visibles = chiffres.filter((chiffre) => chiffre.valeur);
+  if (visibles.length === 0) return null;
+  return (
+    <dl className="grid grid-cols-3 gap-4 text-center">
+      {visibles.map((chiffre) => (
+        <div key={chiffre.libelle} className="flex flex-col-reverse">
+          <dt className="mt-1 text-sm text-texte-secondaire sm:text-base">{chiffre.libelle}</dt>
+          <dd className="text-4xl font-bold text-bleu sm:text-5xl">{chiffre.valeur}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

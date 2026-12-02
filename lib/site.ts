@@ -15,6 +15,7 @@ export const lienWhatsApp = () => `https://wa.me/${WHATSAPP.replace(/\D/g, "")}`
 /* Sujets du formulaire de contact. La valeur sert aussi dans /contact/?sujet=… */
 export const SUJETS = [
   ...PRODUITS.map((produit) => ({ valeur: produit.slug, libelle: produit.nom })),
+  { valeur: "services", libelle: "Prestation (diagnostic, site, automatisation, suivi)" },
   { valeur: "partenariat", libelle: "Partenariat" },
   { valeur: "rejoindre", libelle: "Rejoindre l'équipe" },
   { valeur: "autre", libelle: "Autre" },

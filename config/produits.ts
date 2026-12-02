@@ -1,7 +1,7 @@
 /*
  * Les trois produits. Les captures sont des fichiers WebP placés dans public/captures/.
  * Une capture dont le fichier n'existe pas encore n'est pas affichée.
- * La première capture de chaque produit sert aussi à la carte de la page d'accueil.
+ * La première capture de chaque produit sert aussi à sa carte sur l'accueil et la page Digital.
  */
 
 export type Capture = { fichier: string; legende: string };
@@ -10,6 +10,8 @@ export type Produit = {
   slug: string;
   nom: string;
   phrase: string;
+  // Où en est le produit. Vide = non affiché.
+  statut: string;
   captures: Capture[];
 };
 
@@ -17,6 +19,7 @@ export const ORVYNTEK: Produit = {
   slug: "orvyntek",
   nom: "ORVYNTEK",
   phrase: "Le logiciel de gestion des entreprises du BTP",
+  statut: "Pilote chez SKC",
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "orvyntek-accueil.webp", legende: "Accueil" },
@@ -29,6 +32,7 @@ export const BIZ_ALL: Produit = {
   slug: "biz-all",
   nom: "BIZ-ALL",
   phrase: "La plateforme de gestion des écoles",
+  statut: "Pilote à l'Institut le Marien",
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "biz-all-professeur.webp", legende: "Accueil professeur" },
@@ -41,6 +45,7 @@ export const STUDYNK: Produit = {
   slug: "studynk",
   nom: "StudyNK",
   phrase: "La plateforme sociale des étudiants",
+  statut: "Déjà utilisée par des étudiants",
   // TODO : ajouter le fichier dans public/captures/ (carte de la page d'accueil).
   captures: [{ fichier: "studynk-accueil.webp", legende: "Accueil" }],
 };

@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
+import { DIGITAL } from "@/config/groupe";
 import type { Produit } from "@/config/produits";
+import { Bande } from "./Bande";
+import { Lien } from "./Lien";
 import { Capture, capturesPresentes } from "./Capture";
 import { Titre } from "./Titre";
 
@@ -14,11 +17,26 @@ export function OuvertureProduit({
   action: ReactNode;
 }) {
   return (
-    <section className="bg-fond-doux">
+    <section className="relative border-b border-filet bg-white">
+      <Bande />
       <div className="page py-14 sm:py-20">
-        <h1 className="text-4xl font-bold leading-tight text-bleu sm:text-5xl">{produit.nom}</h1>
+        <p className="text-sm font-bold uppercase tracking-wide">
+          <Lien href={`/${DIGITAL.slug}/`} className="text-sarcelle-fonce underline-offset-4 hover:underline">
+            {DIGITAL.nom}
+          </Lien>
+        </p>
+        <h1 className="mt-2 text-4xl font-bold leading-tight text-bleu sm:text-5xl">
+          {produit.nom}
+          <span aria-hidden="true" className="mt-5 block h-1 w-20 rounded-full bg-bleu-vif" />
+        </h1>
         <p className="mt-4 max-w-2xl text-xl font-medium sm:text-2xl">{produit.phrase}</p>
         {texte && <p className="mt-5 max-w-2xl text-lg">{texte}</p>}
+        {produit.statut && (
+          <p className="mt-5 inline-flex items-center gap-2 font-medium text-sarcelle-fonce">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sarcelle" />
+            {produit.statut}
+          </p>
+        )}
         {action && <div className="mt-8">{action}</div>}
       </div>
     </section>

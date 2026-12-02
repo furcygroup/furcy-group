@@ -1,3 +1,4 @@
+import { EnTetePage } from "@/components/EnTetePage";
 import { FormulaireContact } from "@/components/FormulaireContact";
 import { Titre } from "@/components/Titre";
 import { CONTACT_EMAIL, WHATSAPP } from "@/config/site";
@@ -13,12 +14,9 @@ export const metadata = balises({
 export default function Contact() {
   return (
     <>
-      <section className="bg-fond-doux">
-        <div className="page py-14 sm:py-20">
-          <h1 className="text-4xl font-bold leading-tight text-bleu sm:text-5xl">Contact</h1>
-          <p className="mt-5 text-lg sm:text-xl">Nous répondons sous 48 heures.</p>
-        </div>
-      </section>
+      <EnTetePage titre="Contact">
+        <p>Nous répondons sous 48 heures.</p>
+      </EnTetePage>
 
       <div className="page grid gap-14 py-14 sm:py-20 lg:grid-cols-[3fr_2fr] lg:gap-20">
         {CONTACT_EMAIL && (

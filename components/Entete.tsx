@@ -1,8 +1,8 @@
+import { BRANCHES } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
-import { BRAND_NAME, LOGO } from "@/config/site";
-import { lireImage } from "@/lib/images";
-import { fichier, lienContact } from "@/lib/site";
+import { lienContact } from "@/lib/site";
 import { Lien } from "./Lien";
+import { Marque } from "./Marque";
 import { Deroulant, LienMenu } from "./Menu";
 
 const Chevron = () => (
@@ -15,53 +15,70 @@ const lienBureau =
   "flex min-h-11 items-center rounded px-3 font-medium text-texte hover:text-bleu aria-[current=page]:font-bold aria-[current=page]:text-bleu";
 const lienMobile =
   "flex min-h-12 items-center border-t border-filet font-medium text-texte aria-[current=page]:font-bold aria-[current=page]:text-bleu";
+const sousLienMobile =
+  "flex min-h-11 items-center pl-4 font-medium text-texte aria-[current=page]:font-bold aria-[current=page]:text-bleu";
+
+const BRANCHES_MENU = BRANCHES.map((branche) => ({ href: `/${branche.slug}/`, libelle: branche.nom }));
+const PRODUITS_MENU = PRODUITS.map((produit) => ({ href: `/${produit.slug}/`, libelle: produit.nom }));
+
+function SousMenu({ libelle, liens }: { libelle: string; liens: { href: string; libelle: string }[] }) {
+  return (
+    <Deroulant
+      libelle={
+        <>
+          {libelle} <Chevron />
+        </>
+      }
+      className="group relative"
+      classeLibelle={`${lienBureau} gap-1.5 group-open:text-bleu`}
+    >
+      <ul className="absolute left-0 top-full z-20 mt-1 w-60 rounded-lg border border-filet bg-white p-2">
+        {liens.map((lien) => (
+          <li key={lien.href}>
+            <LienMenu href={lien.href} className={`${lienBureau} hover:bg-fond-doux`}>
+              {lien.libelle}
+            </LienMenu>
+          </li>
+        ))}
+      </ul>
+    </Deroulant>
+  );
+}
+
+function GroupeMobile({ libelle, liens }: { libelle: string; liens: { href: string; libelle: string }[] }) {
+  return (
+    <>
+      <p className="border-t border-filet pt-3 text-sm text-texte-secondaire">{libelle}</p>
+      <ul className="pb-1">
+        {liens.map((lien) => (
+          <li key={lien.href}>
+            <LienMenu href={lien.href} className={sousLienMobile}>
+              {lien.libelle}
+            </LienMenu>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 export function Entete() {
-  const logo = lireImage(LOGO);
-
   return (
     <header className="border-b border-filet bg-white">
       <div className="page relative flex min-h-16 items-center justify-between gap-4 lg:min-h-20">
-        <Lien href="/" className="flex min-h-11 items-center rounded text-lg font-bold text-bleu">
-          {logo ? (
-            <img
-              src={fichier(LOGO)}
-              alt={BRAND_NAME}
-              width={logo.largeur}
-              height={logo.hauteur}
-              className="h-9 w-auto lg:h-10"
-            />
-          ) : (
-            BRAND_NAME
-          )}
+        <Lien href="/" className="flex min-h-11 items-center rounded">
+          <Marque />
         </Lien>
 
         {/* Ordinateur */}
-        <nav aria-label="Menu principal" className="hidden items-center gap-1 lg:flex">
-          <LienMenu href="/la-societe/" className={lienBureau}>
-            La société
+        <nav aria-label="Menu principal" className="hidden items-center gap-0.5 xl:flex">
+          <LienMenu href="/le-groupe/" className={lienBureau}>
+            Le groupe
           </LienMenu>
-          <Deroulant
-            libelle={
-              <>
-                Produits <Chevron />
-              </>
-            }
-            className="group relative"
-            classeLibelle={`${lienBureau} gap-1.5 group-open:text-bleu`}
-          >
-            <ul className="absolute left-0 top-full z-20 mt-1 w-56 rounded-lg border border-filet bg-white p-2">
-              {PRODUITS.map((produit) => (
-                <li key={produit.slug}>
-                  <LienMenu href={`/${produit.slug}/`} className={`${lienBureau} hover:bg-fond-doux`}>
-                    {produit.nom}
-                  </LienMenu>
-                </li>
-              ))}
-            </ul>
-          </Deroulant>
-          <LienMenu href="/nous-rejoindre/" className={lienBureau}>
-            Nous rejoindre
+          <SousMenu libelle="Branches" liens={BRANCHES_MENU} />
+          <SousMenu libelle="Produits" liens={PRODUITS_MENU} />
+          <LienMenu href="/equipe/" className={lienBureau}>
+            Équipe
           </LienMenu>
           <LienMenu href="/contact/" className={lienBureau}>
             Contact
@@ -71,34 +88,23 @@ export function Entete() {
           </Lien>
         </nav>
 
-        {/* Téléphone : les trois produits sont listés directement, sans sous-menu. */}
+        {/* Téléphone et tablette : tout est listé directement, sans sous-menu. */}
         <Deroulant
           libelle="Menu"
-          className="group lg:hidden"
+          className="group xl:hidden"
           classeLibelle="flex min-h-11 items-center rounded-lg border-2 border-bleu px-4 font-bold text-bleu group-open:bg-bleu group-open:text-white"
         >
           <nav
             aria-label="Menu principal"
-            className="absolute inset-x-0 top-full z-20 border-b border-filet bg-white px-5 pb-6 sm:px-8"
+            className="absolute inset-x-0 top-full z-20 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-filet bg-white px-5 pb-6 sm:px-8"
           >
-            <LienMenu href="/la-societe/" className={lienMobile}>
-              La société
+            <LienMenu href="/le-groupe/" className={lienMobile}>
+              Le groupe
             </LienMenu>
-            <p className="border-t border-filet pt-3 text-sm text-texte-secondaire">Produits</p>
-            <ul className="pb-1">
-              {PRODUITS.map((produit) => (
-                <li key={produit.slug}>
-                  <LienMenu
-                    href={`/${produit.slug}/`}
-                    className="flex min-h-11 items-center pl-4 font-medium text-texte aria-[current=page]:font-bold aria-[current=page]:text-bleu"
-                  >
-                    {produit.nom}
-                  </LienMenu>
-                </li>
-              ))}
-            </ul>
-            <LienMenu href="/nous-rejoindre/" className={lienMobile}>
-              Nous rejoindre
+            <GroupeMobile libelle="Branches" liens={BRANCHES_MENU} />
+            <GroupeMobile libelle="Produits" liens={PRODUITS_MENU} />
+            <LienMenu href="/equipe/" className={lienMobile}>
+              Équipe
             </LienMenu>
             <LienMenu href="/contact/" className={lienMobile}>
               Contact

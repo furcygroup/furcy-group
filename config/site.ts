@@ -7,8 +7,10 @@ export const BRAND_NAME = "Synkora Group";
 export const BRAND_SHORT = "Synkora";
 export const BRAND_SIGNATURE = "Créer. Connecter. Évoluer.";
 
-// Fichier placé dans public/.
+// Symbole du groupe, fichier carré placé dans public/. Le nom s'affiche à côté, en texte.
 export const LOGO = "/logo.png";
+// Image d'aperçu quand un lien du site est partagé (1200 x 630), dans public/.
+export const IMAGE_PARTAGE = "/partage.png";
 
 export const CONTACT_EMAIL = "contact@synkora-group.com";
 export const WHATSAPP = "+50934876325";

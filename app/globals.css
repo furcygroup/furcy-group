@@ -4,6 +4,8 @@
   --color-bleu: #1f3fbf;
   --color-bleu-vif: #335bff;
   --color-sarcelle: #0f9b9a;
+  /* Sarcelle assombrie pour le texte : lisible sur blanc comme sur fond doux. */
+  --color-sarcelle-fonce: #0b7a79;
   --color-texte: #1e2a3a;
   --color-texte-secondaire: #637781;
   --color-fond-doux: #eaf6f6;

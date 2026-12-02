@@ -1,8 +1,9 @@
+import { BRANCHES } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
-import { BRAND_NAME, BRAND_SIGNATURE, CONTACT_EMAIL, LEGAL, LOGO } from "@/config/site";
-import { lireImage } from "@/lib/images";
-import { fichier } from "@/lib/site";
+import { BRAND_NAME, BRAND_SIGNATURE, CONTACT_EMAIL, LEGAL, WHATSAPP } from "@/config/site";
+import { lienWhatsApp } from "@/lib/site";
 import { Lien } from "./Lien";
+import { Marque } from "./Marque";
 
 const lien = "inline-flex min-h-11 items-center text-texte underline-offset-4 hover:text-bleu hover:underline";
 
@@ -17,50 +18,43 @@ export const lignesLegales = () =>
   ].filter(([, valeur]) => valeur.trim());
 
 export function PiedDePage() {
-  const logo = lireImage(LOGO);
   const legal = lignesLegales();
 
   return (
     <footer className="border-t border-filet bg-white">
-      <div className="page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          {logo ? (
-            <img
-              src={fichier(LOGO)}
-              alt={BRAND_NAME}
-              width={logo.largeur}
-              height={logo.hauteur}
-              loading="lazy"
-              className="h-9 w-auto"
-            />
-          ) : (
-            <p className="text-lg font-bold text-bleu">{BRAND_NAME}</p>
-          )}
+          <Marque chargementDiffere />
           {BRAND_SIGNATURE && <p className="mt-4 font-medium">{BRAND_SIGNATURE}</p>}
           {CONTACT_EMAIL && (
-            <a href={`mailto:${CONTACT_EMAIL}`} className={`${lien} mt-1 break-all`}>
+            <a href={`mailto:${CONTACT_EMAIL}`} className={`${lien} mt-1 block break-all`}>
               {CONTACT_EMAIL}
+            </a>
+          )}
+          {WHATSAPP && (
+            <a href={lienWhatsApp()} className={`${lien} block`}>
+              WhatsApp : {WHATSAPP}
             </a>
           )}
         </div>
 
-        <nav aria-label="Pages du site">
+        <nav aria-label="Le groupe">
           <ul>
             <li>
-              <Lien href="/la-societe/" className={lien}>
-                La société
+              <Lien href="/le-groupe/" className={lien}>
+                Le groupe
               </Lien>
             </li>
-            {PRODUITS.map((produit) => (
-              <li key={produit.slug}>
-                <Lien href={`/${produit.slug}/`} className={lien}>
-                  {produit.nom}
+            {BRANCHES.map((branche) => (
+              <li key={branche.slug}>
+                <Lien href={`/${branche.slug}/`} className={lien}>
+                  {branche.nom}
                 </Lien>
               </li>
             ))}
             <li>
-              <Lien href="/nous-rejoindre/" className={lien}>
-                Nous rejoindre
+              <Lien href="/equipe/" className={lien}>
+                Équipe
               </Lien>
             </li>
             <li>
@@ -68,6 +62,18 @@ export function PiedDePage() {
                 Contact
               </Lien>
             </li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Produits">
+          <ul>
+            {PRODUITS.map((produit) => (
+              <li key={produit.slug}>
+                <Lien href={`/${produit.slug}/`} className={lien}>
+                  {produit.nom}
+                </Lien>
+              </li>
+            ))}
           </ul>
         </nav>
 
