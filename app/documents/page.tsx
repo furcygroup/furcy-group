@@ -23,11 +23,12 @@ export default function Documents() {
   return (
     <>
       <EnTetePage titre="Documents">
-        <p>Les documents publics du groupe, à télécharger.</p>
+        <p>Les documents fondamentaux du groupe, à télécharger.</p>
       </EnTetePage>
 
-      <div className="page py-14 sm:py-20">
-        <ul className="grid gap-6 md:grid-cols-2">
+      <div className="page py-14 empty:hidden sm:py-20">
+        {/* TODO : déposer les versions publiques adoptées (config/documents.ts et public/documents/). */}
+        <ul className="grid gap-6 empty:hidden md:grid-cols-2">
           {documents.map((document) => (
             <li key={document.fichier} className="flex flex-col rounded-lg bg-fond-doux p-8">
               <h2 className="text-2xl font-bold text-bleu">{document.titre}</h2>

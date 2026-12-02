@@ -27,28 +27,29 @@ export function Cartes({
   );
 }
 
-/* Cartes des trois branches. */
+/* Cartes des branches affichées : toute la carte est cliquable. */
 export function CartesBranches() {
   return (
     <ul className={`grid gap-4 ${BRANCHES.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
       {BRANCHES.map((branche) => (
-        <li key={branche.slug} className="carte flex flex-col rounded-lg border border-transparent bg-fond-doux p-6">
-          <h3 className="text-lg font-bold text-bleu">{branche.nom}</h3>
+        <li key={branche.slug} className="carte group relative flex cursor-pointer flex-col rounded-lg border border-transparent bg-fond-doux p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-bleu-vif">
+          <h3 className="text-lg font-bold text-bleu">
+            <Lien href={`/${branche.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline underline-offset-4">
+              {branche.nom}
+            </Lien>
+          </h3>
           <p className="text-sm font-medium text-sarcelle-fonce">{branche.role}</p>
           <p className="mt-3">{branche.phrase}</p>
-          <Lien href={`/${branche.slug}/`} className="lien mt-auto inline-flex min-h-11 items-center self-start pt-4">
-            Découvrir<span className="sr-only"> {branche.nom}</span>
-          </Lien>
         </li>
       ))}
     </ul>
   );
 }
 
-/* Carte d'un produit : capture si elle existe, nom, phrase, statut, lien. */
+/* Carte d'un produit : capture si elle existe, nom, phrase, statut. Toute la carte est cliquable. */
 export function CarteProduit({ produit }: { produit: Produit }) {
   return (
-    <li className="carte ligne-produit flex flex-col rounded-xl border border-filet bg-white p-6">
+    <li className="carte ligne-produit group relative flex cursor-pointer flex-col rounded-xl border border-filet bg-white p-6 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-bleu-vif">
       {produit.captures[0] && (
         <div className="mb-6 empty:hidden">
           <Capture capture={produit.captures[0]} produit={produit.nom} vignette />
@@ -56,13 +57,14 @@ export function CarteProduit({ produit }: { produit: Produit }) {
       )}
       <div className="flex items-center gap-3">
         <IconeProduit slug={produit.slug} taille="h-12 w-12" />
-        <h3 className="text-xl font-bold text-bleu">{produit.nom}</h3>
+        <h3 className="text-xl font-bold text-bleu">
+          <Lien href={`/${produit.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline underline-offset-4">
+            {produit.nom}
+          </Lien>
+        </h3>
       </div>
       <p className="mt-3">{produit.phrase}.</p>
       {produit.statut && <p className="mt-3 text-sm font-medium text-texte-secondaire">{produit.statut}</p>}
-      <Lien href={`/${produit.slug}/`} className="lien mt-auto inline-flex min-h-11 items-center self-start pt-4">
-        Découvrir<span className="sr-only"> {produit.nom}</span>
-      </Lien>
     </li>
   );
 }

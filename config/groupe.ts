@@ -21,7 +21,7 @@ export type Branche = {
 };
 
 export const MERE: Branche = { slug: "le-groupe", nom: BRAND_NAME, role: "la société mère", phrase: "", visible: true };
-export const DIGITAL: Branche = { slug: "digital", nom: `${BRAND_SHORT} Digital`, role: "logiciels et IA", phrase: "Nos produits : des applications web pour les entreprises, les écoles et les étudiants.", visible: true };
+export const DIGITAL: Branche = { slug: "digital", nom: `${BRAND_SHORT} Digital`, role: "logiciels et IA", phrase: "Nos produits : des applications web pour les entreprises, les écoles, et pour apprendre et partager.", visible: true };
 export const SERVICES: Branche = { slug: "services", nom: `${BRAND_SHORT} Services`, role: "conseil et prestations", phrase: "Diagnostic, site vitrine, automatisation et suivi.", visible: false };
 export const SCIENCE: Branche = { slug: "science", nom: `${BRAND_SHORT} Science`, role: "recherche et vulgarisation", phrase: "Laboratoire et chercheurs, vulgarisation scientifique.", visible: false };
 export const VENTURES: Branche = { slug: "ventures", nom: `${BRAND_SHORT} Ventures`, role: "nouveaux projets", phrase: "Étudier les nouveaux projets du groupe.", visible: true };
@@ -46,4 +46,4 @@ export const SCIENCE_TEXTE = "Laboratoire et chercheurs, vulgarisation scientifi
 
 export const VENTURES_MISSION = "Étudier les nouveaux projets et les futures participations du groupe.";
 export const AMBITION =
-  "L'intelligence artificielle est au cœur de notre ambition. Après le BTP, l'école et les étudiants, notre socle s'étendra à d'autres secteurs.";
+  "L'intelligence artificielle est au cœur de notre ambition. Après le BTP, l'école et le partage du savoir, notre socle s'étendra à d'autres secteurs.";

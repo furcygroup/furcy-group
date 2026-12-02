@@ -1,5 +1,4 @@
 import { PRODUITS } from "@/config/produits";
-import { documentsPresents } from "@/lib/documents";
 import { lienContact } from "@/lib/site";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
@@ -62,7 +61,6 @@ function GroupeMobile({ libelle, liens }: { libelle: string; liens: { href: stri
 }
 
 export function Entete() {
-  const avecDocuments = documentsPresents().length > 0;
   return (
     <header className="border-b border-filet bg-white">
       <div className="page relative flex min-h-16 items-center justify-between gap-4 lg:min-h-20">
@@ -82,11 +80,9 @@ export function Entete() {
           <LienMenu href="/equipe/" className={lienBureau}>
             Équipe
           </LienMenu>
-          {avecDocuments && (
-            <LienMenu href="/documents/" className={lienBureau}>
+                      <LienMenu href="/documents/" className={lienBureau}>
               Documents
             </LienMenu>
-          )}
           <LienMenu href="/contact/" className={lienBureau}>
             Contact
           </LienMenu>
@@ -115,11 +111,9 @@ export function Entete() {
             <LienMenu href="/equipe/" className={lienMobile}>
               Équipe
             </LienMenu>
-            {avecDocuments && (
-              <LienMenu href="/documents/" className={lienMobile}>
+                          <LienMenu href="/documents/" className={lienMobile}>
                 Documents
               </LienMenu>
-            )}
             <LienMenu href="/contact/" className={lienMobile}>
               Contact
             </LienMenu>

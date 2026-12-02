@@ -12,24 +12,23 @@ const Fleche = () => (
 /* Un produit sur une ligne : nom, phrase, liens ; capture à droite si elle existe. */
 export function LigneProduit({ produit }: { produit: Produit }) {
   return (
-    <li className="ligne-produit grid items-center gap-6 border-t border-filet py-10 md:grid-cols-2 md:gap-12">
+    <li className="ligne-produit group relative grid cursor-pointer items-center gap-6 rounded-lg border-t border-filet py-10 md:grid-cols-2 md:gap-12 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-bleu-vif">
       <div>
         <div className="flex items-center gap-4">
           <IconeProduit slug={produit.slug} />
-          <h3 className="text-2xl font-bold text-bleu sm:text-3xl">{produit.nom}</h3>
+          <h3 className="text-2xl font-bold text-bleu sm:text-3xl">
+            <Lien href={`/${produit.slug}/`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline underline-offset-4">
+              {produit.nom}
+            </Lien>
+          </h3>
         </div>
         <p className="mt-4 text-lg">{produit.phrase}.</p>
         {produit.statut && <p className="mt-2 text-sm font-medium text-sarcelle-fonce">{produit.statut}</p>}
-        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-          <Lien href={`/${produit.slug}/`} className="lien inline-flex min-h-11 items-center">
-            Découvrir<span className="sr-only"> {produit.nom}</span>
-          </Lien>
-          {produit.url && (
-            <a href={produit.url} className="lien inline-flex min-h-11 items-center gap-1.5" rel="noopener">
-              Ouvrir {produit.nom} <Fleche />
-            </a>
-          )}
-        </div>
+        {produit.url && (
+          <a href={produit.url} className="lien relative z-10 mt-4 inline-flex min-h-11 items-center gap-1.5" rel="noopener">
+            Ouvrir {produit.nom} <Fleche />
+          </a>
+        )}
       </div>
       {produit.captures[0] && (
         <div className="empty:hidden">
