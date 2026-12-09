@@ -1,0 +1,48 @@
+# Captures des applications : chaque lundi matin, ou à la main depuis l'onglet Actions.
+# Voir captures-auto/LISEZMOI.md.
+name: Captures des applications
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: captures
+  cancel-in-progress: false
+
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Outils de capture
+        run: |
+          npm install --no-save --no-package-lock playwright sharp
+          npx playwright install --with-deps chromium
+
+      - name: StudyNK
+        env:
+          STUDYNK_DEMO_EMAIL: ${{ secrets.STUDYNK_DEMO_EMAIL }}
+          STUDYNK_DEMO_MOT_DE_PASSE: ${{ secrets.STUDYNK_DEMO_MOT_DE_PASSE }}
+        run: node scripts/captures.mjs studynk
+
+      - name: Enregistrer les nouvelles images
+        run: |
+          git add -A public
+          if git diff --cached --quiet; then
+            echo "Aucune image n'a changé."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Captures des applications mises à jour"
+          git push
