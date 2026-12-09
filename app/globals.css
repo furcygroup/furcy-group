@@ -229,7 +229,7 @@
 }
 @media (hover: hover) {
   .anime .ligne-produit:hover .pastille {
-    transform: scale(1.08) rotate(-4deg);
+    transform: scale(1.06);
   }
 }
 
