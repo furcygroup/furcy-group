@@ -9,6 +9,8 @@ On peut aussi lancer la tâche à la main : GitHub → Actions → « Captures d
 `studynk.json` :
 
 - `adresse` : l'adresse de l'application.
+- `publier` : `false` tant que les captures n'ont pas été vérifiées. Elles sont alors seulement jointes
+  à la tâche (Actions → la tâche → « captures-a-verifier »), sans aller sur le site. `true` = publiées.
 - `identifiants` : les **noms** des secrets GitHub qui contiennent l'email et le mot de passe du compte
   de démonstration (jamais les valeurs elles-mêmes). Ils se créent dans
   GitHub → Settings → Secrets and variables → Actions → New repository secret.

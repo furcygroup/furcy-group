@@ -1,12 +1,41 @@
 {
   "nom": "StudyNK",
   "adresse": "https://studynk.app",
-  "identifiants": { "email": "STUDYNK_DEMO_EMAIL", "motDePasse": "STUDYNK_DEMO_MOT_DE_PASSE" },
+  "publier": false,
+  "identifiants": {
+    "email": "STUDYNK_DEMO_EMAIL",
+    "motDePasse": "STUDYNK_DEMO_MOT_DE_PASSE"
+  },
   "ecrans": [
-    { "chemin": "", "appareil": "ordinateur", "fichier": "public/captures/studynk-interface.webp", "legende": "Interface principale (le fil)" },
-    { "chemin": "", "appareil": "telephone", "fichier": "public/ecrans-mobile/studynk-fil.webp", "legende": "Le fil" },
-    { "chemin": "", "appareil": "telephone", "fichier": "public/ecrans-mobile/studynk-photos.webp", "legende": "Publication avec photos" },
-    { "chemin": "", "appareil": "telephone", "fichier": "public/ecrans-mobile/studynk-evenement.webp", "legende": "Page d'un événement" },
-    { "chemin": "", "appareil": "telephone", "fichier": "public/ecrans-mobile/studynk-decouvrir.webp", "legende": "Découvrir" }
+    {
+      "chemin": "/",
+      "appareil": "ordinateur",
+      "fichier": "public/captures/studynk-interface.webp",
+      "legende": "Interface principale (le fil)"
+    },
+    {
+      "chemin": "/",
+      "appareil": "telephone",
+      "fichier": "public/ecrans-mobile/studynk-fil.webp",
+      "legende": "Le fil"
+    },
+    {
+      "chemin": "",
+      "appareil": "telephone",
+      "fichier": "public/ecrans-mobile/studynk-photos.webp",
+      "legende": "Publication avec photos"
+    },
+    {
+      "chemin": "",
+      "appareil": "telephone",
+      "fichier": "public/ecrans-mobile/studynk-evenement.webp",
+      "legende": "Page d'un événement"
+    },
+    {
+      "chemin": "",
+      "appareil": "telephone",
+      "fichier": "public/ecrans-mobile/studynk-decouvrir.webp",
+      "legende": "Découvrir"
+    }
   ]
 }

@@ -35,7 +35,24 @@ jobs:
           STUDYNK_DEMO_MOT_DE_PASSE: ${{ secrets.STUDYNK_DEMO_MOT_DE_PASSE }}
         run: node scripts/captures.mjs studynk
 
+      # Tant que "publier" vaut false dans captures-auto/studynk.json, les images ne vont pas
+      # sur le site : elles sont seulement jointes à la tâche pour être vérifiées.
+      - name: Publier ?
+        id: choix
+        run: echo "publier=$(node -p "require('./captures-auto/studynk.json').publier === true")" >> "$GITHUB_OUTPUT"
+
+      - name: Images à vérifier (non publiées)
+        if: steps.choix.outputs.publier != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-a-verifier
+          path: |
+            public/captures/*.webp
+            public/ecrans-mobile/*.webp
+          retention-days: 7
+
       - name: Enregistrer les nouvelles images
+        if: steps.choix.outputs.publier == 'true'
         run: |
           git add -A public
           if git diff --cached --quiet; then
