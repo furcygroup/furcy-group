@@ -3,8 +3,8 @@
  * Règle : une valeur laissée vide ("") n'est pas affichée sur le site.
  */
 
-export const BRAND_NAME = "Synkora Group";
-export const BRAND_SHORT = "Synkora";
+export const BRAND_NAME = "FurCy Group";
+export const BRAND_SHORT = "FurCy";
 export const BRAND_SIGNATURE = "Créer. Connecter. Évoluer.";
 
 // Symbole du groupe, fichier carré placé dans public/. Le nom s'affiche à côté, en texte.

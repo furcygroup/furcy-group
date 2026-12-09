@@ -1,4 +1,4 @@
-/* Bande verticale aux deux couleurs du logo, bleu vif en haut et sarcelle en bas. */
+/* Bande verticale aux deux couleurs du logo, bleu moyen en haut et cyan en bas. */
 export function Bande() {
   return (
     <span

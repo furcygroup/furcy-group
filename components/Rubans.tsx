@@ -1,5 +1,5 @@
 /*
- * Rubans décoratifs tirés du « S » du logo : ils se dessinent à l'ouverture,
+ * Rubans décoratifs aux couleurs du logo : ils se dessinent à l'ouverture,
  * puis ondulent lentement. Immobiles si le visiteur a demandé de réduire les animations.
  */
 const COURBES = [

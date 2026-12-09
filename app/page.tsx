@@ -23,7 +23,7 @@ export default function Accueil() {
   return (
     <>
       {/* Ouverture : bandeau bleu et rubans du logo */}
-      <section className="relative isolate overflow-hidden bg-[linear-gradient(120deg,#152c8c_0%,var(--color-bleu)_55%,#2647d6_100%)] text-white">
+      <section className="relative isolate overflow-hidden bg-[linear-gradient(120deg,#0f2442_0%,var(--color-bleu)_55%,#1d5a92_100%)] text-white">
         <Rubans className="absolute inset-y-0 right-0 -z-10 h-full w-full opacity-30 md:w-3/5 md:opacity-100" />
         <div className="entree page py-20 sm:py-28 lg:py-32">
           <p className="text-sm font-bold uppercase tracking-wide text-fond-doux">{BRAND_NAME}</p>
