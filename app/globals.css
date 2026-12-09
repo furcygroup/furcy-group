@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bleu: #1f3fbf;
-  --color-bleu-vif: #335bff;
-  --color-sarcelle: #0f9b9a;
-  /* Sarcelle assombrie pour le texte : lisible sur blanc comme sur fond doux. */
-  --color-sarcelle-fonce: #0b7a79;
+  /* Couleurs du logo FurCy Group : bleu marine, bleu moyen et cyan (« sarcelle »). */
+  --color-bleu: #17355d;
+  --color-bleu-vif: #1a73ad;
+  --color-sarcelle: #01b2d6;
+  /* Cyan assombri pour le texte : lisible sur blanc comme sur fond doux. */
+  --color-sarcelle-fonce: #0a7396;
   --color-texte: #1e2a3a;
   --color-texte-secondaire: #637781;
-  --color-fond-doux: #eaf6f6;
-  --color-filet: #d9e0f2;
+  --color-fond-doux: #e9f5fb;
+  --color-filet: #d7e3ee;
 
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }

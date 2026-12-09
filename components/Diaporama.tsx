@@ -137,7 +137,7 @@ export function Diaporama({
     <div ref={cadre} onMouseEnter={() => setSurvol(true)} onMouseLeave={() => setSurvol(false)}>
       {/* Appareils : l'ordinateur et, à côté, le téléphone */}
       <div className={telephones.length > 0 ? "flex items-end gap-[4%]" : "mx-auto w-[88%]"}>
-        <div className={`drop-shadow-[0_40px_45px_rgba(31,63,191,0.28)] ${telephones.length > 0 ? "min-w-0 flex-1 px-[3%]" : ""}`}>
+        <div className={`drop-shadow-[0_40px_45px_rgba(23,53,93,0.28)] ${telephones.length > 0 ? "min-w-0 flex-1 px-[3%]" : ""}`}>
           {lien ? (
             <a href={lien} rel="noopener" aria-label={`Accéder à ${nom}`} className="block">
               {ordinateur}
