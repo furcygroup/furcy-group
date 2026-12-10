@@ -1,7 +1,38 @@
-import { Bloc, BlocCaptures, Liste, OuvertureProduit } from "@/components/PageProduit";
+import { Bloc, Liste, OuvertureProduit } from "@/components/PageProduit";
+import { Fonctionnalites, type Fonctionnalite } from "@/components/Fonctionnalites";
 import { ORVYNTEK } from "@/config/produits";
 import { balises } from "@/lib/meta";
-import { imageVersionnee } from "@/lib/images";
+
+const FONCTIONS: Fonctionnalite[] = [
+  {
+    titre: "Tous vos projets.",
+    accent: "Un seul tableau de bord.",
+    texte: "Projets, équipes, documents au même endroit.",
+    image: "/visuels/fonctions/orvyntek-1.webp",
+    alt: "Écrans d'ORVYNTEK : le tableau de bord sur ordinateur et sur téléphone",
+  },
+  {
+    titre: "Chaque projet,",
+    accent: "pas à pas.",
+    texte: "Tâches, jalons, responsables.",
+    image: "/visuels/fonctions/orvyntek-2.webp",
+    alt: "Écrans d'ORVYNTEK : le planning d'un projet et sa fiche sur téléphone",
+  },
+  {
+    titre: "Devis, budgets, factures.",
+    accent: "Chaque chiffre à jour.",
+    texte: "Du devis au paiement.",
+    image: "/visuels/fonctions/orvyntek-3.webp",
+    alt: "Écrans d'ORVYNTEK : les budgets sur ordinateur et sur téléphone",
+  },
+  {
+    titre: "Votre matériel.",
+    accent: "Toujours sous contrôle.",
+    texte: "Engins, véhicules, visites à prévoir.",
+    image: "/visuels/fonctions/orvyntek-4.webp",
+    alt: "Écrans d'ORVYNTEK : la liste des équipements et les projets sur téléphone",
+  },
+];
 
 export const metadata = balises({
   titre: ORVYNTEK.nom,
@@ -12,7 +43,9 @@ export const metadata = balises({
 export default function PageOrvyntek() {
   return (
     <>
-      <OuvertureProduit produit={ORVYNTEK} />
+      <OuvertureProduit produit={ORVYNTEK} sansVisuel />
+
+      <Fonctionnalites elements={FONCTIONS} couleurs={{ titre: "#0c1033", accent: "#1d62fe", texte: "#4b5570" }} />
 
       <div className="page pb-16 pt-4 sm:pb-20">
         <Bloc titre="Pour qui">
@@ -44,21 +77,6 @@ export default function PageOrvyntek() {
             Le devis accepté devient la facture, suivie jusqu'à l'encaissement.
           </p>
         </Bloc>
-
-        <Bloc titre="Sur le terrain">
-          <p>Sur le chantier, l'équipe suit les projets, l'avancement et les échéances depuis son téléphone.</p>
-          <img
-            src={imageVersionnee("/visuels/orvyntek-telephone.webp")}
-            alt="ORVYNTEK sur téléphone : tous vos chantiers dans la poche"
-            width={1400}
-            height={1400}
-            loading="lazy"
-            decoding="async"
-            className="mt-8 block h-auto w-full max-w-xl rounded-3xl shadow-[0_40px_80px_-40px_rgba(23,53,93,0.5)] ring-1 ring-filet"
-          />
-        </Bloc>
-
-        <BlocCaptures produit={ORVYNTEK} />
       </div>
     </>
   );

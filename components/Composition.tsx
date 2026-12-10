@@ -20,7 +20,7 @@ export const visuel = (slug: string, variante?: "telephone") => {
 /*
  * Toutes les images de présentation d'un produit, pour son carrousel : public/visuels/<produit>.webp
  * d'abord, puis public/visuels/<produit>-<n'importe quoi>.webp par ordre alphabétique
- * (ex. orvyntek-2.webp, orvyntek-telephone.webp). Format conseillé : 2000 x 1125 (16:9).
+ * (ex. orvyntek-2.webp). Format conseillé : 2000 x 1125 (16:9).
  */
 export const visuels = (slug: string, nom: string) => {
   const dossier = path.join(process.cwd(), "public", "visuels");
