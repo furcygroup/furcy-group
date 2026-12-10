@@ -1,4 +1,4 @@
-import { Bloc, BlocCaptures, Liste, OuvertureProduit } from "@/components/PageProduit";
+import { Bloc, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { STUDYNK } from "@/config/produits";
 import { STUDYNK_RESEAUX } from "@/config/site";
 import { Reseaux } from "@/components/Reseaux";
@@ -11,28 +11,28 @@ const FONCTIONS: Fonctionnalite[] = [
   {
     titre: "Vendez votre talent.",
     accent: "Collaborez sur vos projets.",
-    texte: "Avec Featured, chacun présente ses cours, ses projets et ses missions, et trouve avec qui les réaliser.",
+    texte: "Cours, projets, missions : tout est dans Featured.",
     image: "/visuels/fonctions/studynk-3.webp",
     alt: "Écrans de StudyNK : une page projet et un profil avec l'onglet Featured",
   },
   {
     titre: "Tout ce qui vous intéresse.",
     accent: "Dans un seul fil.",
-    texte: "Posts, ressources, événements et directs des personnes et des sujets que vous suivez.",
+    texte: "Les personnes et les sujets que vous suivez.",
     image: "/visuels/fonctions/studynk-4.webp",
     alt: "Écrans de StudyNK : le fil d'accueil",
   },
   {
     titre: "Passez en direct.",
     accent: "En vidéo ou en voix.",
-    texte: "Cours, débats, révisions : chacun peut regarder, commenter et prendre la parole.",
+    texte: "Débats, conseils, discussions.",
     image: "/visuels/fonctions/studynk-5.webp",
     alt: "Écrans de StudyNK : un direct en vidéo et un direct en voix",
   },
   {
     titre: "Bourses, stages, emplois.",
     accent: "Saisissez les opportunités.",
-    texte: "Des offres publiées par des comptes reconnus, avec un rappel avant la date limite.",
+    texte: "Avec un rappel avant la date limite.",
     image: "/visuels/fonctions/studynk-6.webp",
     alt: "Écrans de StudyNK : la liste des opportunités et le détail d'une bourse",
   },
@@ -66,8 +66,6 @@ export default function PageStudynk() {
             <Reseaux reseaux={STUDYNK_RESEAUX} avecContact={false} nom={STUDYNK.nom} />
           </Bloc>
         )}
-
-        <BlocCaptures produit={STUDYNK} />
       </div>
     </>
   );
