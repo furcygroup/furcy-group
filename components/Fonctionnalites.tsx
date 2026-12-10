@@ -1,5 +1,4 @@
-import { lireImage } from "@/lib/images";
-import { fichier } from "@/lib/site";
+import { imageVersionnee, lireImage } from "@/lib/images";
 
 export type Fonctionnalite = {
   titre: string;
@@ -35,7 +34,7 @@ export function Fonctionnalites({ elements }: { elements: Fonctionnalite[] }) {
                 </p>
               </div>
               <img
-                src={fichier(element.image)}
+                src={imageVersionnee(element.image)}
                 alt={element.alt}
                 width={dimensions.largeur}
                 height={dimensions.hauteur}

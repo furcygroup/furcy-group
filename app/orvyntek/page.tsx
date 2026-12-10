@@ -1,7 +1,7 @@
 import { Bloc, BlocCaptures, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { ORVYNTEK } from "@/config/produits";
 import { balises } from "@/lib/meta";
-import { fichier } from "@/lib/site";
+import { imageVersionnee } from "@/lib/images";
 
 export const metadata = balises({
   titre: ORVYNTEK.nom,
@@ -48,7 +48,7 @@ export default function PageOrvyntek() {
         <Bloc titre="Sur le terrain">
           <p>Sur le chantier, l'équipe suit les projets, l'avancement et les échéances depuis son téléphone.</p>
           <img
-            src={fichier("/visuels/orvyntek-telephone.webp")}
+            src={imageVersionnee("/visuels/orvyntek-telephone.webp")}
             alt="ORVYNTEK sur téléphone : tous vos chantiers dans la poche"
             width={1400}
             height={1400}

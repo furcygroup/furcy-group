@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { lireImage } from "@/lib/images";
-import { fichier } from "@/lib/site";
+import { imageVersionnee, lireImage } from "@/lib/images";
 
 /*
  * Visuel d'un produit, en grand sur un fond clair :
@@ -33,7 +32,7 @@ export const visuels = (slug: string, nom: string) => {
     .flatMap((f, rang) => {
       const chemin = `/visuels/${f}`;
       const dimensions = lireImage(chemin);
-      return dimensions ? [{ src: fichier(chemin), alt: `Présentation de ${nom} (${rang + 1})`, ...dimensions }] : [];
+      return dimensions ? [{ src: imageVersionnee(chemin), alt: `Présentation de ${nom} (${rang + 1})`, ...dimensions }] : [];
     });
 };
 
@@ -66,7 +65,7 @@ export function Composition({
   if (presentation && !remplir) {
     return (
       <img
-        src={fichier(presentation.chemin)}
+        src={imageVersionnee(presentation.chemin)}
         alt={`Présentation de ${nom}`}
         width={presentation.largeur}
         height={presentation.hauteur}
@@ -86,7 +85,7 @@ export function Composition({
       >
         {/* Fond : la même image, floue, pour que le cadre prenne ses couleurs (claire ou sombre). */}
         <img
-          src={fichier(image.chemin)}
+          src={imageVersionnee(image.chemin)}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -94,7 +93,7 @@ export function Composition({
           className="absolute inset-0 -z-10 h-full w-full scale-125 object-cover blur-2xl"
         />
         <img
-          src={fichier(image.chemin)}
+          src={imageVersionnee(image.chemin)}
           alt={`Présentation de ${nom}`}
           width={image.largeur}
           height={image.hauteur}
@@ -121,7 +120,7 @@ export function Composition({
           <div key={piece.chemin} className={`absolute ${piece.place}`} style={{ zIndex: rang + 1 }}>
             <div className={piece.flotte ? "composition-flotte" : undefined}>
               <img
-                src={fichier(piece.chemin)}
+                src={imageVersionnee(piece.chemin)}
                 alt={`${nom} : ${piece.legende}`}
                 width={image.largeur}
                 height={image.hauteur}
