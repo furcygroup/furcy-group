@@ -3,6 +3,8 @@ import { actualites } from "@/lib/actualites";
 import { Rubans } from "@/components/Rubans";
 import { Defilement } from "@/components/Defilement";
 import { Vitrine } from "@/components/Vitrine";
+import { lireImage } from "@/lib/images";
+import { fichier } from "@/lib/site";
 import { CartesBranches } from "@/components/Cartes";
 import { GrilleMembres } from "@/components/Equipe";
 import { Lien } from "@/components/Lien";
@@ -21,6 +23,13 @@ const NOMBRES = ["", "une", "deux", "trois", "quatre", "cinq", "six"];
 export default function Accueil() {
   const premiere = rubriquesRemplies()[0];
   const dernieres = actualites().slice(0, 3);
+  // Interfaces des produits pour la vitrine de l'ouverture (seulement celles dont l'image existe).
+  const ecrans = PRODUITS.flatMap((produit) => {
+    const image = produit.apercu ? lireImage(`/captures/${produit.apercu}`) : null;
+    if (!image) return [];
+    const logo = produit.logo && lireImage(produit.logo) ? fichier(produit.logo) : undefined;
+    return [{ nom: produit.nom, logo, src: fichier(`/captures/${produit.apercu}`), ...image }];
+  });
 
   return (
     <>
@@ -31,7 +40,7 @@ export default function Accueil() {
         <div className="page grid items-center gap-14 py-20 sm:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-28">
           <div className="entree">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-fond-doux"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sarcelle" />{BRAND_NAME}</p>
-            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
               {PRESENTATION.accroche}
               <span aria-hidden="true" className="mt-6 block h-1 w-24 rounded-full bg-sarcelle" />
             </h1>
@@ -45,7 +54,7 @@ export default function Accueil() {
               </a>
             </div>
           </div>
-          <Vitrine className="mx-auto w-full max-w-xl lg:max-w-none" />
+          <Vitrine ecrans={ecrans} className="mx-auto w-full max-w-xl lg:max-w-none" />
         </div>
       </section>
       <Defilement mots={PRESENTATION.bande} />
@@ -97,7 +106,7 @@ export default function Accueil() {
         <div className="page py-16 sm:py-20">
           <Titre id="equipe">Notre équipe</Titre>
           <p className="mt-6 max-w-2xl text-lg">
-            Nous construisons des outils adaptés aux réalités du pays.
+            Nous construisons des outils simples, fiables et pensés pour chaque organisation.
           </p>
           {premiere && (
             <div className="mt-12">

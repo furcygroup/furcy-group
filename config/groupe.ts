@@ -7,10 +7,10 @@
 import { BRAND_NAME, BRAND_SHORT } from "./site";
 
 export const PRESENTATION = {
-  accroche: "Un groupe technologique porté depuis Haïti.",
+  accroche: "Un groupe technologique qui fait avancer les organisations.",
   metier: "Des logiciels de gestion, des plateformes numériques et des solutions d'intelligence artificielle.",
   // Mots de la bande qui défile sous l'ouverture de l'accueil.
-  bande: ["Logiciels de gestion", "Plateformes numériques", "Intelligence artificielle", "ORVYNTEK", "BIZ-ALL", "StudyNK", "Conçu en Haïti"],
+  bande: ["Logiciels de gestion", "Plateformes numériques", "Intelligence artificielle", "ORVYNTEK", "BIZ-ALL", "StudyNK", "Solutions sur mesure"],
 };
 
 export type Branche = {

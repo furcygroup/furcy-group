@@ -283,11 +283,11 @@
   animation: progression linear both;
 }
 
-/* Vitrine de l'accueil : les fenêtres arrivent l'une après l'autre, puis flottent doucement. */
+/* Vitrine de l'accueil : la fenêtre arrive en douceur, puis flotte légèrement. */
 @keyframes vitrine-entree {
   from {
     opacity: 0;
-    transform: translateY(40px) scale(0.96);
+    transform: translateY(40px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -295,30 +295,15 @@
   }
 }
 @keyframes flotter-doux {
-  from {
-    transform: translateY(0) rotate(var(--inclinaison, 0deg));
-  }
   to {
-    transform: translateY(-14px) rotate(var(--inclinaison, 0deg));
+    transform: translateY(-10px);
   }
 }
-.flottant {
-  transform: rotate(var(--inclinaison, 0deg));
+.anime .vitrine {
+  animation: vitrine-entree 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
 }
-.anime .vitrine-element {
-  animation: vitrine-entree 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.anime .vitrine-element:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.anime .vitrine-element:nth-child(3) {
-  animation-delay: 0.3s;
-}
-.anime .vitrine-element:nth-child(4) {
-  animation-delay: 0.45s;
-}
-.anime .flottant {
-  animation: flotter-doux 6s ease-in-out var(--delai, 0s) infinite alternate;
+.anime .vitrine-fenetre {
+  animation: flotter-doux 5s ease-in-out 1.2s infinite alternate;
 }
 
 /* Bande qui défile sans fin ; elle ralentit au survol. */
