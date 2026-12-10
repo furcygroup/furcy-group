@@ -9,9 +9,9 @@ export const metadata = balises({ titre: DIGITAL.nom, description: SOCLE, chemin
 
 const FACON_DE_TRAVAILLER = [
   "On part d'un vrai besoin.",
-  "On fait simple.",
-  "Tout marche sur téléphone.",
-  "L'IA, seulement quand elle aide.",
+  "On simplifie les tâches.",
+  "Accessible sur le web et sur téléphone.",
+  "L'IA pour aider et faire avancer.",
 ];
 
 export default function Digital() {

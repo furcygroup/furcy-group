@@ -37,6 +37,20 @@ export const STUDYNK_RESEAUX = {
   youtube: "",
 };
 
+// Comptes officiels d'ORVYNTEK, affichés sur sa page. Vide = icône non affichée.
+// TODO : renseigner les comptes d'ORVYNTEK.
+export const ORVYNTEK_RESEAUX = {
+  linkedin: "",
+  facebook: "",
+  instagram: "",
+  youtube: "",
+  x: "",
+  tiktok: "",
+};
+
+// TODO : adresse de l'application ORVYNTEK. Vide = bouton « Ouvrir ORVYNTEK » non affiché.
+export const ORVYNTEK_URL = "";
+
 // Adresse de StudyNK.
 export const STUDYNK_URL = "https://studynk.app";
 

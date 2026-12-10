@@ -52,6 +52,17 @@ export function OuvertureProduit({
             {produit.statut}
           </p>
         )}
+        {produit.url && (
+          <p className="mt-8">
+            <a
+              href={produit.url}
+              rel="noopener"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-bleu px-6 font-bold text-white transition-colors hover:bg-bleu-vif"
+            >
+              Ouvrir {produit.nom} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        )}
         {!sansVisuel && (
           <div className="mt-12 empty:hidden sm:mt-16">
             {visuels(produit.slug, produit.nom).length > 0 ? (

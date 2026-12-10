@@ -4,7 +4,7 @@
  * La première capture de chaque produit sert aussi à sa carte sur l'accueil et la page Digital.
  */
 
-import { STUDYNK_URL } from "./site";
+import { STUDYNK_URL, ORVYNTEK_URL } from "./site";
 
 export type Capture = { fichier: string; legende: string };
 
@@ -37,8 +37,7 @@ export const ORVYNTEK: Produit = {
   nom: "ORVYNTEK",
   phrase: "Le logiciel de gestion des entreprises, à commencer par le BTP",
   statut: "",
-  // TODO : adresse de l'application ORVYNTEK.
-  url: "",
+  url: ORVYNTEK_URL,
   // Écrans d'un compte de démonstration (aucun vrai nom, aucune photo).
   apercu: "orvyntek-interface.webp",
   ecrans: [

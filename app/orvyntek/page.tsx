@@ -1,6 +1,8 @@
 import { Bloc, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { Fonctionnalites, type Fonctionnalite } from "@/components/Fonctionnalites";
 import { ORVYNTEK } from "@/config/produits";
+import { ORVYNTEK_RESEAUX } from "@/config/site";
+import { Reseaux } from "@/components/Reseaux";
 import { balises } from "@/lib/meta";
 
 const FONCTIONS: Fonctionnalite[] = [
@@ -76,6 +78,12 @@ export default function PageOrvyntek() {
             Le devis accepté devient la facture, suivie jusqu'à l'encaissement.
           </p>
         </Bloc>
+
+        {Object.values(ORVYNTEK_RESEAUX).some((adresse) => adresse.trim()) && (
+          <Bloc titre={`Suivre ${ORVYNTEK.nom}`}>
+            <Reseaux reseaux={ORVYNTEK_RESEAUX} avecContact={false} nom={ORVYNTEK.nom} />
+          </Bloc>
+        )}
       </div>
     </>
   );
