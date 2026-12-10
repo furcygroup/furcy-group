@@ -36,7 +36,7 @@ export function Carrousel({ images, className = "" }: { images: ImageCarrousel[]
 
   return (
     <div ref={cadre} className={className} onMouseEnter={() => setSurvol(true)} onMouseLeave={() => setSurvol(false)}>
-      <div className="carrousel relative isolate aspect-[16/9] overflow-hidden rounded-3xl bg-bleu ring-1 ring-filet">
+      <div className="carrousel relative isolate aspect-[16/9] overflow-hidden rounded-3xl bg-white">
         {images.map((image, rang) => {
           const large = image.largeur / image.hauteur >= 1.7;
           return (

@@ -58,7 +58,7 @@ export function OuvertureProduit({
               // Images de présentation du produit, qui passent seules ; sinon ses écrans dans un ordinateur.
               <Carrousel
                 images={visuels(produit.slug, produit.nom)}
-                className="[&_.carrousel]:shadow-[0_40px_80px_-40px_rgba(23,53,93,0.45)]"
+               
               />
             ) : (
               <ApercuPlateforme produit={produit} />
