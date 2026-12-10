@@ -13,6 +13,7 @@ const FONCTIONS: Fonctionnalite[] = [
     accent: "Collaborez sur vos projets.",
     texte: "Cours, projets, missions : tout est dans Featured.",
     image: "/visuels/fonctions/studynk-3.webp",
+    sombre: true,
     alt: "Écrans de StudyNK : une page projet et un profil avec l'onglet Featured",
   },
   {
@@ -27,6 +28,7 @@ const FONCTIONS: Fonctionnalite[] = [
     accent: "En vidéo ou en voix.",
     texte: "Débats, conseils, discussions.",
     image: "/visuels/fonctions/studynk-5.webp",
+    sombre: true,
     alt: "Écrans de StudyNK : un direct en vidéo et un direct en voix",
   },
   {
@@ -47,15 +49,15 @@ export const metadata = balises({
 export default function PageStudynk() {
   return (
     <>
-      <OuvertureProduit produit={STUDYNK} texte={PRESENTATION} />
+      <OuvertureProduit produit={STUDYNK} texte={PRESENTATION} sansVisuel />
+
+      <Fonctionnalites elements={FONCTIONS} />
 
       <div className="page pb-16 pt-4 sm:pb-20">
         <Bloc titre="Pour qui">
           <p>Pour tout le monde, partout : étudiants, professionnels, passionnés.</p>
           <p className="mt-3">Chacun y trouve les personnes et les contenus qui l'intéressent.</p>
         </Bloc>
-
-        <Fonctionnalites elements={FONCTIONS} />
 
         <Bloc titre="Fonctions">
           <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Directs en vidéo ou en voix", "Appels privés et de groupe", "Opportunités : bourses, stages, emplois", "Featured : cours, projets et réussites"]} />
