@@ -66,7 +66,7 @@ export function Composition({
           height={presentation.hauteur}
           loading="lazy"
           decoding="async"
-          className="visuel-produit absolute left-[-4%] top-1/2 block w-[108%] max-w-none -translate-y-1/2"
+          className="visuel-produit absolute left-[-1%] top-1/2 block w-[102%] max-w-none -translate-y-1/2"
         />
       </div>
     );
