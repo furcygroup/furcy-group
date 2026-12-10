@@ -1,5 +1,6 @@
 import { BRANCHES } from "@/config/groupe";
 import { PRODUITS } from "@/config/produits";
+import { actualites } from "@/lib/actualites";
 import { BRAND_NAME, BRAND_SIGNATURE, CONTACT_EMAIL, LEGAL, WHATSAPP } from "@/config/site";
 import { lienWhatsApp } from "@/lib/site";
 import { Lien } from "./Lien";
@@ -60,11 +61,13 @@ export function PiedDePage() {
                 Équipe
               </Lien>
             </li>
-            <li>
-              <Lien href="/actualites/" className={lien}>
-                Actualités
-              </Lien>
-            </li>
+            {actualites().length > 0 && (
+              <li>
+                <Lien href="/actualites/" className={lien}>
+                  Actualités
+                </Lien>
+              </li>
+            )}
                           <li>
                 <Lien href="/documents/" className={lien}>
                   Documents

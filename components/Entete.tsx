@@ -1,4 +1,5 @@
 import { PRODUITS } from "@/config/produits";
+import { actualites } from "@/lib/actualites";
 import { IconeProduit } from "./IconeProduit";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
@@ -12,8 +13,10 @@ const Chevron = () => (
 
 const lienBureau =
   "flex min-h-11 items-center rounded px-3 font-medium text-texte hover:text-bleu aria-[current=page]:font-bold aria-[current=page]:text-bleu";
+// « Actualités » n'apparaît qu'une fois le premier article publié.
+const AVEC_ACTUALITES = actualites().length > 0;
 const LIENS_MOBILE = [
-  { href: "/actualites/", libelle: "Actualités" },
+  ...(AVEC_ACTUALITES ? [{ href: "/actualites/", libelle: "Actualités" }] : []),
   { href: "/le-groupe/", libelle: "Le groupe" },
   { href: "/equipe/", libelle: "Équipe" },
   { href: "/documents/", libelle: "Documents" },
@@ -61,9 +64,11 @@ export function Entete() {
 
         {/* Ordinateur */}
         <nav aria-label="Menu principal" className="hidden items-center gap-0.5 lg:flex">
-          <LienMenu href="/actualites/" className={lienBureau}>
-            Actualités
-          </LienMenu>
+          {AVEC_ACTUALITES && (
+            <LienMenu href="/actualites/" className={lienBureau}>
+              Actualités
+            </LienMenu>
+          )}
           <SousMenu libelle="Produits" liens={PRODUITS_MENU} />
           <LienMenu href="/le-groupe/" className={lienBureau}>
             Le groupe

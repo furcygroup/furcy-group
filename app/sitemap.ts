@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...BRANCHES.map((branche) => `/${branche.slug}/`),
     ...PRODUITS.map((produit) => `/${produit.slug}/`),
     "/equipe/",
-    "/actualites/",
+    ...(actualites().length > 0 ? ["/actualites/"] : []),
     ...actualites().map((article) => `/actualites/${article.slug}/`),
     "/documents/",
     "/contact/",

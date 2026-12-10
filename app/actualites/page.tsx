@@ -3,6 +3,7 @@ import { EnTetePage } from "@/components/EnTetePage";
 import { BRAND_NAME } from "@/config/site";
 import { actualites } from "@/lib/actualites";
 import { balises } from "@/lib/meta";
+import { fichier } from "@/lib/site";
 
 export const metadata = balises({
   titre: "Actualités",
@@ -12,6 +13,16 @@ export const metadata = balises({
 
 export default function Actualites() {
   const articles = actualites();
+  // Pas encore d'article : la page n'est liée nulle part et renvoie vers l'accueil.
+  // TODO : publier le premier article dans content/actualites/ (voir LISEZMOI.md).
+  if (articles.length === 0) {
+    return (
+      <>
+        <meta name="robots" content="noindex" />
+        <meta httpEquiv="refresh" content={`0;url=${fichier("/")}`} />
+      </>
+    );
+  }
 
   return (
     <>
@@ -20,18 +31,11 @@ export default function Actualites() {
       </EnTetePage>
 
       <div className="page py-14 sm:py-20">
-        {articles.length > 0 ? (
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article) => (
-              <CarteActualite key={article.slug} article={article} />
-            ))}
-          </ul>
-        ) : (
-          // TODO : publier le premier article dans content/actualites/ (voir LISEZMOI.md).
-          <div className="max-w-2xl">
-            <p className="text-lg">Les premières actualités seront publiées ici.</p>
-          </div>
-        )}
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => (
+            <CarteActualite key={article.slug} article={article} />
+          ))}
+        </ul>
       </div>
     </>
   );
