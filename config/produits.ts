@@ -35,7 +35,7 @@ export type Produit = {
 export const ORVYNTEK: Produit = {
   slug: "orvyntek",
   nom: "ORVYNTEK",
-  phrase: "Le logiciel de gestion des entreprises du BTP",
+  phrase: "Le logiciel de gestion des entreprises, à commencer par le BTP",
   statut: "",
   // TODO : adresse de l'application ORVYNTEK.
   url: "",
@@ -69,7 +69,7 @@ export const ORVYNTEK: Produit = {
 export const BIZ_ALL: Produit = {
   slug: "biz-all",
   nom: "BIZ-ALL",
-  phrase: "La plateforme de gestion des écoles",
+  phrase: "La plateforme de gestion des organisations, à commencer par les écoles",
   statut: "",
   // TODO : adresse de l'application BIZ-ALL.
   url: "",
@@ -102,7 +102,7 @@ export const STUDYNK: Produit = {
   nom: "StudyNK",
   // Slogan de StudyNK (« Learn, share and meet people around what you love. »), en français.
   phrase: "Apprendre, partager et rencontrer des gens autour de ce qu'on aime",
-  statut: "Déjà utilisée par des étudiants",
+  statut: "Déjà en ligne",
   url: STUDYNK_URL,
   apercu: "studynk-interface.webp",
   logo: "/logos/studynk.png",

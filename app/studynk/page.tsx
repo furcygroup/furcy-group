@@ -18,6 +18,11 @@ export default function PageStudynk() {
       <OuvertureProduit produit={STUDYNK} texte={PRESENTATION} />
 
       <div className="page pb-16 pt-4 sm:pb-20">
+        <Bloc titre="Pour qui">
+          <p>Pour tout le monde, partout : étudiants, professionnels, passionnés.</p>
+          <p className="mt-3">Chacun y trouve les personnes et les contenus qui l'intéressent.</p>
+        </Bloc>
+
         <Bloc titre="Fonctions">
           <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Appels privés et de groupe, en voix ou en vidéo", "Featured : un espace dédié aux professionnels"]} />
         </Bloc>

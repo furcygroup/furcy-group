@@ -14,7 +14,12 @@ export default function PageBizAll() {
       <OuvertureProduit produit={BIZ_ALL} />
 
       <div className="page pb-16 pt-4 sm:pb-20">
-        <Bloc titre="Quatre espaces">
+        <Bloc titre="Pour qui">
+          <p>Aujourd'hui : les écoles, de la direction aux parents.</p>
+          <p className="mt-3">Demain : toutes les organisations qui réunissent des membres, des activités et des documents.</p>
+        </Bloc>
+
+        <Bloc titre="Quatre espaces dans une école">
           <Liste elements={["Direction", "Professeurs", "Élèves", "Parents"]} />
         </Bloc>
 
