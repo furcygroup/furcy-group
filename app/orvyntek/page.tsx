@@ -15,10 +15,10 @@ const FONCTIONS: Fonctionnalite[] = [
   },
   {
     titre: "Chaque projet,",
-    accent: "pas à pas.",
-    texte: "Tâches, jalons, responsables.",
+    accent: "en un coup d’œil.",
+    texte: "Budget, avancement, marge.",
     image: "/visuels/fonctions/orvyntek-2.webp",
-    alt: "Écrans d'ORVYNTEK : le planning d'un projet et sa fiche sur téléphone",
+    alt: "Écrans d'ORVYNTEK : la fiche d'un projet sur ordinateur et sur téléphone",
   },
   {
     titre: "Devis, budgets, factures.",
