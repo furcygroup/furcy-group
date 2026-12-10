@@ -30,8 +30,8 @@ export default function Accueil() {
         <div className="page py-20 sm:py-24 lg:py-28">
           <div className="entree max-w-4xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-fond-doux"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sarcelle" />{BRAND_NAME}</p>
-            <h1 className="mt-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[4.5rem]">
-              {PRESENTATION.accroche}
+            <h1 className="mt-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[5.5rem]">
+              {PRESENTATION.accrocheDebut} <span className="text-[#8fb4ff]">{PRESENTATION.accrocheAccent}</span>
             </h1>
             <span aria-hidden="true" className="mt-7 block h-1 w-24 rounded-full bg-sarcelle" />
             <p className="mt-7 max-w-2xl text-lg text-white/90 sm:text-xl sm:leading-relaxed">{PRESENTATION.metier}</p>

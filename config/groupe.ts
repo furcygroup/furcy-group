@@ -7,7 +7,10 @@
 import { BRAND_NAME, BRAND_SHORT } from "./site";
 
 export const PRESENTATION = {
-  accroche: "Un groupe technologique qui fait avancer chacun.",
+  // Slogan : la fin (« accent ») s'affiche en bleu clair sur l'accueil.
+  accroche: "Imaginer. Construire. Connecter.",
+  accrocheDebut: "Imaginer. Construire.",
+  accrocheAccent: "Connecter.",
   metier: "Des logiciels de gestion, des réseaux sociaux, des plateformes numériques et des solutions d'intelligence artificielle.",
   // Mots de la bande qui défile sous l'ouverture de l'accueil.
   bande: ["Logiciels de gestion", "Réseaux sociaux", "Plateformes numériques", "Intelligence artificielle", "ORVYNTEK", "BIZ-ALL", "StudyNK", "Solutions sur mesure"],
