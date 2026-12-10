@@ -5,7 +5,8 @@ import { ApercuPlateforme } from "./ApercuPlateforme";
 import { Bande } from "./Bande";
 import { Lien } from "./Lien";
 import { Capture, capturesPresentes } from "./Capture";
-import { visuel } from "./Composition";
+import { Carrousel } from "./Carrousel";
+import { visuel, visuels } from "./Composition";
 import { fichier } from "@/lib/site";
 import { Titre } from "./Titre";
 
@@ -33,22 +34,12 @@ export function OuvertureProduit({ produit, texte }: { produit: Produit; texte?:
           </p>
         )}
         <div className="mt-12 empty:hidden sm:mt-16">
-          {(() => {
-            // Image de présentation du produit si elle existe, sinon ses écrans dans un ordinateur.
-            const presentation = visuel(produit.slug);
-            return presentation ? (
-              <img
-                src={fichier(presentation.chemin)}
-                alt={`Présentation de ${produit.nom}`}
-                width={presentation.largeur}
-                height={presentation.hauteur}
-                decoding="async"
-                className="block h-auto w-full rounded-3xl shadow-[0_40px_80px_-40px_rgba(23,53,93,0.45)] ring-1 ring-filet"
-              />
-            ) : (
-              <ApercuPlateforme produit={produit} />
-            );
-          })()}
+          {visuels(produit.slug, produit.nom).length > 0 ? (
+            // Images de présentation du produit, qui passent seules ; sinon ses écrans dans un ordinateur.
+            <Carrousel images={visuels(produit.slug, produit.nom)} className="[&_.carrousel]:shadow-[0_40px_80px_-40px_rgba(23,53,93,0.45)]" />
+          ) : (
+            <ApercuPlateforme produit={produit} />
+          )}
         </div>
       </div>
     </section>

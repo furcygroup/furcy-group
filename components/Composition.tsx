@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { lireImage } from "@/lib/images";
 import { fichier } from "@/lib/site";
 
@@ -14,6 +16,25 @@ export const visuel = (slug: string, variante?: "telephone") => {
   const chemin = `/visuels/${slug}${variante ? `-${variante}` : ""}.webp`;
   const dimensions = lireImage(chemin);
   return dimensions ? { chemin, ...dimensions } : undefined;
+};
+
+/*
+ * Toutes les images de présentation d'un produit, pour son carrousel : public/visuels/<produit>.webp
+ * d'abord, puis public/visuels/<produit>-<n'importe quoi>.webp par ordre alphabétique
+ * (ex. orvyntek-2.webp, orvyntek-telephone.webp). Format conseillé : 2000 x 1125 (16:9).
+ */
+export const visuels = (slug: string, nom: string) => {
+  const dossier = path.join(process.cwd(), "public", "visuels");
+  if (!fs.existsSync(dossier)) return [];
+  return fs
+    .readdirSync(dossier)
+    .filter((f) => f === `${slug}.webp` || (f.startsWith(`${slug}-`) && f.endsWith(".webp")))
+    .sort((a, b) => (a === `${slug}.webp` ? -1 : b === `${slug}.webp` ? 1 : a.localeCompare(b)))
+    .flatMap((f, rang) => {
+      const chemin = `/visuels/${f}`;
+      const dimensions = lireImage(chemin);
+      return dimensions ? [{ src: fichier(chemin), alt: `Présentation de ${nom} (${rang + 1})`, ...dimensions }] : [];
+    });
 };
 
 type Piece = { chemin: string; legende: string; place: string; telephone?: boolean; flotte?: boolean };

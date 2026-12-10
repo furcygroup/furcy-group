@@ -1,5 +1,6 @@
 import type { Produit } from "@/config/produits";
-import { Composition, aUneComposition } from "./Composition";
+import { Carrousel } from "./Carrousel";
+import { Composition, aUneComposition, visuels } from "./Composition";
 import { IconeProduit } from "./IconeProduit";
 import { Lien } from "./Lien";
 import { PanneauProduit } from "./PanneauProduit";
@@ -31,7 +32,9 @@ export function LigneProduit({ produit }: { produit: Produit }) {
           </a>
         )}
       </div>
-      {aUneComposition(produit.slug) ? (
+      {visuels(produit.slug, produit.nom).length > 0 ? (
+        <Carrousel images={visuels(produit.slug, produit.nom)} className="composition-ligne-carrousel" />
+      ) : aUneComposition(produit.slug) ? (
         <Composition slug={produit.slug} nom={produit.nom} className="composition-ligne" />
       ) : (
         <PanneauProduit produit={produit} titre={false} />
