@@ -45,7 +45,7 @@ export function Composition({
     return (
       <img
         src={fichier(presentation.chemin)}
-        alt={`${nom} sur ordinateur et sur téléphone`}
+        alt={`Présentation de ${nom}`}
         width={presentation.largeur}
         height={presentation.hauteur}
         loading="lazy"
@@ -59,9 +59,18 @@ export function Composition({
       <div
         className={`composition relative isolate aspect-[5/4] overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#e6eeff_0%,#f4f8fc_45%,#f6fafd_70%,#eaf1fe_100%)] ring-1 ring-filet ${className}`}
       >
+        {/* Fond : la même image, floue, pour que le cadre prenne ses couleurs (claire ou sombre). */}
         <img
           src={fichier(presentation.chemin)}
-          alt={`${nom} sur ordinateur et sur téléphone`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 -z-10 h-full w-full scale-125 object-cover blur-2xl"
+        />
+        <img
+          src={fichier(presentation.chemin)}
+          alt={`Présentation de ${nom}`}
           width={presentation.largeur}
           height={presentation.hauteur}
           loading="lazy"

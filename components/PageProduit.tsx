@@ -39,7 +39,7 @@ export function OuvertureProduit({ produit, texte }: { produit: Produit; texte?:
             return presentation ? (
               <img
                 src={fichier(presentation.chemin)}
-                alt={`${produit.nom} sur ordinateur et sur téléphone`}
+                alt={`Présentation de ${produit.nom}`}
                 width={presentation.largeur}
                 height={presentation.hauteur}
                 decoding="async"
