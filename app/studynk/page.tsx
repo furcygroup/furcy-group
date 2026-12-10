@@ -24,7 +24,12 @@ export default function PageStudynk() {
         </Bloc>
 
         <Bloc titre="Fonctions">
-          <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Appels privés et de groupe, en voix ou en vidéo", "Featured : un espace dédié aux professionnels"]} />
+          <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Appels privés et de groupe, en voix ou en vidéo", "Featured : services, cours et projets"]} />
+        </Bloc>
+
+        <Bloc titre="Featured : vendre son talent, collaborer">
+          <p>Chacun y présente ce qu'il sait faire : ses services, ses cours, ses projets, ses réussites.</p>
+          <p className="mt-3">On y vend son talent, on y trouve des personnes pour rejoindre un projet, et on collabore, d'où que l'on soit.</p>
         </Bloc>
 
         {Object.values(STUDYNK_RESEAUX).some((adresse) => adresse.trim()) && (
