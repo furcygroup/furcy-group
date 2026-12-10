@@ -10,10 +10,8 @@ export type Fonctionnalite = {
   sombre?: boolean;
 };
 
-const FOND_SOMBRE =
-  "radial-gradient(900px 700px at 80% 30%, rgba(79,134,224,.45) 0%, rgba(79,134,224,0) 65%), linear-gradient(155deg, #0e1a33 0%, #142a55 55%, #1b3b78 100%)";
-const FOND_CLAIR =
-  "radial-gradient(1000px 800px at 20% 10%, #ffffff 0%, rgba(255,255,255,0) 60%), linear-gradient(160deg, #edf2f9 0%, #dfe8f6 60%, #cfdcf2 100%)";
+const FOND_SOMBRE = "#13285a";
+const FOND_CLAIR = "#e8eef8";
 
 /* Les grandes fonctions d'un produit, en bandes pleine largeur : le texte à gauche, les vrais écrans à droite. */
 export function Fonctionnalites({ elements }: { elements: Fonctionnalite[] }) {
