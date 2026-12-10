@@ -51,6 +51,20 @@ export const ORVYNTEK_RESEAUX = {
 // TODO : adresse de l'application ORVYNTEK. Vide = bouton « Ouvrir ORVYNTEK » non affiché.
 export const ORVYNTEK_URL = "";
 
+// Comptes officiels de BIZ-ALL, affichés sur sa page. Vide = icône non affichée.
+// TODO : renseigner les comptes de BIZ-ALL.
+export const BIZ_ALL_RESEAUX = {
+  linkedin: "",
+  facebook: "",
+  instagram: "",
+  youtube: "",
+  x: "",
+  tiktok: "",
+};
+
+// TODO : adresse de l'application BIZ-ALL. Vide = bouton « Ouvrir BIZ-ALL » non affiché.
+export const BIZ_ALL_URL = "";
+
 // Adresse de StudyNK.
 export const STUDYNK_URL = "https://studynk.app";
 

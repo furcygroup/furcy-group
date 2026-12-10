@@ -4,7 +4,7 @@
  * La première capture de chaque produit sert aussi à sa carte sur l'accueil et la page Digital.
  */
 
-import { STUDYNK_URL, ORVYNTEK_URL } from "./site";
+import { BIZ_ALL_URL, ORVYNTEK_URL, STUDYNK_URL } from "./site";
 
 export type Capture = { fichier: string; legende: string };
 
@@ -70,8 +70,7 @@ export const BIZ_ALL: Produit = {
   nom: "BIZ-ALL",
   phrase: "La plateforme de gestion des organisations, à commencer par les écoles",
   statut: "",
-  // TODO : adresse de l'application BIZ-ALL.
-  url: "",
+  url: BIZ_ALL_URL,
   // Écrans d'un compte de démonstration (aucun vrai nom, aucune photo).
   apercu: "biz-all-interface.webp",
   ecrans: [
