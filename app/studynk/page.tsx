@@ -24,7 +24,7 @@ export default function PageStudynk() {
         </Bloc>
 
         <Bloc titre="Fonctions">
-          <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Appels privés et de groupe, en voix ou en vidéo", "Featured : cours, projets et réussites"]} />
+          <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Directs en vidéo ou en voix", "Appels privés et de groupe", "Opportunités : bourses, stages, emplois", "Featured : cours, projets et réussites"]} />
         </Bloc>
 
         <Bloc titre="Featured : vendre son talent, collaborer">
