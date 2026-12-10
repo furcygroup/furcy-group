@@ -13,7 +13,6 @@ const FONCTIONS: Fonctionnalite[] = [
     accent: "Collaborez sur vos projets.",
     texte: "Cours, projets, missions : tout est dans Featured.",
     image: "/visuels/fonctions/studynk-3.webp",
-    sombre: true,
     alt: "Écrans de StudyNK : une page projet et un profil avec l'onglet Featured",
   },
   {
@@ -28,7 +27,6 @@ const FONCTIONS: Fonctionnalite[] = [
     accent: "En vidéo ou en voix.",
     texte: "Débats, conseils, discussions.",
     image: "/visuels/fonctions/studynk-5.webp",
-    sombre: true,
     alt: "Écrans de StudyNK : un direct en vidéo et un direct en voix",
   },
   {

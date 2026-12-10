@@ -20,7 +20,7 @@ export function Fonctionnalites({ elements }: { elements: Fonctionnalite[] }) {
         const dimensions = lireImage(element.image);
         if (!dimensions) return null;
         return (
-          <section key={element.image} style={{ background: element.sombre ? FOND_SOMBRE : FOND_CLAIR }} className="overflow-hidden">
+          <section key={element.image} style={{ background: element.sombre ? FOND_SOMBRE : FOND_CLAIR }} className="overflow-hidden border-t border-filet first:border-t-0">
             <div className="page grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[5fr_6fr] lg:gap-6 lg:py-24">
               <div>
                 <h2
