@@ -49,8 +49,7 @@ export default function PageOrvyntek() {
 
       <div className="page pb-16 pt-4 sm:pb-20">
         <Bloc titre="Pour qui">
-          <p>Aujourd'hui : les entreprises de construction et les bureaux d'études.</p>
-          <p className="mt-3">Demain : les entreprises d'autres secteurs, sur le même socle.</p>
+          <p>Les entreprises de construction et les bureaux d'études.</p>
         </Bloc>
 
         <Bloc titre="Le problème">
