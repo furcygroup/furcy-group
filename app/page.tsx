@@ -27,7 +27,7 @@ export default function Accueil() {
   const dernieres = actualites().slice(0, 3);
   // Vitrine de l'ouverture : les vrais écrans mis en scène d'abord, puis le panneau des autres produits.
   const ombre = "h-full w-full shadow-[0_40px_80px_-30px_rgba(4,12,28,0.8)]";
-  const ecrans = [...PRODUITS]
+  const ecrans = [...PRODUITS].reverse()
     .sort((a, b) => Number(aUneComposition(b.slug)) - Number(aUneComposition(a.slug)))
     .map((produit) => ({
       nom: produit.nom,
