@@ -21,6 +21,8 @@ export type Produit = {
   apercu: string;
   // Logo du produit (carré, dans public/logos/). Vide = icône dessinée aux couleurs du groupe.
   logo?: string;
+  // Fonctions principales, montrées dans le panneau du produit tant qu'il n'a pas de beaux écrans.
+  points?: string[];
   // Autres écrans d'ordinateur (captures 16:10 dans public/ecrans/). Avec l'interface ci-dessus,
   // ils s'enchaînent comme une vidéo dans l'ordinateur portable de la page du produit.
   ecrans?: Capture[];
@@ -37,8 +39,9 @@ export const ORVYNTEK: Produit = {
   statut: "",
   // TODO : adresse de l'application ORVYNTEK.
   url: "",
-  // TODO : ajouter l'interface dans public/captures/.
-  apercu: "orvyntek-interface.webp",
+  // TODO : ajouter l'interface dans public/captures/ (une belle capture, sans nom flouté).
+  apercu: "",
+  points: ["Chantiers", "Devis par lots", "Factures et paiements", "Dépenses", "Documents", "Équipe"],
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "orvyntek-accueil.webp", legende: "Accueil" },
@@ -54,8 +57,9 @@ export const BIZ_ALL: Produit = {
   statut: "",
   // TODO : adresse de l'application BIZ-ALL.
   url: "",
-  // TODO : ajouter l'interface dans public/captures/.
-  apercu: "biz-all-interface.webp",
+  // TODO : ajouter l'interface dans public/captures/ (une belle capture, sans nom flouté).
+  apercu: "",
+  points: ["Classe et devoirs", "Notes et bulletins", "Messages", "Documents officiels", "Frais et reçus"],
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
     { fichier: "biz-all-professeur.webp", legende: "Accueil professeur" },

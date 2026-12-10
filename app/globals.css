@@ -338,3 +338,44 @@
     transform: perspective(1400px) rotateY(0) rotateX(0) translateY(-6px);
   }
 }
+
+/* Vrais écrans mis en scène : l'écran du dessus flotte doucement, le panneau se soulève au survol. */
+.anime .composition-flotte {
+  animation: flotter-doux 4.5s ease-in-out infinite alternate;
+}
+.composition-ligne {
+  box-shadow: 0 30px 60px -36px rgb(15 36 66 / 0.45);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease;
+}
+@media (hover: hover) {
+  .anime .ligne-produit:hover .composition-ligne {
+    transform: translateY(-6px);
+    box-shadow: 0 40px 70px -34px rgb(15 36 66 / 0.55);
+  }
+}
+
+/* Panneau d'un produit sans écrans : fonctions qui flottent doucement, anneaux qui respirent. */
+@keyframes point-flotte {
+  from { translate: 0 0; }
+  to { translate: 0 -4px; }
+}
+@keyframes anneau-respire {
+  from { scale: 1; opacity: 1; }
+  to { scale: 1.06; opacity: 0.4; }
+}
+.anime .panneau-point {
+  animation: point-flotte 3.2s ease-in-out infinite alternate;
+}
+.anime .panneau-anneau {
+  animation: anneau-respire 5s ease-in-out infinite alternate;
+}
+.panneau-produit {
+  box-shadow: 0 30px 60px -30px rgba(23, 53, 93, 0.35);
+  transition: translate 0.5s ease, box-shadow 0.5s ease;
+}
+@media (hover: hover) {
+  .anime .ligne-produit:hover .panneau-produit {
+    translate: 0 -6px;
+    box-shadow: 0 40px 70px -30px rgba(23, 53, 93, 0.45);
+  }
+}

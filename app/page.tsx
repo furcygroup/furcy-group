@@ -3,6 +3,8 @@ import { actualites } from "@/lib/actualites";
 import { Rubans } from "@/components/Rubans";
 import { Defilement } from "@/components/Defilement";
 import { Vitrine } from "@/components/Vitrine";
+import { Composition, aUneComposition } from "@/components/Composition";
+import { PanneauProduit } from "@/components/PanneauProduit";
 import { lireImage } from "@/lib/images";
 import { fichier } from "@/lib/site";
 import { CartesBranches } from "@/components/Cartes";
@@ -23,13 +25,19 @@ const NOMBRES = ["", "une", "deux", "trois", "quatre", "cinq", "six"];
 export default function Accueil() {
   const premiere = rubriquesRemplies()[0];
   const dernieres = actualites().slice(0, 3);
-  // Interfaces des produits pour la vitrine de l'ouverture (seulement celles dont l'image existe).
-  const ecrans = PRODUITS.flatMap((produit) => {
-    const image = produit.apercu ? lireImage(`/captures/${produit.apercu}`) : null;
-    if (!image) return [];
-    const logo = produit.logo && lireImage(produit.logo) ? fichier(produit.logo) : undefined;
-    return [{ nom: produit.nom, logo, src: fichier(`/captures/${produit.apercu}`), ...image }];
-  });
+  // Vitrine de l'ouverture : les vrais écrans mis en scène d'abord, puis le panneau des autres produits.
+  const ombre = "h-full w-full shadow-[0_40px_80px_-30px_rgba(4,12,28,0.8)]";
+  const ecrans = [...PRODUITS]
+    .sort((a, b) => Number(aUneComposition(b.slug)) - Number(aUneComposition(a.slug)))
+    .map((produit) => ({
+      nom: produit.nom,
+      logo: produit.logo && lireImage(produit.logo) ? fichier(produit.logo) : undefined,
+      contenu: aUneComposition(produit.slug) ? (
+        <Composition slug={produit.slug} nom={produit.nom} className={ombre} />
+      ) : (
+        <PanneauProduit produit={produit} className={ombre} />
+      ),
+    }));
 
   return (
     <>
