@@ -24,11 +24,11 @@ export default function PageStudynk() {
         </Bloc>
 
         <Bloc titre="Fonctions">
-          <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Appels privés et de groupe, en voix ou en vidéo", "Featured : services, cours et projets"]} />
+          <Liste elements={["Profils", "Contenus", "Groupes", "Partage", "Appels privés et de groupe, en voix ou en vidéo", "Featured : cours, projets et réussites"]} />
         </Bloc>
 
         <Bloc titre="Featured : vendre son talent, collaborer">
-          <p>Chacun y présente ce qu'il sait faire : ses services, ses cours, ses projets, ses réussites.</p>
+          <p>Chacun y présente ce qu'il sait faire : ses événements, ses cours, ses projets, ses réussites, ses publications.</p>
           <p className="mt-3">On y vend son talent, on y trouve des personnes pour rejoindre un projet, et on collabore, d'où que l'on soit.</p>
         </Bloc>
 
