@@ -2,13 +2,9 @@ import { CarteActualite } from "@/components/CarteActualite";
 import { actualites } from "@/lib/actualites";
 import { Rubans } from "@/components/Rubans";
 import { Defilement } from "@/components/Defilement";
-import { Vitrine } from "@/components/Vitrine";
-import { Composition, aUneComposition } from "@/components/Composition";
-import { PanneauProduit } from "@/components/PanneauProduit";
-import { lireImage } from "@/lib/images";
-import { fichier } from "@/lib/site";
 import { CartesBranches } from "@/components/Cartes";
 import { GrilleMembres } from "@/components/Equipe";
+import { IconeProduit } from "@/components/IconeProduit";
 import { Lien } from "@/components/Lien";
 import { LigneProduit } from "@/components/LigneProduit";
 import { Titre } from "@/components/Titre";
@@ -25,34 +21,20 @@ const NOMBRES = ["", "une", "deux", "trois", "quatre", "cinq", "six"];
 export default function Accueil() {
   const premiere = rubriquesRemplies()[0];
   const dernieres = actualites().slice(0, 3);
-  // Vitrine de l'ouverture : les vrais écrans mis en scène d'abord, puis le panneau des autres produits.
-  const ombre = "h-full w-full shadow-[0_40px_80px_-30px_rgba(4,12,28,0.8)]";
-  const ecrans = [...PRODUITS].reverse()
-    .sort((a, b) => Number(aUneComposition(b.slug)) - Number(aUneComposition(a.slug)))
-    .map((produit) => ({
-      nom: produit.nom,
-      logo: produit.logo && lireImage(produit.logo) ? fichier(produit.logo) : undefined,
-      contenu: aUneComposition(produit.slug) ? (
-        <Composition slug={produit.slug} nom={produit.nom} remplir className={ombre} />
-      ) : (
-        <PanneauProduit produit={produit} className={ombre} />
-      ),
-    }));
-
   return (
     <>
       {/* Ouverture : bandeau bleu et rubans du logo */}
       <section className="relative isolate overflow-hidden bg-[linear-gradient(120deg,#0f2442_0%,var(--color-bleu)_55%,#1d5a92_100%)] text-white">
         <span aria-hidden="true" className="absolute -left-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-sarcelle/20 blur-3xl" />
         <Rubans className="absolute inset-y-0 right-0 -z-10 h-full w-full opacity-30 md:w-3/5 md:opacity-60" />
-        <div className="page grid items-center gap-14 py-20 sm:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-28">
-          <div className="entree">
+        <div className="page py-20 sm:py-24 lg:py-28">
+          <div className="entree max-w-4xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-fond-doux"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sarcelle" />{BRAND_NAME}</p>
-            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="mt-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[4.5rem]">
               {PRESENTATION.accroche}
-              <span aria-hidden="true" className="mt-6 block h-1 w-24 rounded-full bg-sarcelle" />
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">{PRESENTATION.metier}</p>
+            <span aria-hidden="true" className="mt-7 block h-1 w-24 rounded-full bg-sarcelle" />
+            <p className="mt-7 max-w-2xl text-lg text-white/90 sm:text-xl sm:leading-relaxed">{PRESENTATION.metier}</p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a href="#produits" className="bouton bouton-clair">
                 Nos produits
@@ -61,8 +43,21 @@ export default function Accueil() {
                 Notre équipe
               </a>
             </div>
+            {/* Les produits du groupe, en un coup d'œil */}
+            <ul className="mt-12 flex flex-wrap gap-3" aria-label="Nos produits">
+              {PRODUITS.map((produit) => (
+                <li key={produit.slug}>
+                  <Lien
+                    href={`/${produit.slug}/`}
+                    className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/15 bg-white/[0.07] py-1.5 pl-1.5 pr-5 font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+                  >
+                    <IconeProduit slug={produit.slug} logo={produit.logo} taille="h-9 w-9 rounded-full" />
+                    {produit.nom}
+                  </Lien>
+                </li>
+              ))}
+            </ul>
           </div>
-          <Vitrine ecrans={ecrans} className="mx-auto w-full max-w-xl lg:max-w-none" />
         </div>
       </section>
       <Defilement mots={PRESENTATION.bande} />

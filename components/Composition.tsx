@@ -9,8 +9,9 @@ import { fichier } from "@/lib/site";
  * Rien si les fichiers manquent.
  */
 
-export const visuel = (slug: string) => {
-  const chemin = `/visuels/${slug}.webp`;
+// Variante « telephone » : public/visuels/<produit>-telephone.webp (image carrée, sur téléphone).
+export const visuel = (slug: string, variante?: "telephone") => {
+  const chemin = `/visuels/${slug}${variante ? `-${variante}` : ""}.webp`;
   const dimensions = lireImage(chemin);
   return dimensions ? { chemin, ...dimensions } : undefined;
 };
@@ -55,13 +56,16 @@ export function Composition({
     );
   }
   if (presentation) {
+    // Dans le cadre de la vitrine, l'image carrée (sur téléphone) passe avant l'image large.
+    const image = visuel(slug, "telephone") ?? presentation;
+    const large = image.largeur / image.hauteur >= 1.25;
     return (
       <div
         className={`composition relative isolate aspect-[5/4] overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#e6eeff_0%,#f4f8fc_45%,#f6fafd_70%,#eaf1fe_100%)] ring-1 ring-filet ${className}`}
       >
         {/* Fond : la même image, floue, pour que le cadre prenne ses couleurs (claire ou sombre). */}
         <img
-          src={fichier(presentation.chemin)}
+          src={fichier(image.chemin)}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -69,13 +73,17 @@ export function Composition({
           className="absolute inset-0 -z-10 h-full w-full scale-125 object-cover blur-2xl"
         />
         <img
-          src={fichier(presentation.chemin)}
+          src={fichier(image.chemin)}
           alt={`Présentation de ${nom}`}
-          width={presentation.largeur}
-          height={presentation.hauteur}
+          width={image.largeur}
+          height={image.hauteur}
           loading="lazy"
           decoding="async"
-          className="visuel-produit absolute left-[-1%] top-1/2 block w-[102%] max-w-none -translate-y-1/2"
+          className={
+            large
+              ? "visuel-produit absolute left-[-1%] top-1/2 block w-[102%] max-w-none -translate-y-1/2"
+              : "visuel-produit-haut absolute left-1/2 top-0 block h-full w-auto max-w-none -translate-x-1/2"
+          }
         />
       </div>
     );
