@@ -8,10 +8,10 @@ import { balises } from "@/lib/meta";
 export const metadata = balises({ titre: DIGITAL.nom, description: SOCLE, chemin: `/${DIGITAL.slug}/` });
 
 const FACON_DE_TRAVAILLER = [
-  "Partir du terrain : chaque produit répond à un problème réel, observé sur place.",
-  "Faire simple : un écran par personne, des mots de tous les jours.",
-  "Penser au téléphone : application web, sans installation.",
-  "Intégrer l'intelligence artificielle là où elle fait gagner du temps.",
+  "On part d'un vrai besoin.",
+  "On fait simple.",
+  "Tout marche sur téléphone.",
+  "L'IA, seulement quand elle aide.",
 ];
 
 export default function Digital() {
@@ -23,7 +23,7 @@ export default function Digital() {
 
       <section aria-labelledby="produits">
         <div className="page py-16 sm:py-20">
-          <Titre id="produits">Les trois produits</Titre>
+          <Titre id="produits">Nos produits</Titre>
           <ul className="mt-10 grid gap-6 lg:grid-cols-3">
             {PRODUITS.map((produit) => (
               <CarteProduit key={produit.slug} produit={produit} />
