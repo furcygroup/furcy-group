@@ -4,7 +4,6 @@ import { Rubans } from "@/components/Rubans";
 import { Defilement } from "@/components/Defilement";
 import { CartesBranches } from "@/components/Cartes";
 import { GrilleMembres } from "@/components/Equipe";
-import { IconeProduit } from "@/components/IconeProduit";
 import { Lien } from "@/components/Lien";
 import { LigneProduit } from "@/components/LigneProduit";
 import { Titre } from "@/components/Titre";
@@ -43,20 +42,6 @@ export default function Accueil() {
                 Notre équipe
               </a>
             </div>
-            {/* Les produits du groupe, en un coup d'œil */}
-            <ul className="mt-12 flex flex-wrap gap-3" aria-label="Nos produits">
-              {PRODUITS.map((produit) => (
-                <li key={produit.slug}>
-                  <Lien
-                    href={`/${produit.slug}/`}
-                    className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/15 bg-white/[0.07] py-1.5 pl-1.5 pr-5 font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
-                  >
-                    <IconeProduit slug={produit.slug} logo={produit.logo} taille="h-9 w-9 rounded-full" />
-                    {produit.nom}
-                  </Lien>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
