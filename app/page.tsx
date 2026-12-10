@@ -1,6 +1,8 @@
 import { CarteActualite } from "@/components/CarteActualite";
 import { actualites } from "@/lib/actualites";
 import { Rubans } from "@/components/Rubans";
+import { Defilement } from "@/components/Defilement";
+import { Vitrine } from "@/components/Vitrine";
 import { CartesBranches } from "@/components/Cartes";
 import { GrilleMembres } from "@/components/Equipe";
 import { Lien } from "@/components/Lien";
@@ -25,24 +27,28 @@ export default function Accueil() {
       {/* Ouverture : bandeau bleu et rubans du logo */}
       <section className="relative isolate overflow-hidden bg-[linear-gradient(120deg,#0f2442_0%,var(--color-bleu)_55%,#1d5a92_100%)] text-white">
         <span aria-hidden="true" className="absolute -left-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-sarcelle/20 blur-3xl" />
-        <Rubans className="absolute inset-y-0 right-0 -z-10 h-full w-full opacity-30 md:w-3/5 md:opacity-100" />
-        <div className="entree page py-20 sm:py-28 lg:py-32">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-fond-doux"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sarcelle" />{BRAND_NAME}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            {PRESENTATION.accroche}
-            <span aria-hidden="true" className="mt-6 block h-1 w-24 rounded-full bg-sarcelle" />
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">{PRESENTATION.metier}</p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a href="#produits" className="bouton bouton-clair">
-              Nos produits
-            </a>
-            <a href="#equipe" className="bouton border-white text-white hover:bg-white hover:text-bleu">
-              Notre équipe
-            </a>
+        <Rubans className="absolute inset-y-0 right-0 -z-10 h-full w-full opacity-30 md:w-3/5 md:opacity-60" />
+        <div className="page grid items-center gap-14 py-20 sm:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-28">
+          <div className="entree">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-fond-doux"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sarcelle" />{BRAND_NAME}</p>
+            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+              {PRESENTATION.accroche}
+              <span aria-hidden="true" className="mt-6 block h-1 w-24 rounded-full bg-sarcelle" />
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">{PRESENTATION.metier}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a href="#produits" className="bouton bouton-clair">
+                Nos produits
+              </a>
+              <a href="#equipe" className="bouton border-white text-white hover:bg-white hover:text-bleu">
+                Notre équipe
+              </a>
+            </div>
           </div>
+          <Vitrine className="mx-auto w-full max-w-xl lg:max-w-none" />
         </div>
       </section>
+      <Defilement mots={PRESENTATION.bande} />
 
       {/* Actualités : les trois dernières, s'il y en a */}
       {dernieres.length > 0 && (

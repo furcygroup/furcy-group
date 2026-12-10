@@ -1,7 +1,7 @@
 {
   "nom": "StudyNK",
   "adresse": "https://studynk.app",
-  "publier": true,
+  "publier": false,
   "identifiants": {
     "email": "STUDYNK_DEMO_EMAIL",
     "motDePasse": "STUDYNK_DEMO_MOT_DE_PASSE"
