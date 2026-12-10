@@ -34,6 +34,34 @@ const FONCTIONS: Fonctionnalite[] = [
     image: "/visuels/fonctions/biz-all-4.webp",
     alt: "Écrans de BIZ-ALL : la messagerie et les annonces sur téléphone",
   },
+  {
+    titre: "Le bulletin,",
+    accent: "prêt en un clic.",
+    texte: "Notes et appréciations par matière, publiées aux familles.",
+    image: "/visuels/fonctions/biz-all-6.webp",
+    alt: "Écrans de BIZ-ALL : le bulletin d'une élève et sa version pour les parents sur téléphone",
+  },
+  {
+    titre: "Le studio des professeurs.",
+    accent: "Vos examens, prêts à imprimer.",
+    texte: "Sujet, barème, mise en page.",
+    image: "/visuels/fonctions/biz-all-7.webp",
+    alt: "Écrans de BIZ-ALL : un contrôle de mathématiques en cours d'écriture dans le studio",
+  },
+  {
+    titre: "Salles et matériel.",
+    accent: "Réservés sans conflit.",
+    texte: "Salles, vidéoprojecteurs, minibus.",
+    image: "/visuels/fonctions/biz-all-5.webp",
+    alt: "Écrans de BIZ-ALL : les réservations de salles et de matériel",
+  },
+  {
+    titre: "Les frais de scolarité.",
+    accent: "Suivis au centime.",
+    texte: "Factures, paiements, retards.",
+    image: "/visuels/fonctions/biz-all-8.webp",
+    alt: "Écran de BIZ-ALL : les factures envoyées aux familles",
+  },
 ];
 
 export const metadata = balises({
