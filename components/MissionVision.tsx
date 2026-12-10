@@ -1,9 +1,9 @@
 import { Titre } from "./Titre";
 
 export const MISSION =
-  "Donner aux entreprises, aux écoles et aux étudiants haïtiens des outils simples et fiables pour s'organiser et grandir.";
+  "Donner aux entreprises, aux écoles et à chacun, partout, des outils simples et fiables pour s'organiser, se rencontrer et grandir.";
 export const VISION =
-  "Un même socle technique, étendu secteur après secteur, pour que chaque organisation gère sa vie sans papier.";
+  "Un même socle technique, étendu secteur après secteur, au service des personnes comme des organisations.";
 
 /* Mission et vision, en deux colonnes à partir de la tablette. */
 export function MissionVision() {

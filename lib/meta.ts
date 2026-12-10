@@ -24,7 +24,7 @@ export const balises = ({
   description: string;
   chemin: string;
 }): Metadata => {
-  const complet = titre ? `${titre} | ${BRAND_NAME}` : `${BRAND_NAME} | Groupe technologique haïtien`;
+  const complet = titre ? `${titre} | ${BRAND_NAME}` : `${BRAND_NAME} | Groupe technologique`;
   const image = { url: adresse(imagePartage(chemin)), width: 1200, height: 630, alt: complet };
   return {
     title: complet,

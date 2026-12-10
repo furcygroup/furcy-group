@@ -215,7 +215,7 @@
     0 1px 2px rgb(23 53 93 / 0.05),
     0 12px 32px -12px rgb(23 53 93 / 0.22);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease;
 }
 @media (hover: hover) {
   .anime .ligne-produit:hover .fenetre {
@@ -281,4 +281,109 @@
 }
 .barre-progression {
   animation: progression linear both;
+}
+
+/* Vitrine de l'accueil : la fenêtre arrive en douceur, puis flotte légèrement. */
+@keyframes vitrine-entree {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes flotter-doux {
+  to {
+    transform: translateY(-10px);
+  }
+}
+.anime .vitrine {
+  animation: vitrine-entree 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+.anime .vitrine-fenetre {
+  animation: flotter-doux 5s ease-in-out 1.2s infinite alternate;
+}
+
+/* Bande qui défile sans fin ; elle ralentit au survol. */
+@keyframes defiler {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.defilement-masque {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.anime .defilement-piste {
+  animation: defiler 40s linear infinite;
+}
+.anime .defilement:hover .defilement-piste {
+  animation-duration: 90s;
+}
+
+/* Produits de l'accueil : en quinconce, captures inclinées en perspective qui se redressent au survol. */
+@media (min-width: 768px) {
+  .ligne-produit:nth-child(even) > :first-child {
+    order: 2;
+  }
+  .anime .ligne-produit .fenetre {
+    transform: perspective(1400px) rotateY(-7deg) rotateX(3deg);
+  }
+  .anime .ligne-produit:nth-child(even) .fenetre {
+    transform: perspective(1400px) rotateY(7deg) rotateX(3deg);
+  }
+  .anime .ligne-produit:hover .fenetre,
+  .anime .ligne-produit:nth-child(even):hover .fenetre {
+    transform: perspective(1400px) rotateY(0) rotateX(0) translateY(-6px);
+  }
+}
+
+/* Vrais écrans mis en scène : l'écran du dessus flotte doucement, le panneau se soulève au survol. */
+.anime .composition-flotte {
+  animation: flotter-doux 4.5s ease-in-out infinite alternate;
+}
+.composition-ligne {
+  box-shadow: 0 30px 60px -36px rgb(15 36 66 / 0.45);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease;
+}
+@media (hover: hover) {
+  .anime .ligne-produit:hover .composition-ligne {
+    transform: translateY(-6px);
+    box-shadow: 0 40px 70px -34px rgb(15 36 66 / 0.55);
+  }
+}
+
+/* Panneau d'un produit sans écrans : fonctions qui flottent doucement, anneaux qui respirent. */
+@keyframes point-flotte {
+  from { translate: 0 0; }
+  to { translate: 0 -4px; }
+}
+@keyframes anneau-respire {
+  from { scale: 1; opacity: 1; }
+  to { scale: 1.06; opacity: 0.4; }
+}
+.anime .panneau-point {
+  animation: point-flotte 3.2s ease-in-out infinite alternate;
+}
+.anime .panneau-anneau {
+  animation: anneau-respire 5s ease-in-out infinite alternate;
+}
+.panneau-produit {
+  box-shadow: 0 30px 60px -30px rgba(23, 53, 93, 0.35);
+  transition: translate 0.5s ease, box-shadow 0.5s ease;
+}
+@media (hover: hover) {
+  .anime .ligne-produit:hover .panneau-produit {
+    translate: 0 -6px;
+    box-shadow: 0 40px 70px -30px rgba(23, 53, 93, 0.45);
+  }
+}
+
+/* Image de présentation d'un produit : bords fondus dans le panneau, léger zoom à l'apparition. */
+.visuel-produit {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.visuel-produit-haut {
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
 }

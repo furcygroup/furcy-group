@@ -1,10 +1,8 @@
-# Captures des applications : chaque lundi matin, ou à la main depuis l'onglet Actions.
-# Voir captures-auto/LISEZMOI.md.
+# Captures des applications : à la main depuis l'onglet Actions (plus de passage automatique :
+# le site utilise les photos fournies). Voir captures-auto/LISEZMOI.md.
 name: Captures des applications
 
 on:
-  schedule:
-    - cron: "17 9 * * 1"
   workflow_dispatch:
 
 permissions:

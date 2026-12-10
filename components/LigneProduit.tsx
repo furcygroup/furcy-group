@@ -1,7 +1,9 @@
 import type { Produit } from "@/config/produits";
-import { Capture } from "./Capture";
+import { Carrousel } from "./Carrousel";
+import { Composition, aUneComposition, visuels } from "./Composition";
 import { IconeProduit } from "./IconeProduit";
 import { Lien } from "./Lien";
+import { PanneauProduit } from "./PanneauProduit";
 
 const Fleche = () => (
   <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -9,10 +11,8 @@ const Fleche = () => (
   </svg>
 );
 
-/* Un produit sur une ligne : nom, phrase, liens ; capture à droite si elle existe. */
+/* Un produit sur une ligne : nom, phrase, liens ; ses vrais écrans mis en scène à côté. */
 export function LigneProduit({ produit }: { produit: Produit }) {
-  // L'interface de la plateforme si elle existe, sinon la première capture.
-  const visuel = produit.apercu ? { fichier: produit.apercu, legende: "Interface" } : produit.captures[0];
   return (
     <li className="ligne-produit group relative grid cursor-pointer items-center gap-6 rounded-lg border-t border-filet py-10 md:grid-cols-2 md:gap-12 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-bleu-vif">
       <div>
@@ -32,10 +32,12 @@ export function LigneProduit({ produit }: { produit: Produit }) {
           </a>
         )}
       </div>
-      {visuel && (
-        <div className="empty:hidden">
-          <Capture capture={visuel} produit={produit.nom} vignette />
-        </div>
+      {visuels(produit.slug, produit.nom).length > 0 ? (
+        <Carrousel images={visuels(produit.slug, produit.nom)} className="composition-ligne-carrousel" />
+      ) : aUneComposition(produit.slug) ? (
+        <Composition slug={produit.slug} nom={produit.nom} className="composition-ligne" />
+      ) : (
+        <PanneauProduit produit={produit} titre={false} />
       )}
     </li>
   );

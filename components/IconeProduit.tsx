@@ -40,7 +40,7 @@ export function IconeProduit({ slug, logo, taille = "h-14 w-14" }: { slug: strin
       aria-hidden="true"
       className={`pastille flex shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--color-bleu-vif)_0%,var(--color-bleu-vif)_50%,var(--color-sarcelle)_50%)] text-white ${taille}`}
     >
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" className="h-1/2 w-1/2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         {ICONES[slug]}
       </svg>
     </span>

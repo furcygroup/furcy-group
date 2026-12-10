@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
+import { fichier } from "@/lib/site";
 
 /*
  * Lecture des images de public/ au moment de la construction du site :
@@ -36,4 +38,15 @@ export const lireImage = (chemin: string): Dimensions | null => {
   if (!fs.existsSync(complet)) return null;
   const octets = fs.readFileSync(complet);
   return dimensionsPng(octets) ?? dimensionsWebp(octets) ?? { largeur: 1200, hauteur: 750 };
+};
+
+/*
+ * Adresse d'une image de public/ suivie d'une empreinte de son contenu :
+ * quand l'image change, l'adresse change, et le navigateur ne garde pas l'ancienne.
+ */
+export const imageVersionnee = (chemin: string) => {
+  const complet = path.join(process.cwd(), "public", chemin);
+  if (!fs.existsSync(complet)) return fichier(chemin);
+  const empreinte = createHash("md5").update(fs.readFileSync(complet)).digest("hex").slice(0, 8);
+  return `${fichier(chemin)}?v=${empreinte}`;
 };
