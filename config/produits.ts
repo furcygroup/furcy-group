@@ -57,8 +57,8 @@ export const BIZ_ALL: Produit = {
   statut: "",
   // TODO : adresse de l'application BIZ-ALL.
   url: "",
-  // Accueil d'un professeur (compte de démonstration), recadré sans aucun nom.
-  apercu: "biz-all-interface.webp",
+  // TODO : ajouter l'interface dans public/captures/ (une belle capture, sans nom flouté).
+  apercu: "",
   points: ["Classe et devoirs", "Notes et bulletins", "Messages", "Documents officiels", "Frais et reçus"],
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
