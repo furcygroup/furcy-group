@@ -39,8 +39,24 @@ export const ORVYNTEK: Produit = {
   statut: "",
   // TODO : adresse de l'application ORVYNTEK.
   url: "",
-  // TODO : ajouter l'interface dans public/captures/ (une belle capture, sans nom flouté).
-  apercu: "",
+  // Écrans d'un compte de démonstration (aucun vrai nom, aucune photo).
+  apercu: "orvyntek-interface.webp",
+  ecrans: [
+    { fichier: "orvyntek-projet.webp", legende: "Projet" },
+    { fichier: "orvyntek-chantier.webp", legende: "Chantier" },
+    { fichier: "orvyntek-equipements.webp", legende: "Équipements" },
+    { fichier: "orvyntek-finances.webp", legende: "Finances" },
+    { fichier: "orvyntek-budgets.webp", legende: "Budgets" },
+    { fichier: "orvyntek-documents.webp", legende: "Documents" },
+  ],
+  ecransMobile: [
+    { fichier: "orvyntek-accueil.webp", legende: "Accueil" },
+    { fichier: "orvyntek-chantier.webp", legende: "Chantier" },
+    { fichier: "orvyntek-equipements.webp", legende: "Équipements" },
+    { fichier: "orvyntek-fournisseur.webp", legende: "Fournisseur" },
+    { fichier: "orvyntek-budgets.webp", legende: "Budgets" },
+    { fichier: "orvyntek-modules.webp", legende: "Modules" },
+  ],
   points: ["Chantiers", "Devis par lots", "Factures et paiements", "Dépenses", "Documents", "Équipe"],
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [
@@ -57,8 +73,21 @@ export const BIZ_ALL: Produit = {
   statut: "",
   // TODO : adresse de l'application BIZ-ALL.
   url: "",
-  // TODO : ajouter l'interface dans public/captures/ (une belle capture, sans nom flouté).
-  apercu: "",
+  // Écrans d'un compte de démonstration (aucun vrai nom, aucune photo).
+  apercu: "biz-all-interface.webp",
+  ecrans: [
+    { fichier: "biz-all-notes.webp", legende: "Carnet de notes" },
+    { fichier: "biz-all-appel.webp", legende: "Appel du jour" },
+    { fichier: "biz-all-evaluations.webp", legende: "Évaluations" },
+    { fichier: "biz-all-parent.webp", legende: "Fiche d'un élève" },
+    { fichier: "biz-all-messagerie.webp", legende: "Messagerie" },
+    { fichier: "biz-all-annonces.webp", legende: "Annonces" },
+  ],
+  ecransMobile: [
+    { fichier: "biz-all-accueil.webp", legende: "Accueil" },
+    { fichier: "biz-all-parent.webp", legende: "Fiche d'un élève" },
+    { fichier: "biz-all-appel.webp", legende: "Appel" },
+  ],
   points: ["Classe et devoirs", "Notes et bulletins", "Messages", "Documents officiels", "Frais et reçus"],
   // TODO : ajouter les trois fichiers dans public/captures/.
   captures: [

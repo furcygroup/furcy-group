@@ -81,6 +81,17 @@ export function Liste({ elements }: { elements: string[] }) {
 
 /* Captures du produit. Le bloc entier disparaît tant qu'aucun fichier n'est fourni. */
 export function BlocCaptures({ produit }: { produit: Produit }) {
+  // Avec une image de présentation en haut de page, les vrais écrans défilent ici.
+  if (visuel(produit.slug) && (produit.ecrans?.length || produit.ecransMobile?.length)) {
+    return (
+      <section className="border-t border-filet py-10 sm:py-14">
+        <Titre>En images</Titre>
+        <div className="mt-10">
+          <ApercuPlateforme produit={produit} />
+        </div>
+      </section>
+    );
+  }
   const captures = capturesPresentes(produit.captures);
   if (captures.length === 0) return null;
 
