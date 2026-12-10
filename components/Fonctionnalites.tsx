@@ -10,7 +10,7 @@ export type Fonctionnalite = {
 };
 
 const FOND_SOMBRE = "#13285a";
-const FOND_CLAIR = "#e8eef8";
+const FOND_CLAIR = "#ffffff";
 
 /* Les grandes fonctions d'un produit, en bandes pleine largeur : le texte à gauche, les vrais écrans à droite. */
 export function Fonctionnalites({ elements }: { elements: Fonctionnalite[] }) {
