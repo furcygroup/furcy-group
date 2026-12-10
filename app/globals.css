@@ -26,6 +26,14 @@
     color: var(--color-texte);
     font-family: var(--font-sans);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-sarcelle);
+    color: #fff;
   }
 
   :focus-visible {
@@ -67,15 +75,20 @@
   .bouton {
     align-items: center;
     border: 2px solid var(--color-bleu);
-    border-radius: 0.5rem;
+    border-radius: 999px;
     display: inline-flex;
     font-weight: 700;
     justify-content: center;
     line-height: 1.25;
     min-height: 2.875rem;
-    padding: 0.625rem 1.25rem;
+    padding: 0.625rem 1.5rem;
     text-align: center;
-    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  .bouton:hover {
+    box-shadow: 0 8px 20px -8px rgb(23 53 93 / 0.45);
+    transform: translateY(-1px);
   }
 
   .bouton-plein {
@@ -186,14 +199,37 @@
 
 /* Cartes : légère montée au survol. */
 .carte {
+  box-shadow: 0 1px 2px rgb(23 53 93 / 0.04), 0 4px 16px -6px rgb(23 53 93 / 0.08);
   transition:
     transform 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Capture dans une fenêtre de navigateur. */
+.fenetre {
+  background: #fff;
+  border: 1px solid var(--color-filet);
+  border-radius: 0.875rem;
+  box-shadow:
+    0 1px 2px rgb(23 53 93 / 0.05),
+    0 12px 32px -12px rgb(23 53 93 / 0.22);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+@media (hover: hover) {
+  .anime .ligne-produit:hover .fenetre {
+    box-shadow:
+      0 1px 2px rgb(23 53 93 / 0.05),
+      0 24px 48px -16px rgb(23 53 93 / 0.32);
+    transform: translateY(-4px);
+  }
 }
 @media (hover: hover) {
   .anime .carte:hover {
     transform: translateY(-4px);
     border-color: var(--color-bleu-vif);
+    box-shadow: 0 1px 2px rgb(23 53 93 / 0.05), 0 18px 36px -14px rgb(23 53 93 / 0.28);
   }
 }
 

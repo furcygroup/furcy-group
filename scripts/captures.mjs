@@ -35,6 +35,16 @@ const surConnexion = async (page) => (await page.locator('input[type="password"]
 async function connecter(contexte) {
   const page = await contexte.newPage();
   await page.goto(config.adresse, { waitUntil: "networkidle" });
+  // Page d'accueil publique : suivre le lien « Sign in » / « Se connecter » jusqu'au formulaire.
+  if (!(await surConnexion(page))) {
+    const entree = page.getByRole("link", { name: /^(sign in|log in|se connecter|connexion)$/i })
+      .or(page.getByRole("button", { name: /^(sign in|log in|se connecter|connexion)$/i }))
+      .first();
+    if (await entree.count()) {
+      await entree.click();
+      await page.locator('input[type="password"]').first().waitFor({ timeout: 15000 }).catch(() => {});
+    }
+  }
   if (await surConnexion(page)) {
     await page.locator('input[type="email"], input[name*="mail" i], input[autocomplete="username"]').first().fill(email);
     await page.locator('input[type="password"]').first().fill(motDePasse);
@@ -49,6 +59,8 @@ async function connecter(contexte) {
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(1500);
     if (await surConnexion(page)) throw new Error(`${config.nom} : la connexion du compte de démonstration a échoué.`);
+  } else {
+    throw new Error(`${config.nom} : formulaire de connexion introuvable, rien n'est remplacé.`);
   }
   await page.close();
 }

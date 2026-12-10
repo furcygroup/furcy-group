@@ -53,7 +53,7 @@ function SousMenu({ libelle, liens }: { libelle: string; liens: { href: string; 
 
 export function Entete() {
   return (
-    <header className="border-b border-filet bg-white">
+    <header className="sticky top-0 z-40 border-b border-filet/70 bg-white/90 before:absolute before:inset-0 before:-z-10 before:backdrop-blur-md before:content-['']">
       <div className="page relative flex min-h-16 items-center justify-between gap-4 lg:min-h-20">
         <Lien href="/" className="flex min-h-11 items-center rounded">
           <Marque />
