@@ -2,9 +2,18 @@ import { lireImage } from "@/lib/images";
 import { fichier } from "@/lib/site";
 
 /*
- * Mise en scène des vrais écrans d'un produit (ses écrans de téléphone, public/ecrans-mobile/),
- * en grand, sur un fond clair. Aucune image retouchée ni inventée. Rien si les fichiers manquent.
+ * Visuel d'un produit, en grand sur un fond clair :
+ * - son image de présentation, public/visuels/<produit>.webp (ordinateur et téléphone avec des
+ *   données de démonstration, sans photo ni vrai nom), montrée telle quelle ;
+ * - sinon ses vrais écrans de téléphone (public/ecrans-mobile/), mis en scène.
+ * Rien si les fichiers manquent.
  */
+
+export const visuel = (slug: string) => {
+  const chemin = `/visuels/${slug}.webp`;
+  const dimensions = lireImage(chemin);
+  return dimensions ? { chemin, ...dimensions } : undefined;
+};
 
 type Piece = { chemin: string; legende: string; place: string; telephone?: boolean; flotte?: boolean };
 
@@ -16,10 +25,52 @@ const SCENES: Record<string, Piece[]> = {
 };
 
 export const aUneComposition = (slug: string) =>
-  (SCENES[slug] ?? []).length > 0 && SCENES[slug].every((piece) => lireImage(piece.chemin));
+  Boolean(visuel(slug)) || ((SCENES[slug] ?? []).length > 0 && SCENES[slug].every((piece) => lireImage(piece.chemin)));
 
-export function Composition({ slug, nom, className = "" }: { slug: string; nom: string; className?: string }) {
+export function Composition({
+  slug,
+  nom,
+  remplir = false,
+  className = "",
+}: {
+  slug: string;
+  nom: string;
+  /* Remplir un cadre de format fixe (vitrine de l'accueil) ; sinon l'image garde son format. */
+  remplir?: boolean;
+  className?: string;
+}) {
   if (!aUneComposition(slug)) return null;
+  const presentation = visuel(slug);
+  if (presentation && !remplir) {
+    return (
+      <img
+        src={fichier(presentation.chemin)}
+        alt={`${nom} sur ordinateur et sur téléphone`}
+        width={presentation.largeur}
+        height={presentation.hauteur}
+        loading="lazy"
+        decoding="async"
+        className={`composition block h-auto w-full rounded-3xl ring-1 ring-filet ${className}`}
+      />
+    );
+  }
+  if (presentation) {
+    return (
+      <div
+        className={`composition relative isolate aspect-[5/4] overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#e6eeff_0%,#f4f8fc_45%,#f6fafd_70%,#eaf1fe_100%)] ring-1 ring-filet ${className}`}
+      >
+        <img
+          src={fichier(presentation.chemin)}
+          alt={`${nom} sur ordinateur et sur téléphone`}
+          width={presentation.largeur}
+          height={presentation.hauteur}
+          loading="lazy"
+          decoding="async"
+          className="visuel-produit absolute left-[-4%] top-1/2 block w-[108%] max-w-none -translate-y-1/2"
+        />
+      </div>
+    );
+  }
   return (
     <div
       className={`composition relative isolate aspect-[5/4] overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#ffffff_0%,#e9f5fb_55%,#d7ebf7_100%)] ring-1 ring-filet ${className}`}

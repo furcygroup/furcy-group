@@ -5,6 +5,8 @@ import { ApercuPlateforme } from "./ApercuPlateforme";
 import { Bande } from "./Bande";
 import { Lien } from "./Lien";
 import { Capture, capturesPresentes } from "./Capture";
+import { visuel } from "./Composition";
+import { fichier } from "@/lib/site";
 import { Titre } from "./Titre";
 
 /* Ouverture d'une page produit : nom, phrase, puis l'interface de la plateforme qui mène à son site. */
@@ -31,7 +33,22 @@ export function OuvertureProduit({ produit, texte }: { produit: Produit; texte?:
           </p>
         )}
         <div className="mt-12 empty:hidden sm:mt-16">
-          <ApercuPlateforme produit={produit} />
+          {(() => {
+            // Image de présentation du produit si elle existe, sinon ses écrans dans un ordinateur.
+            const presentation = visuel(produit.slug);
+            return presentation ? (
+              <img
+                src={fichier(presentation.chemin)}
+                alt={`${produit.nom} sur ordinateur et sur téléphone`}
+                width={presentation.largeur}
+                height={presentation.hauteur}
+                decoding="async"
+                className="block h-auto w-full rounded-3xl shadow-[0_40px_80px_-40px_rgba(23,53,93,0.45)] ring-1 ring-filet"
+              />
+            ) : (
+              <ApercuPlateforme produit={produit} />
+            );
+          })()}
         </div>
       </div>
     </section>

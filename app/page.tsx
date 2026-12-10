@@ -33,7 +33,7 @@ export default function Accueil() {
       nom: produit.nom,
       logo: produit.logo && lireImage(produit.logo) ? fichier(produit.logo) : undefined,
       contenu: aUneComposition(produit.slug) ? (
-        <Composition slug={produit.slug} nom={produit.nom} className={ombre} />
+        <Composition slug={produit.slug} nom={produit.nom} remplir className={ombre} />
       ) : (
         <PanneauProduit produit={produit} className={ombre} />
       ),

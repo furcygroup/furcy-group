@@ -379,3 +379,8 @@
     box-shadow: 0 40px 70px -30px rgba(23, 53, 93, 0.45);
   }
 }
+
+/* Image de présentation d'un produit : bords fondus dans le panneau, léger zoom à l'apparition. */
+.visuel-produit {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
