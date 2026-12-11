@@ -19,8 +19,14 @@ export default function Cookies() {
 
       <h2>Cookies utilisés</h2>
       <p>
-        Ce site ne dépose aucun cookie. Aucun cookie publicitaire, de traçage ou de réseau social n'est utilisé, ni
-        aucun outil de mesure d'audience.
+        Ce site ne dépose aucun cookie. Aucun cookie publicitaire, de traçage ou de réseau social n'est utilisé.
+      </p>
+
+      <h2>Mesure d'audience</h2>
+      <p>
+        Pour savoir quelles pages sont consultées, le site utilise Vercel Web Analytics, un outil de mesure d'audience
+        sans cookie. Il ne conserve aucune donnée permettant de vous identifier : les visites sont comptées de façon
+        anonyme et agrégée, et rien n'est enregistré sur votre appareil.
       </p>
 
       {CONTACT_EMAIL && (

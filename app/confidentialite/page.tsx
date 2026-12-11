@@ -48,9 +48,10 @@ export default function Confidentialite() {
         )}
       </p>
 
-      <h2>Cookies</h2>
+      <h2>Cookies et mesure d'audience</h2>
       <p>
-        Ce site ne dépose aucun cookie publicitaire ou de traçage. Voir notre{" "}
+        Ce site ne dépose aucun cookie. Les visites sont comptées de façon anonyme, sans cookie, avec Vercel Web
+        Analytics. Voir notre{" "}
         <Lien href="/cookies/">politique des cookies</Lien>.
       </p>
     </PageLegale>

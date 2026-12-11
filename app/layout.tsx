@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { Entete } from "@/components/Entete";
 import { Apparitions } from "@/components/Apparitions";
@@ -55,6 +56,8 @@ export default function Gabarit({ children }: { children: ReactNode }) {
         <main id="contenu">{children}</main>
         <PiedDePage />
         <Apparitions />
+        {/* Mesure d'audience Vercel : sans cookie et anonyme (voir la politique des cookies). */}
+        <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
       </body>
     </html>
