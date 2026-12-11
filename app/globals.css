@@ -18,7 +18,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 1.5rem;
+    /* Hauteur de l'en-tête fixe (environ 5 rem) plus une marge : un titre visé par une ancre reste visible. */
+    scroll-padding-top: 6.5rem;
   }
 
   body {

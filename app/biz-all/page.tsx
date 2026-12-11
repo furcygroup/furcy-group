@@ -1,3 +1,4 @@
+import { AppelProduit } from "@/components/AppelProduit";
 import { Bloc, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { Fonctionnalites, type Fonctionnalite } from "@/components/Fonctionnalites";
 import { Reseaux } from "@/components/Reseaux";
@@ -116,6 +117,8 @@ export default function PageBizAll() {
           </Bloc>
         )}
       </div>
+
+      <AppelProduit produit={BIZ_ALL} />
     </>
   );
 }
