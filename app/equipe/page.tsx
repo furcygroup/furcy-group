@@ -14,7 +14,9 @@ export const metadata = balises({ titre: "Équipe", description: INVITATION, che
 export default function Equipe() {
   return (
     <>
-      <EnTetePage titre="Équipe" />
+      <EnTetePage titre="Équipe">
+        <p>Les personnes qui imaginent, construisent et font grandir nos produits.</p>
+      </EnTetePage>
 
       {rubriquesRemplies().map((rubrique, index) => (
         <section key={rubrique.titre} aria-labelledby={`rubrique-${index}`}>

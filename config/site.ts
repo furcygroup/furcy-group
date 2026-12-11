@@ -5,7 +5,7 @@
 
 export const BRAND_NAME = "FurCy Group";
 export const BRAND_SHORT = "FurCy";
-export const BRAND_SIGNATURE = "Créer. Connecter. Évoluer.";
+export const BRAND_SIGNATURE = "Imaginer. Construire. Connecter.";
 
 // Symbole du groupe, fichier carré placé dans public/. Le nom s'affiche à côté, en texte.
 export const LOGO = "/logo.png";
