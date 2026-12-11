@@ -316,11 +316,10 @@
 .defilement-masque {
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
+/* Le ralenti au survol est fait par components/Defilement.tsx (vitesse de lecture, sans à-coup). */
 .anime .defilement-piste {
   animation: defiler 40s linear infinite;
-}
-.anime .defilement:hover .defilement-piste {
-  animation-duration: 90s;
+  will-change: transform;
 }
 
 /* Produits de l'accueil : captures inclinées en perspective qui se redressent au survol. */
