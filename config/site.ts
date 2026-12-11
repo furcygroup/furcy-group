@@ -13,7 +13,7 @@ export const LOGO = "/logo.png";
 // Une page peut avoir la sienne : public/partage/<page>.jpg (ex. orvyntek.jpg) ; sinon celle-ci.
 export const IMAGE_PARTAGE = "/partage/accueil.jpg";
 
-export const CONTACT_EMAIL = "contact@synkora-group.com";
+export const CONTACT_EMAIL = "contact@furcygroup.com";
 export const WHATSAPP = "+50934876325";
 
 // Pages officielles sur les réseaux sociaux (adresse complète). Vide = icône non affichée.
@@ -80,7 +80,7 @@ export const LEGAL = {
 
 // Adresse publique du site, sans barre finale. Elle sert aux balises SEO et au sitemap.
 // Vide : sur Vercel, l'adresse de production du projet (xxx.vercel.app) est prise automatiquement.
-// Avec un domaine à soi, l'écrire ici, par exemple "https://synkora-group.com".
+// Avec un domaine à soi, l'écrire ici, par exemple "https://www.furcygroup.com".
 export const SITE_URL = "";
 
 // Hébergeur cité dans les mentions légales. À modifier si le site change d'hébergement.
