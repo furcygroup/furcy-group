@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { track } from "@vercel/analytics";
 import { CONTACT_EMAIL, WHATSAPP } from "@/config/site";
 import { SUJETS, lienWhatsApp } from "@/lib/site";
 
@@ -46,6 +47,8 @@ export function FormulaireContact() {
     } else {
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(libelleSujet)}&body=${encodeURIComponent(corps)}`;
     }
+    // Statistique anonyme : combien de messages sont préparés, et par quel canal (aucun contenu envoyé).
+    track("Message préparé", { canal, sujet: lire("sujet") });
     setPrepare(canal);
   };
 
