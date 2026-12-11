@@ -19,6 +19,15 @@ const Telecharger = () => (
 
 export default function Documents() {
   const documents = documentsPresents();
+  // Pas encore de document : la page n'est liée nulle part et renvoie vers l'accueil.
+  if (documents.length === 0) {
+    return (
+      <>
+        <meta name="robots" content="noindex" />
+        <meta httpEquiv="refresh" content={`0;url=${fichier("/")}`} />
+      </>
+    );
+  }
 
   return (
     <>

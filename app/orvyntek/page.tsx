@@ -1,3 +1,4 @@
+import { AppelProduit } from "@/components/AppelProduit";
 import { Bloc, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { Fonctionnalites, type Fonctionnalite } from "@/components/Fonctionnalites";
 import { ORVYNTEK } from "@/config/produits";
@@ -85,6 +86,8 @@ export default function PageOrvyntek() {
           </Bloc>
         )}
       </div>
+
+      <AppelProduit produit={ORVYNTEK} />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { BRAND_NAME, BRAND_SIGNATURE, CONTACT_EMAIL, LEGAL, WHATSAPP } from "@/c
 import { lienWhatsApp } from "@/lib/site";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
+import { documentsPresents } from "@/lib/documents";
 import { Reseaux } from "./Reseaux";
 
 const lien =
@@ -68,11 +69,13 @@ export function PiedDePage() {
                 </Lien>
               </li>
             )}
-                          <li>
+            {documentsPresents().length > 0 && (
+              <li>
                 <Lien href="/documents/" className={lien}>
                   Documents
                 </Lien>
               </li>
+            )}
             <li>
               <Lien href="/contact/" className={lien}>
                 Contact

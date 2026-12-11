@@ -1,5 +1,6 @@
 import { PRODUITS } from "@/config/produits";
 import { actualites } from "@/lib/actualites";
+import { documentsPresents } from "@/lib/documents";
 import { IconeProduit } from "./IconeProduit";
 import { Lien } from "./Lien";
 import { Marque } from "./Marque";
@@ -15,11 +16,13 @@ const lienBureau =
   "flex min-h-11 items-center rounded px-3 font-medium text-texte hover:text-bleu aria-[current=page]:font-bold aria-[current=page]:text-bleu";
 // « Actualités » n'apparaît qu'une fois le premier article publié.
 const AVEC_ACTUALITES = actualites().length > 0;
+// De même, « Documents » n'apparaît qu'une fois un premier document déposé.
+const AVEC_DOCUMENTS = documentsPresents().length > 0;
 const LIENS_MOBILE = [
   ...(AVEC_ACTUALITES ? [{ href: "/actualites/", libelle: "Actualités" }] : []),
   { href: "/le-groupe/", libelle: "Le groupe" },
   { href: "/equipe/", libelle: "Équipe" },
-  { href: "/documents/", libelle: "Documents" },
+  ...(AVEC_DOCUMENTS ? [{ href: "/documents/", libelle: "Documents" }] : []),
 ];
 
 const Flechette = () => (
@@ -76,9 +79,11 @@ export function Entete() {
           <LienMenu href="/equipe/" className={lienBureau}>
             Équipe
           </LienMenu>
-          <LienMenu href="/documents/" className={lienBureau}>
-            Documents
-          </LienMenu>
+          {AVEC_DOCUMENTS && (
+            <LienMenu href="/documents/" className={lienBureau}>
+              Documents
+            </LienMenu>
+          )}
           {/* Seul accès au contact en haut de page ; le reste est dans le pied de page. */}
           <Lien href="/contact/" className="bouton bouton-plein ml-3">
             Nous contacter

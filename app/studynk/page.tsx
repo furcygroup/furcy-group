@@ -1,3 +1,4 @@
+import { AppelProduit } from "@/components/AppelProduit";
 import { Bloc, Liste, OuvertureProduit } from "@/components/PageProduit";
 import { STUDYNK } from "@/config/produits";
 import { STUDYNK_RESEAUX } from "@/config/site";
@@ -67,6 +68,8 @@ export default function PageStudynk() {
           </Bloc>
         )}
       </div>
+
+      <AppelProduit produit={STUDYNK} />
     </>
   );
 }

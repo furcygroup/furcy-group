@@ -18,7 +18,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 1.5rem;
+    /* Hauteur de l'en-tête fixe (environ 5 rem) plus une marge : un titre visé par une ancre reste visible. */
+    scroll-padding-top: 6.5rem;
   }
 
   body {
@@ -322,11 +323,8 @@
   animation-duration: 90s;
 }
 
-/* Produits de l'accueil : en quinconce, captures inclinées en perspective qui se redressent au survol. */
+/* Produits de l'accueil : captures inclinées en perspective qui se redressent au survol. */
 @media (min-width: 768px) {
-  .ligne-produit:nth-child(even) > :first-child {
-    order: 2;
-  }
   .anime .ligne-produit .fenetre {
     transform: perspective(1400px) rotateY(-7deg) rotateX(3deg);
   }
@@ -342,6 +340,17 @@
 /* Vrais écrans mis en scène : l'écran du dessus flotte doucement, le panneau se soulève au survol. */
 .anime .composition-flotte {
   animation: flotter-doux 4.5s ease-in-out infinite alternate;
+}
+/* Images de présentation de l'accueil, en grand : cadre discret qui se soulève au survol. */
+.composition-ligne-carrousel .carrousel {
+  box-shadow: 0 0 0 1px var(--color-filet), 0 30px 60px -36px rgb(15 36 66 / 0.4);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease;
+}
+@media (hover: hover) {
+  .anime .ligne-produit:hover .composition-ligne-carrousel .carrousel {
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 1px var(--color-filet), 0 40px 70px -34px rgb(15 36 66 / 0.5);
+  }
 }
 .composition-ligne {
   box-shadow: 0 30px 60px -36px rgb(15 36 66 / 0.45);

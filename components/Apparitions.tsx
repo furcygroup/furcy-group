@@ -39,7 +39,15 @@ export function Apparitions() {
       observateur.observe(element);
     });
 
-    return () => observateur.disconnect();
+    return () => {
+      observateur.disconnect();
+      // Les blocs pas encore révélés redeviennent normaux : sinon, si l'effet est relancé
+      // (en développement, React le lance deux fois), un bloc dont un enfant est déjà marqué
+      // serait ignoré au second passage et resterait invisible pour toujours.
+      document.querySelectorAll<HTMLElement>("[data-apparition]:not(.visible)").forEach((element) => {
+        delete element.dataset.apparition;
+      });
+    };
   }, [chemin]);
 
   return null;
